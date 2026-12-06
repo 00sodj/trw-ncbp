@@ -1,0 +1,41 @@
+# Python environments, caches, and test artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Local credentials and editor/OS metadata
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# User-generated working data and local build outputs
+/.cache/
+/tmp/
+/tmp_verify_a100/
+/tmp_verify_r11/
+/tmp_verify_v2/
+/round10_outputs/
+/01_paper/archived_r11_build/
+/01_paper/v2_build/
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc

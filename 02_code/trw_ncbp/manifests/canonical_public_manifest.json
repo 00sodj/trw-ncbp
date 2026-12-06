@@ -1,0 +1,509 @@
+{
+  "schema_version": "2.0",
+  "description": "Byte-locked canonical public benchmark manifests (10 DIMACS complements + 50 SATLIB CBS 3-SAT instances).",
+  "dimacs_canonical_10": [
+    {
+      "instance_id": "C125.9",
+      "known_opt": 34,
+      "opt_source": "DIMACS Second Challenge (Johnson & Trick 1996)",
+      "opt_certified": true,
+      "expected_n": 125,
+      "expected_mis_m": 787,
+      "expected_sha256": "546f576d40edfe21e1f5c602e57cc1483b0e2fe9e3e3f9cff25659d7d4be1ad7",
+      "source_urls": [
+        "https://raw.githubusercontent.com/dynaroars/npbench/eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/C125.9.clq",
+        "https://cdn.jsdelivr.net/gh/dynaroars/npbench@eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/C125.9.clq",
+        "https://raw.githubusercontent.com/dynaroars/npbench/master/instances/clique/Additional_cliques/C125.9.clq"
+      ]
+    },
+    {
+      "instance_id": "C250.9",
+      "known_opt": 44,
+      "opt_source": "DIMACS Second Challenge (Johnson & Trick 1996)",
+      "opt_certified": true,
+      "expected_n": 250,
+      "expected_mis_m": 3141,
+      "expected_sha256": "b4c0c254ac61d9844d61675c6ea4da31b3ebe530a6d4cfdbfb5fc55085027ab2",
+      "source_urls": [
+        "https://raw.githubusercontent.com/dynaroars/npbench/eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/C250.9.clq",
+        "https://cdn.jsdelivr.net/gh/dynaroars/npbench@eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/C250.9.clq",
+        "https://raw.githubusercontent.com/dynaroars/npbench/master/instances/clique/Additional_cliques/C250.9.clq"
+      ]
+    },
+    {
+      "instance_id": "brock200_2",
+      "known_opt": 12,
+      "opt_source": "DIMACS Second Challenge (Johnson & Trick 1996)",
+      "opt_certified": true,
+      "expected_n": 200,
+      "expected_mis_m": 10024,
+      "expected_sha256": "75658ed5e1c683344ef78a8b65f4bb354704bf2ddd5163df60e4b37f6b1e6adb",
+      "source_urls": [
+        "https://raw.githubusercontent.com/dynaroars/npbench/eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/brock200_2.clq",
+        "https://cdn.jsdelivr.net/gh/dynaroars/npbench@eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/brock200_2.clq",
+        "https://raw.githubusercontent.com/dynaroars/npbench/master/instances/clique/Additional_cliques/brock200_2.clq"
+      ]
+    },
+    {
+      "instance_id": "brock200_4",
+      "known_opt": 17,
+      "opt_source": "DIMACS Second Challenge (Johnson & Trick 1996)",
+      "opt_certified": true,
+      "expected_n": 200,
+      "expected_mis_m": 6811,
+      "expected_sha256": "f49efff265666a41f4aec01182a31f7f0dac08c94a7899a41eace98985ead312",
+      "source_urls": [
+        "https://raw.githubusercontent.com/dynaroars/npbench/eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/brock200_4.clq",
+        "https://cdn.jsdelivr.net/gh/dynaroars/npbench@eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/brock200_4.clq",
+        "https://raw.githubusercontent.com/dynaroars/npbench/master/instances/clique/Additional_cliques/brock200_4.clq"
+      ]
+    },
+    {
+      "instance_id": "gen200_p0.9_44",
+      "known_opt": 44,
+      "opt_source": "DIMACS Second Challenge (Johnson & Trick 1996)",
+      "opt_certified": true,
+      "expected_n": 200,
+      "expected_mis_m": 1990,
+      "expected_sha256": "10aace110141a2219829a0570e03fbe56e6731afa55841b4c8b2477250c3a42d",
+      "source_urls": [
+        "https://raw.githubusercontent.com/dynaroars/npbench/eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/gen200_p0.9_44.clq",
+        "https://cdn.jsdelivr.net/gh/dynaroars/npbench@eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/gen200_p0.9_44.clq",
+        "https://raw.githubusercontent.com/dynaroars/npbench/master/instances/clique/Additional_cliques/gen200_p0.9_44.clq"
+      ]
+    },
+    {
+      "instance_id": "gen200_p0.9_55",
+      "known_opt": 55,
+      "opt_source": "DIMACS Second Challenge (Johnson & Trick 1996)",
+      "opt_certified": true,
+      "expected_n": 200,
+      "expected_mis_m": 1990,
+      "expected_sha256": "14905b0aded564fbba9a770377c3c986452506f92a4341f326031afd9c467502",
+      "source_urls": [
+        "https://raw.githubusercontent.com/dynaroars/npbench/eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/gen200_p0.9_55.clq",
+        "https://cdn.jsdelivr.net/gh/dynaroars/npbench@eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/gen200_p0.9_55.clq",
+        "https://raw.githubusercontent.com/dynaroars/npbench/master/instances/clique/Additional_cliques/gen200_p0.9_55.clq"
+      ]
+    },
+    {
+      "instance_id": "keller4",
+      "known_opt": 11,
+      "opt_source": "DIMACS Second Challenge (Johnson & Trick 1996)",
+      "opt_certified": true,
+      "expected_n": 171,
+      "expected_mis_m": 5100,
+      "expected_sha256": "9b8e4e71b3057b625ab00e748128f916ce8301bb05acc4163a9152a863feecda",
+      "source_urls": [
+        "https://raw.githubusercontent.com/dynaroars/npbench/eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/keller4.clq",
+        "https://cdn.jsdelivr.net/gh/dynaroars/npbench@eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/keller4.clq",
+        "https://raw.githubusercontent.com/dynaroars/npbench/master/instances/clique/Additional_cliques/keller4.clq"
+      ]
+    },
+    {
+      "instance_id": "p_hat300-1",
+      "known_opt": 8,
+      "opt_source": "DIMACS Second Challenge (Johnson & Trick 1996)",
+      "opt_certified": true,
+      "expected_n": 300,
+      "expected_mis_m": 33917,
+      "expected_sha256": "0bc25665fac1dd825fa0c0f3288c76770396b11eb761a62f4d07dd51db7af93a",
+      "source_urls": [
+        "https://raw.githubusercontent.com/dynaroars/npbench/eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/p_hat300-1.clq",
+        "https://cdn.jsdelivr.net/gh/dynaroars/npbench@eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/p_hat300-1.clq",
+        "https://raw.githubusercontent.com/dynaroars/npbench/master/instances/clique/Additional_cliques/p_hat300-1.clq"
+      ]
+    },
+    {
+      "instance_id": "p_hat300-2",
+      "known_opt": 25,
+      "opt_source": "DIMACS Second Challenge (Johnson & Trick 1996)",
+      "opt_certified": true,
+      "expected_n": 300,
+      "expected_mis_m": 22922,
+      "expected_sha256": "c1a5f5e8670017819ff23925073a9b700376c7b691724fe09a9a65725e561f6e",
+      "source_urls": [
+        "https://raw.githubusercontent.com/dynaroars/npbench/eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/p_hat300-2.clq",
+        "https://cdn.jsdelivr.net/gh/dynaroars/npbench@eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/p_hat300-2.clq",
+        "https://raw.githubusercontent.com/dynaroars/npbench/master/instances/clique/Additional_cliques/p_hat300-2.clq"
+      ]
+    },
+    {
+      "instance_id": "p_hat300-3",
+      "known_opt": 36,
+      "opt_source": "DIMACS Second Challenge (Johnson & Trick 1996)",
+      "opt_certified": true,
+      "expected_n": 300,
+      "expected_mis_m": 11460,
+      "expected_sha256": "00c9fd9017c41ba3f4d15103d2c104bbb13097427e485b879121cf7a4d435f00",
+      "source_urls": [
+        "https://raw.githubusercontent.com/dynaroars/npbench/eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/p_hat300-3.clq",
+        "https://cdn.jsdelivr.net/gh/dynaroars/npbench@eb5ebad7723dad15f29475329cd31047015ba368/instances/clique/Additional_cliques/p_hat300-3.clq",
+        "https://raw.githubusercontent.com/dynaroars/npbench/master/instances/clique/Additional_cliques/p_hat300-3.clq"
+      ]
+    }
+  ],
+  "satlib_cbs_50": {
+    "family": "CBS_k3_n100_m403_b10",
+    "archive_url": "https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/CBS/CBS_k3_n100_m403_b10.tar.gz",
+    "expected_vars": 100,
+    "expected_clauses": 403,
+    "require_exact_clause_width": 3,
+    "opt_source": "Satisfiable 3-SAT CBS benchmark (Hoos & Stuetzle 2000): exact MIS OPT = m = 403",
+    "opt_certified": true,
+    "instances": [
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_0.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4826,
+        "expected_sha256": "8ef340ffa1d3bd2b216b137146dd3aec648f612607d12373f4cefafe9d5a63dc"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_116.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4946,
+        "expected_sha256": "762e7333b559034bc1b746123b64937a6d78de2c8230327aedf1f383daa9b40e"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_134.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4841,
+        "expected_sha256": "4cc57a7a59977d28498b2313b3dcb25ac68295d70645ab21f3a89319b8472ef3"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_152.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4869,
+        "expected_sha256": "7cd2efd3b6431f9b20a5afdd944ba1c7169f744042bb14d38001038355e5a71a"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_170.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4895,
+        "expected_sha256": "03d3a5f122c692e22274b256fe702cba8f66315ce71c47b9ba5f0d48bc88c6b6"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_189.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4892,
+        "expected_sha256": "ecc8790c572797f96ab37f124b1711991334ee861cf9384ae16daaa52df1dd17"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_206.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4808,
+        "expected_sha256": "35d3afe689ceeca44a04ff2fba53e4b6418e4a4f3ff9573bb2345b55c0fb0b72"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_224.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4950,
+        "expected_sha256": "6b55e9b988164ca2b5eeb7eff71a995ee66a124ba64901b02925c408b99bac91"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_242.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4853,
+        "expected_sha256": "d7cc24a0c70459c60670de1b0f7fcb7b9de9bc0acc89dbdd46cff972c4ab4131"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_260.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4847,
+        "expected_sha256": "8328c0bb86b95f1dca55b745d2d0458506d88d1a47471cb3a2e5b577527a00aa"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_279.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4931,
+        "expected_sha256": "2e47b15d0a0abb287e2633f239e7c3efa8a6b14495058073daf60deacf068bba"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_297.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4863,
+        "expected_sha256": "52dfbf32b506556aad339f437982809c4979ec0a8c71ce247ff6937f71e67514"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_314.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4857,
+        "expected_sha256": "5958779d9f9fc8cc540021e0f1baee56e8f2223f6a96ae03fe0b6a2b9aa5196b"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_332.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4872,
+        "expected_sha256": "d6e0aa30257c1df03b417b42126a0cd92a734256ee77a980c758c70fda01f288"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_350.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4730,
+        "expected_sha256": "3964d4d9d74a675bddce01dbac01f2a9717ecbeac4cc478fa863112c84739850"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_369.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4830,
+        "expected_sha256": "58034be1d9db07ed3f6b66ba3cf86fa7144450548298226d79b05781879f89a7"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_387.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4803,
+        "expected_sha256": "f40ab41994416bdfc393f2af7264903aae061a827304aab90150c02f3b1159ab"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_404.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4842,
+        "expected_sha256": "a2eaf69e455d4541b475b86aebc61ae71d9785ee6045ac7e166d3b6564897faa"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_422.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4846,
+        "expected_sha256": "cf5befcc7ec73a83889e7ed362743f99e7f6875cd5ba497a2cb3f3f6cc1e796c"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_440.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4820,
+        "expected_sha256": "f8eb0e682c4f0610c99fe5e6653b64a973e24968ea77d40a38a6cf520c5bbe8c"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_459.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4828,
+        "expected_sha256": "c54a6dbb39a6c1b40c4278e5512ae7a96195603dc5b9ad666fd014aa18f8dcc3"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_477.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4897,
+        "expected_sha256": "75e63fe937e322bb7d437865de986ccaf91531027d5960be8bddb7e79946761f"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_495.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4808,
+        "expected_sha256": "36987be74690d496c2fde2dc04a5b28ce82337268a2f04c5ab7c2ee967f80834"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_512.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4855,
+        "expected_sha256": "bb4d120939edb8b87b6d401f80f2187d40142f3a6781c24036850db2bdbfd8b3"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_530.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4918,
+        "expected_sha256": "7e89ba3a2dcca6da43c158b54080452b997c4f5b35fb6aecb05583dbe0b46a32"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_549.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4909,
+        "expected_sha256": "bd30317193fb28581fdcd977a9074049d990656cab60791b09b9c9f0723b532d"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_567.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4886,
+        "expected_sha256": "6cfcf3703e2356d389c449cd3433d526667b00fbcd34e450ec820b8c3a467efe"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_585.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4891,
+        "expected_sha256": "8ad031ef4492bda65c4ccb0b1b29f758670e74167b9edf5a87ead2e8dbfbf596"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_602.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4879,
+        "expected_sha256": "367077142491e4e32f5c64a6e3ce0542f14f932aaef86c10fb625ee8e1f5e49f"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_620.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4805,
+        "expected_sha256": "d17f5609edcc9c314e0c4c239aee056f23555a41dda4c70860418272dd158e49"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_639.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4822,
+        "expected_sha256": "cc7fdcd271d1de5b60583434db24b54315a41371d3ca81a5490d066027402c1e"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_657.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4791,
+        "expected_sha256": "346d5aac26a3919cefb41b299c1a749a65a3457f90b4deabda8d2663e61fe052"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_675.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4835,
+        "expected_sha256": "c30a8c7c515f2d1e916bd85fd8423769a88e3863bf6e7b1d9ce370dcd5383760"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_693.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4882,
+        "expected_sha256": "3dbe8f9af5cde2e63ce9b98a60bb1489779c23f9092bd7f946e565e3b3ce2b60"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_710.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4855,
+        "expected_sha256": "f7f0388b1a3edd4ee87dcff55dd2dd6aa1ca2ba673524db76cdf58268e73f164"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_729.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4797,
+        "expected_sha256": "dde37dc1c21fbf5bd81031d6ec5b7a770b2752ef67b26a2b963ad45ead02ed42"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_747.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4845,
+        "expected_sha256": "d06e0f7520a348c9e1a7314142e35819e3efb239b207093118d3c6e158149b01"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_765.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4809,
+        "expected_sha256": "27c31ea043a42fca28c005f7b2aea8365cb49ee523d72b30109b6bc66ec9451e"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_783.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4932,
+        "expected_sha256": "e4309faeffa9253081f88f1e2529b4938d96f40b73bba178476f58126b674e86"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_800.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4855,
+        "expected_sha256": "54374b4a349546fb6656749803311c213b2e9863714b8a18cb2b27a298e01474"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_819.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4908,
+        "expected_sha256": "4b333d520826be2f7558d7b457965911c1cc6c01b106a937ba0e25589078c079"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_837.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4743,
+        "expected_sha256": "383cd1f25235af8a4207ed81ca44f85345256170012c17ebf96115b49feec4e5"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_855.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4871,
+        "expected_sha256": "ffecc6c2de700833f8cc9310c3d83843bed5751780fa43b56e6416d4f4176272"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_873.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4902,
+        "expected_sha256": "9cae847e538bf59ddcb633b02f57d30d75e215d04be8245a7dd2172cd8ed7662"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_891.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4849,
+        "expected_sha256": "9711638855e2a9ba9aad117dbb47f36c2049b5a6dfa641280b18d1b58370e2d2"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_909.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4790,
+        "expected_sha256": "a9fdf754f72ae5490f2fabed41ce559ea57e507a7a470e19a882aed751e3c01e"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_927.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4958,
+        "expected_sha256": "169b2177bd5389fb2ee862ba5549879709c7bdee74741453d1b67a3651e57496"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_945.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4936,
+        "expected_sha256": "2c6865d7ff6595315bc3dcaad580e47cd96fdf40b1441845ac5acbd77efee652"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_963.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4884,
+        "expected_sha256": "a079ba209300c2d78a573b51cec9eba20a6ca2a6bd41326a79e7c76a98f41c8c"
+      },
+      {
+        "instance_id": "CBS_k3_n100_m403_b10_981.cnf",
+        "known_opt": 403,
+        "expected_n": 1209,
+        "expected_m": 4758,
+        "expected_sha256": "30ad5f6ee7f14070bac03a0d8ada1e71f164fb65d06328080f0a570ddeae7765"
+      }
+    ]
+  },
+  "dimacs_upstream_repo": "https://github.com/dynaroars/npbench",
+  "dimacs_upstream_commit": "eb5ebad7723dad15f29475329cd31047015ba368"
+}

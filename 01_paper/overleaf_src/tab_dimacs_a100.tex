@@ -1,0 +1,52 @@
+% Auto-generated from approved A100 run_id=run_20261205_032131_02b77e03 + derived_stats=derived_stats_v4_run_20261205_032131_02b77e03
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Zero-shot per-instance MIS quality on $10$ SHA-256 locked canonical \textsc{DIMACS} maximum-clique complements (verified A100 run \texttt{run\_20261205\_032131\_02b77e03}, seed~$42$). \textsc{TRW-NCBP} recovers exact $100\%$ OPT on $4/10$ instances (\texttt{C125.9}, \texttt{keller4}, \texttt{p\_hat300-1}, \texttt{p\_hat300-2}); mean raw \%OPT is $92.69\%$ vs.\ $90.44\%$ for \textsc{Pure-BP} (descriptive $+2.25$ percentage points; within-family Holm-$5$ $p_{\mathrm{holm}}=1.00$). Update energy, frozen-operator Ritz spectral estimates, and latencies appear in Table~\ref{tab:dimacs_spectral}.}
+\label{tab:dimacs_detail}
+\begin{tabular}{lrccccccc}
+\toprule
+Instance & $N$ & OPT & Pure-BP & \textbf{TRW} & TRW+2Opt & MS-G($K$) & MS-G(Time) & KaMIS \\
+\midrule
+\texttt{C125.9} & 125 & 34 & 34 & \textbf{34} & 34 & 33 & 34 & 34 \\
+\texttt{C250.9} & 250 & 44 & 43 & \textbf{43} & 43 & 43 & 42 & 44 \\
+\texttt{brock200\_2} & 200 & 12 & 11 & 10 & 10 & 9 & 10 & 12 \\
+\texttt{brock200\_4} & 200 & 17 & 15 & \textbf{15} & 15 & 15 & 15 & 16 \\
+\texttt{gen200\_p0.9\_44} & 200 & 44 & 39 & 39 & 39 & 39 & 40 & 44 \\
+\texttt{gen200\_p0.9\_55} & 200 & 55 & 41 & \textbf{41} & \textbf{42} & 41 & 41 & 55 \\
+\texttt{keller4} & 171 & 11 & 7 & \textbf{11} & \textbf{11} & 11 & 11 & 11 \\
+\texttt{p\_hat300-1} & 300 & 8 & 8 & \textbf{8} & \textbf{8} & 7 & 7 & 8 \\
+\texttt{p\_hat300-2} & 300 & 25 & 25 & \textbf{25} & \textbf{25} & 25 & 25 & 25 \\
+\texttt{p\_hat300-3} & 300 & 36 & 36 & 34 & 34 & 34 & 34 & 36 \\
+\midrule
+\textbf{Mean \% OPT} & -- & \textbf{100.0\%} & 90.44\% & \textbf{92.69\%} & \textbf{92.87\%} & 90.31\% & 91.44\% & 99.41\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5.0pt}
+\caption{Per-instance complement graph sizes ($N, M$), final-layer update energy (Upd.\,E), frozen-operator interior Arnoldi Ritz spectral estimates on the audited near-base replica ($\|h^*-\mathcal{F}(h^*)\|_\infty \le 10^{-6}$, $h^*\in(-12,12)$, eigenpair residual $\le 5.06\times 10^{-7}$), and raw \textsc{TRW-NCBP} decoding latency (\texttt{raw\_ms} on NVIDIA A100-SXM4-40GB) across the $10$ canonical \textsc{DIMACS} instances. On all $5/5$ initially BP-unstable eligible instances ($8/10$ common-paired interior), the TRW Ritz estimate falls below $0.98$ (common-paired mean $1.44 \to 0.84$). On \texttt{p\_hat300-2} and \texttt{p\_hat300-3}, \textsc{Pure-BP}'s fixed point exits $(-12,12)$ (\texttt{out}) while TRW has an interior Ritz estimate below $0.98$.}
+\label{tab:dimacs_spectral}
+\begin{tabular}{lrrccr}
+\toprule
+Instance & $N$ & $M$ & Upd.\,E (BP$\to$TRW) & Est.\,SR (BP$\to$TRW) & TRW Time (ms) \\
+\midrule
+\texttt{C125.9} & 125 & 787 & $0.02 \to 0.117$ & $0.88 \to 0.84$ & 151 \\
+\texttt{C250.9} & 250 & 3,141 & $5.46 \to 0.076$ & $1.12 \to \mathbf{0.90}$ & 245 \\
+\texttt{brock200\_2} & 200 & 10,024 & $14.31 \to 0.519$ & $1.99 \to \mathbf{0.76}$ & 198 \\
+\texttt{brock200\_4} & 200 & 6,811 & $14.26 \to 0.784$ & $1.77 \to \mathbf{0.87}$ & 211 \\
+\texttt{gen200\_p0.9\_44} & 200 & 1,990 & $1.42 \to 0.080$ & $0.93 \to 0.89$ & 219 \\
+\texttt{gen200\_p0.9\_55} & 200 & 1,990 & $0.60 \to 0.105$ & $0.90 \to 0.87$ & 227 \\
+\texttt{keller4} & 171 & 5,100 & $16.68 \to \mathbf{0.707}$ & $1.64 \to \mathbf{0.84}$ & 123 \\
+\texttt{p\_hat300-1} & 300 & 33,917 & $19.82 \to \mathbf{0.229}$ & $2.29 \to \mathbf{0.78}$ & 385 \\
+\texttt{p\_hat300-2} & 300 & 22,922 & $4.67 \to 0.197$ & $\text{out} \to \mathbf{0.85}$ & 673 \\
+\texttt{p\_hat300-3} & 300 & 11,460 & $3.08 \to 0.133$ & $\text{out} \to \mathbf{0.81}$ & 466 \\
+\midrule
+\textbf{Mean} & -- & -- & -- & $1.44 \to 0.84$ (8 paired) & 290 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "3.0",
+  "run_id": "derived_stats_v4_run_20261205_044221_5db91aaf",
+  "run_mode": "derived_stats",
+  "status": "published",
+  "environment": {
+    "python_version": "3.10.20",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "timestamp_utc": "2026-12-05T05:31:30Z",
+    "stats_impl_version": "3.0",
+    "code_sha256": {
+      "trw_ncbp/__init__.py": "650663e9165fa418fe83b10c1145629baf94c6110523a95233f15c2843fc0e54",
+      "trw_ncbp/benchmarks.py": "b7358954f5d77938d52a42e25728fd8f141dd9f28d07a5ad597cc367a89e2e3d",
+      "trw_ncbp/graphs.py": "6150131451250b4de417ef3a5db8d61577d144c956e738935c51a816201d6644",
+      "trw_ncbp/model.py": "a7a267bb50aa4009920957ea8ab4f58732ec8ddb4e46324899e1f4ee79a1c93d",
+      "trw_ncbp/pipeline.py": "29ee53d527aae4b45b538b87865168f7f2a90468a06153fd4ca61e974f714470",
+      "trw_ncbp/reporting.py": "007af7061777b2388334546cc00bd116ffe2d00e1f2ac9655863269dbd32e185",
+      "trw_ncbp/solvers.py": "bc09238bc7f7ba89057c9e9388c09cee48a64d5feb7f8d59ed07648990b223df",
+      "trw_ncbp/spectral.py": "c90c6a4dbb81b2642c0d8887a1c9bbc88e3ab5cbf1f15d954907f8d8ef41d704",
+      "trw_ncbp/training.py": "67735ff26891249b1e453dc3e6272458a1c5027204fc33687e523f0f7a394cfc",
+      "trw_ncbp/types.py": "3f3b8baca8cfdbf2db762af3499b6630dfde91dcc0d155e677f03f5aaac54e62",
+      "trw_ncbp/manifests/canonical_public_manifest.json": "1ccabaa8cb7db4a5b4c62e438752171ef458106111552cfc1bb0a3d05caaa182",
+      "derive_stats_release.py": "9012c339f99b485002d4efd7caba507a45f79fc407418764ce00b28e36b5de4d"
+    },
+    "numpy_version": "2.2.6",
+    "scipy_version": "1.15.3",
+    "networkx_version": "3.4.2",
+    "matplotlib_version": "3.10.8",
+    "torch_version": "2.6.0+cu124",
+    "nbformat_version": null,
+    "cuda_available": true,
+    "cuda_device_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "torch_num_threads": 16,
+    "torch_deterministic_algorithms": false,
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false,
+    "kamis_bin_sha256": null,
+    "kamis_git_commit": null
+  },
+  "config": {
+    "source_run_id": "run_20261205_044221_5db91aaf",
+    "source_schema_version": "3.0",
+    "stats_impl_version": "3.0",
+    "spectral_fp_tol_max": 1e-06,
+    "spectral_eig_tol_max": 0.001
+  },
+  "artifacts_sha256": {
+    "summary_satlib.json": "2a28fd7b5ef16c115634d620db493166ab0a932c496c4df57f11559063c24ac3",
+    "summary_dimacs.json": "272a8af7164a2e9437325a2d6705d99d666439605287cef25abccbe75813a6bc",
+    "spectral_audit_summary.json": "47271875e312d76cd5abb02ead0f3384e16981e8ed582f4706d4c71515e16567",
+    "spectral_dimacs.json": "69e255047ea9b9bf19a6fb05249c81f79ea06e9e4537746dce229b5b36996e35",
+    "spectral_satlib.json": "7f9ebea74a303b5127639735b1ddeb20ff6eeb77f08c2e6a28c4223d173005e5",
+    "source_snapshot.tar.gz": "4a0539a19ebf83da0c11eb1c2daa17cbcfde780ba95bfc5884c19326270f44eb"
+  },
+  "metadata": {
+    "derivation_type": "public_stats_and_strict_spectral_reaggregation",
+    "source_run_id": "run_20261205_044221_5db91aaf",
+    "source_manifest_sha256": "97680e4ffd0e147e4d0fb9bfb6324429278354df94f5b3917f6d9d23a400b9ed",
+    "source_input_artifacts_sha256": {
+      "per_instance_synthetic.json": "5d982ae51b2d82baf1d4d62057d21afdb7b80400c0612ea6efd95a6d91decf41",
+      "per_instance_satlib.json": "ca3f1d35f5cf8128783d474438f87111bf6b5a70a45259693cd62a5b193c90dc",
+      "per_instance_dimacs.json": "7f2fd0cdd83641e6abcca01c46098b1c5a2db86c8c22dcc4d5eb1de9d8c0c0eb",
+      "manifest_satlib.json": "d5be88124882fe24d46591f9d3eeeba809b9aebaffb0165189cae25675c22e63",
+      "manifest_dimacs.json": "44da3a8e80d4be1aa5089458e36e5029b5c57d1e8d342860d0bdc8a904c4d2f0"
+    },
+    "stats_impl_version": "3.0",
+    "spectral_protocol": {
+      "strict_evidence": true,
+      "fp_tol_max": 1e-06,
+      "eig_tol_max": 0.001
+    },
+    "holm_families": {
+      "public_raw": "public_raw_vs_baselines (m<=5)",
+      "public_pct_opt": "public_pct_opt_vs_baselines (m<=5, exact rational tie-preserving)"
+    }
+  }
+}

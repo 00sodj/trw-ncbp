@@ -1,0 +1,361 @@
+{
+  "family": "CBS_k3_n100_m403_b10",
+  "cache_dir": "/content/public_benchmarks_v2/satlib/CBS_k3_n100_m403_b10",
+  "n_available": 1000,
+  "n_selected": 50,
+  "expected_vars": 100,
+  "expected_clauses": 403,
+  "opt_certified": true,
+  "instances": [
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_0.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4826,
+      "file_sha256": "8ef340ffa1d3bd2b216b137146dd3aec648f612607d12373f4cefafe9d5a63dc"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_116.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4946,
+      "file_sha256": "762e7333b559034bc1b746123b64937a6d78de2c8230327aedf1f383daa9b40e"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_134.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4841,
+      "file_sha256": "4cc57a7a59977d28498b2313b3dcb25ac68295d70645ab21f3a89319b8472ef3"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_152.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4869,
+      "file_sha256": "7cd2efd3b6431f9b20a5afdd944ba1c7169f744042bb14d38001038355e5a71a"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_170.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4895,
+      "file_sha256": "03d3a5f122c692e22274b256fe702cba8f66315ce71c47b9ba5f0d48bc88c6b6"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_189.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4892,
+      "file_sha256": "ecc8790c572797f96ab37f124b1711991334ee861cf9384ae16daaa52df1dd17"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_206.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4808,
+      "file_sha256": "35d3afe689ceeca44a04ff2fba53e4b6418e4a4f3ff9573bb2345b55c0fb0b72"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_224.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4950,
+      "file_sha256": "6b55e9b988164ca2b5eeb7eff71a995ee66a124ba64901b02925c408b99bac91"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_242.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4853,
+      "file_sha256": "d7cc24a0c70459c60670de1b0f7fcb7b9de9bc0acc89dbdd46cff972c4ab4131"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_260.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4847,
+      "file_sha256": "8328c0bb86b95f1dca55b745d2d0458506d88d1a47471cb3a2e5b577527a00aa"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_279.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4931,
+      "file_sha256": "2e47b15d0a0abb287e2633f239e7c3efa8a6b14495058073daf60deacf068bba"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_297.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4863,
+      "file_sha256": "52dfbf32b506556aad339f437982809c4979ec0a8c71ce247ff6937f71e67514"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_314.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4857,
+      "file_sha256": "5958779d9f9fc8cc540021e0f1baee56e8f2223f6a96ae03fe0b6a2b9aa5196b"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_332.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4872,
+      "file_sha256": "d6e0aa30257c1df03b417b42126a0cd92a734256ee77a980c758c70fda01f288"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_350.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4730,
+      "file_sha256": "3964d4d9d74a675bddce01dbac01f2a9717ecbeac4cc478fa863112c84739850"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_369.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4830,
+      "file_sha256": "58034be1d9db07ed3f6b66ba3cf86fa7144450548298226d79b05781879f89a7"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_387.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4803,
+      "file_sha256": "f40ab41994416bdfc393f2af7264903aae061a827304aab90150c02f3b1159ab"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_404.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4842,
+      "file_sha256": "a2eaf69e455d4541b475b86aebc61ae71d9785ee6045ac7e166d3b6564897faa"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_422.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4846,
+      "file_sha256": "cf5befcc7ec73a83889e7ed362743f99e7f6875cd5ba497a2cb3f3f6cc1e796c"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_440.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4820,
+      "file_sha256": "f8eb0e682c4f0610c99fe5e6653b64a973e24968ea77d40a38a6cf520c5bbe8c"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_459.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4828,
+      "file_sha256": "c54a6dbb39a6c1b40c4278e5512ae7a96195603dc5b9ad666fd014aa18f8dcc3"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_477.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4897,
+      "file_sha256": "75e63fe937e322bb7d437865de986ccaf91531027d5960be8bddb7e79946761f"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_495.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4808,
+      "file_sha256": "36987be74690d496c2fde2dc04a5b28ce82337268a2f04c5ab7c2ee967f80834"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_512.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4855,
+      "file_sha256": "bb4d120939edb8b87b6d401f80f2187d40142f3a6781c24036850db2bdbfd8b3"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_530.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4918,
+      "file_sha256": "7e89ba3a2dcca6da43c158b54080452b997c4f5b35fb6aecb05583dbe0b46a32"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_549.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4909,
+      "file_sha256": "bd30317193fb28581fdcd977a9074049d990656cab60791b09b9c9f0723b532d"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_567.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4886,
+      "file_sha256": "6cfcf3703e2356d389c449cd3433d526667b00fbcd34e450ec820b8c3a467efe"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_585.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4891,
+      "file_sha256": "8ad031ef4492bda65c4ccb0b1b29f758670e74167b9edf5a87ead2e8dbfbf596"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_602.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4879,
+      "file_sha256": "367077142491e4e32f5c64a6e3ce0542f14f932aaef86c10fb625ee8e1f5e49f"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_620.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4805,
+      "file_sha256": "d17f5609edcc9c314e0c4c239aee056f23555a41dda4c70860418272dd158e49"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_639.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4822,
+      "file_sha256": "cc7fdcd271d1de5b60583434db24b54315a41371d3ca81a5490d066027402c1e"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_657.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4791,
+      "file_sha256": "346d5aac26a3919cefb41b299c1a749a65a3457f90b4deabda8d2663e61fe052"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_675.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4835,
+      "file_sha256": "c30a8c7c515f2d1e916bd85fd8423769a88e3863bf6e7b1d9ce370dcd5383760"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_693.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4882,
+      "file_sha256": "3dbe8f9af5cde2e63ce9b98a60bb1489779c23f9092bd7f946e565e3b3ce2b60"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_710.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4855,
+      "file_sha256": "f7f0388b1a3edd4ee87dcff55dd2dd6aa1ca2ba673524db76cdf58268e73f164"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_729.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4797,
+      "file_sha256": "dde37dc1c21fbf5bd81031d6ec5b7a770b2752ef67b26a2b963ad45ead02ed42"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_747.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4845,
+      "file_sha256": "d06e0f7520a348c9e1a7314142e35819e3efb239b207093118d3c6e158149b01"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_765.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4809,
+      "file_sha256": "27c31ea043a42fca28c005f7b2aea8365cb49ee523d72b30109b6bc66ec9451e"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_783.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4932,
+      "file_sha256": "e4309faeffa9253081f88f1e2529b4938d96f40b73bba178476f58126b674e86"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_800.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4855,
+      "file_sha256": "54374b4a349546fb6656749803311c213b2e9863714b8a18cb2b27a298e01474"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_819.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4908,
+      "file_sha256": "4b333d520826be2f7558d7b457965911c1cc6c01b106a937ba0e25589078c079"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_837.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4743,
+      "file_sha256": "383cd1f25235af8a4207ed81ca44f85345256170012c17ebf96115b49feec4e5"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_855.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4871,
+      "file_sha256": "ffecc6c2de700833f8cc9310c3d83843bed5751780fa43b56e6416d4f4176272"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_873.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4902,
+      "file_sha256": "9cae847e538bf59ddcb633b02f57d30d75e215d04be8245a7dd2172cd8ed7662"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_891.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4849,
+      "file_sha256": "9711638855e2a9ba9aad117dbb47f36c2049b5a6dfa641280b18d1b58370e2d2"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_909.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4790,
+      "file_sha256": "a9fdf754f72ae5490f2fabed41ce559ea57e507a7a470e19a882aed751e3c01e"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_927.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4958,
+      "file_sha256": "169b2177bd5389fb2ee862ba5549879709c7bdee74741453d1b67a3651e57496"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_945.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4936,
+      "file_sha256": "2c6865d7ff6595315bc3dcaad580e47cd96fdf40b1441845ac5acbd77efee652"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_963.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4884,
+      "file_sha256": "a079ba209300c2d78a573b51cec9eba20a6ca2a6bd41326a79e7c76a98f41c8c"
+    },
+    {
+      "instance_id": "CBS_k3_n100_m403_b10_981.cnf",
+      "opt": 403,
+      "N": 1209,
+      "M": 4758,
+      "file_sha256": "30ad5f6ee7f14070bac03a0d8ada1e71f164fb65d06328080f0a570ddeae7765"
+    }
+  ]
+}

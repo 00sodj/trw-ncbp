@@ -1,0 +1,56 @@
+{
+  "42": {
+    "elapsed_s": 32.11056928300013,
+    "seed": 42,
+    "steps_applied": 450,
+    "empty_residual_skips": 0,
+    "skipped_batches": [],
+    "final_loss": 0.553215503692627,
+    "switches": {
+      "use_gate": true,
+      "use_rho": true,
+      "use_learned_alpha": true,
+      "use_delta_h": true,
+      "loss_mode": "elite_bce",
+      "use_residual_loss": true,
+      "use_osc_reg": true,
+      "warm_start_train": true
+    }
+  },
+  "1024": {
+    "elapsed_s": 31.59384612399981,
+    "seed": 1024,
+    "steps_applied": 450,
+    "empty_residual_skips": 0,
+    "skipped_batches": [],
+    "final_loss": 0.4908916652202606,
+    "switches": {
+      "use_gate": true,
+      "use_rho": true,
+      "use_learned_alpha": true,
+      "use_delta_h": true,
+      "loss_mode": "elite_bce",
+      "use_residual_loss": true,
+      "use_osc_reg": true,
+      "warm_start_train": true
+    }
+  },
+  "2026": {
+    "elapsed_s": 31.999086612000156,
+    "seed": 2026,
+    "steps_applied": 450,
+    "empty_residual_skips": 0,
+    "skipped_batches": [],
+    "final_loss": 0.5062597990036011,
+    "switches": {
+      "use_gate": true,
+      "use_rho": true,
+      "use_learned_alpha": true,
+      "use_delta_h": true,
+      "loss_mode": "elite_bce",
+      "use_residual_loss": true,
+      "use_osc_reg": true,
+      "warm_start_train": true
+    }
+  }
+}

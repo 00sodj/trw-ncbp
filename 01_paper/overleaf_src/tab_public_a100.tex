@@ -1,0 +1,17 @@
+% Auto-generated from approved A100 run_id=run_20261205_032131_02b77e03 + derived_stats=derived_stats_v4_run_20261205_032131_02b77e03
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Zero-shot out-of-distribution generalization on SHA-256 locked external public benchmarks (seed-$42$ model trained solely on $96$ synthetic $N=160$ graphs; verified A100 run \texttt{run\_20261205\_032131\_02b77e03}). \textsc{SATLIB} raw decoding reaches $398.74$ in $525$\,ms ($398.78$ with optional 2-Opt; $+0.30$ nodes over \textsc{Pure-BP}, one-sided paired Wilcoxon with a normal approximation, unadjusted $p=0.0137$, within-family Holm-$5$ $p_{\mathrm{holm}}=0.0685$); on the $10$-instance spectral audit subset, \textsc{Pure-BP} has $8$ \texttt{outside\_interior}, $1$ \texttt{fp\_not\_converged}, and $1$ interior point, while TRW has $10/10$ \texttt{outside\_interior} ($0$ common-paired interior instances). \textsc{DIMACS} reports mean Approximation Ratio ($\%$ of proven exact OPT; descriptive $+2.25$ percentage points for raw TRW over \textsc{Pure-BP}, Holm-$5$ $p_{\mathrm{holm}}=1.00$); per-instance metrics appear in Appendix~\ref{app:dimacs}.}
+\label{tab:public_a100}
+\begin{tabular}{lccccccc}
+\toprule
+Public Benchmark & \shortstack{Known\\OPT} & Pure-BP & \textbf{TRW-NCBP} & \textbf{TRW+2Opt} & MS-G($K$) & \shortstack{MS-G\\(Time)} & \shortstack{KaMIS\\(C++)} \\
+\midrule
+\shortstack[l]{SATLIB\\($50$ inst., $N=1209$)} & 403.0 & \shortstack{398.44\\(98.87\%)} & \shortstack{\textbf{398.74}\\\textbf{(98.94\%)}} & \shortstack{\textbf{398.78}\\\textbf{(98.95\%)}} & \shortstack{400.28\\(99.33\%)} & \shortstack{400.24\\(99.32\%)} & \shortstack{402.96\\(99.99\%)} \\
+\addlinespace[2pt]
+\shortstack[l]{DIMACS\\($10$ inst., Avg \%OPT)} & 100.0\% & 90.44\% & \textbf{92.69\%} & \textbf{92.87\%} & 90.31\% & 91.44\% & 99.41\% \\
+\bottomrule
+\end{tabular}
+\end{table}

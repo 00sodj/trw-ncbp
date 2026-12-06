@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[authoryear,round]{natbib}
+\bibpunct{(}{)}{;}{a}{}{,}
+\usepackage{caption}
+\captionsetup{labelfont=bf,labelsep=space}
+\captionsetup[figure]{name=Fig.}
+\renewcommand{\topfraction}{0.86}
+\renewcommand{\bottomfraction}{0.70}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.74}
+\usepackage{hyperref}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{https://doi.org/#1}}}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Tree-Reweighted Neural Cavity Belief Propagation with Caro--Wei Adaptive Decimation for Maximum Independent Set}}
+\author{Zihan Yin\\
+University of Electronic Science and Technology of China (UESTC), Chengdu, China\\
+\small Corresponding author: \href{mailto:2024080910001@std.uestc.edu.cn}{\nolinkurl{2024080910001@std.uestc.edu.cn}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We introduce Tree-Reweighted Neural Cavity Belief Propagation (TRW-NCBP) for the maximum independent set problem. The method weights directed cavity messages using a triangle gate and decodes independent sets through parallel replicas, exact low-degree reductions, and Caro--Wei adaptive decimation. With matched initialization, the gate preserves the trajectory of clipped, damped belief propagation on triangle-free graphs. We also give a sufficient condition for local contraction of a frozen-parameter map at a uniform interior fixed point of an isolated clique.
+
+Three model seeds share a training pool of 96 synthetic graphs with no external exact-solver labels. Across six held-out families, the mean solution size exceeds equal-budget multi-start greedy search with local improvement. On five families, seed-42 paired one-sided tests detect an advantage over its wall-clock-matched variant after within-family multiplicity correction. The diagnostic spectral radius estimate of the frozen map falls below $0.98$ for all 131 eligible synthetic and five eligible public clique-complement instances initially classified as unstable under belief propagation. These estimates concern the audited fixed points. Without retraining, mean solution sizes attain $98.94\%$ of the known optimum on satisfiability conflict graphs and $92.69\%$ on maximum-clique complements ($92.87\%$ with local post-processing). On 1,000-node Erd\H{o}s--R\'enyi graphs, mean solution sizes are 316.80 for TRW-NCBP and 315.87 for the processor-based KaMIS baseline, with mean decoding times of 377 and 1,229 milliseconds under the recorded hardware and budget protocol.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Maximum independent set, belief propagation, neural combinatorial optimization, graph algorithms, spectral diagnostics.
+
+\section{Introduction}
+The Maximum Independent Set (MIS) problem---finding a largest subset $S \subseteq V$ of pairwise non-adjacent vertices in an undirected graph $G=(V,E)$---is a canonical $\mathrm{NP}$-hard combinatorial optimization problem with broad applications in scheduling, wireless resource allocation, bioinformatics, and formal verification. Recent Neural Combinatorial Optimization (NCO) solvers train graph neural networks (GNNs) or generative models to predict node marginals or iteratively construct solutions~\citep{li2018combinatorial,ahn2020learning,karalias2020erdos,schuetz2022combinatorial,qiu2022dimes,sun2023difusco,li2023t2t}. Despite rapid progress, existing unsupervised NCO solvers exhibit three recurring structural limitations:
+
+\begin{enumerate}
+    \item \textbf{Mean-field QUBO mismatch and node-level backtracking echo.} Continuous QUBO relaxations $\mathcal{L}_{\mathrm{QUBO}}(p) = -\sum_i p_i + \gamma\sum_{\{i,j\}\in E} p_i p_j$~\citep{schuetz2022combinatorial} use a soft edge penalty whose objective differs from the hard-core Bethe free energy. In our Round~10 protocol this baseline yields smaller solutions on some clustered families. Moreover, standard node-level GNN message passing echoes messages back along traversed edges, causing oversmoothing on regular and dense graphs.
+    \item \textbf{Short-cycle instability of classical Cavity BP.} Hard-core cavity equations are exact on trees and are commonly used as an approximation on locally tree-like sparse graphs~\citep{mezard2009information,weigt2006message}. However, on graphs with high clustering or dense cliques---such as random geometric graphs (RGG), phase-transition RB instances~\citep{xu2007random}, and classic \textsc{DIMACS} complements~\citep{johnson1996cliques}---the BP updates can oscillate or have locally unstable fixed points ($\rho_{\mathrm{spec}}(J) > 1$).
+    \item \textbf{Fixed-ratio decimation blind-sweeping and OOD overfitting.} Committing a fixed fraction of active vertices per neural pass works on sparse graphs but locks over half the independent set in a single stale step on dense clique graphs whose independence number is small. Conversely, unconstrained neural corrections trained on clustered graphs leak into sparse tree-like graphs, degrading out-of-distribution (OOD) accuracy.
+\end{enumerate}
+
+\paragraph{Contributions.} We resolve these tensions through a unified theoretical and algorithmic framework, \textbf{TRW-NCBP}:
+\begin{itemize}
+    \item \textbf{Bethe-Preserving Tree-Reweighted Cavity Architecture.} Operating directly on $2|E|$ directed edges without forming the $2|E|\times 2|E|$ Hashimoto matrix~\citep{hashimoto1989zeta} explicitly. After one-time triangle preprocessing, the batched forward call takes $O(K[L(|E|H+|V|)+|V|H])$ time for hidden width $H$, depth $L$, and $K$ replicas. TRW-NCBP gates multiplicative reweighting $\rho_{i\to j}$, additive field shifts $\Delta h_{i\to j}$, and bounded damping $\alpha_{i\to j} \in [0.25, 0.75]$ by precomputed incident triangle counts $g_{ij} = \tanh(\log(1+t_{ij}))$.
+    \item \textbf{Label-Free Empirical Elite-Solution Alignment \& Warm-Start Residual Supervision.} Replacing QUBO surrogates with a combined training scheme---cross-solver empirical elite-solution marginal matching, one-step random-peeling feasible completion supervision with Warm-Start continuation rollouts, and final-layer update-energy regularization---improves \textsc{RB-500} by $+4.80$ over the annealed QUBO baseline in the Round~10 ablation (with individual factor attribution left to single-factor sweeps via decoupled codebase switches) and improves Warm-Start decoding quality.
+    \item \textbf{Caro--Wei Adaptive Decimation with Warm-Start Continuation.} Coupling exact degree-$\le 1$ incremental kernelization with Caro--Wei~\citep{caro1979new,wei1981lower} step sizing adapts automatically from single-node precision peeling on dense cliques ($+5.03$ over fixed-ratio peeling on \textsc{RB-500} in the Round~10 controlled ablation) to at most $O(\log N)$ batched forward calls for fixed $\eta$ and bounded residual average degree, while Warm-Start continuation ($L_{\mathrm{warm}} \in \{4, 6\}$) cuts raw decoding latency by $1.43\times$--$2.14\times$ relative to Cold-Start ($12\text{L}$) on the held-out validation suite.
+    \item \textbf{Theoretical Guarantees \& Per-Instance Residual-Verified Fixed-Point / Spectral Diagnostics.} We prove exact Bethe preservation on triangle-free graphs under matching initialization and clipping (Theorem~\ref{thm:bethe_preservation}), a frozen-parameter Hashimoto non-backtracking Jacobian contraction bound on isolated cliques (Theorem~\ref{thm:contraction}), and optimality preservation for the low-degree reduction with $O(\log N)$ batched forward calls at bounded residual average degree and fixed $\eta$ (Theorem~\ref{thm:kernel_carowei}). Across six held-out synthetic topologies and two SHA-256 locked external public suites (\textsc{SATLIB}~\citep{hoos2000satlib} and \textsc{DIMACS}~\citep{johnson1996cliques}), we pair MIS evaluation with active-edge, residual-verified interior fixed-point solving and frozen-operator spectral estimation (complete dense spectrum for at most $400$ active directed edges ($|\vec E_{\mathrm{act}}| \le 400$); Arnoldi Ritz numerical estimates for $|\vec E_{\mathrm{act}}| > 400$) and explicitly report boundary saturation (\texttt{outside\_interior}) whenever converged fixed points exit $(-12, 12)$.
+\end{itemize}
+
+\section{Related Work}
+\paragraph{Neural Combinatorial Optimization for MIS.} Early learning-based MIS solvers combined supervised GNN tree search with exact labels~\citep{li2018combinatorial}, although follow-up audits highlighted the dominant role of classical reduction kernels in tree-search pipelines~\citep{bother2022whats}. Unsupervised approaches such as Erd\H{o}s Goes Neural~\citep{karalias2020erdos} and PI-GNN~\citep{schuetz2022combinatorial} optimize continuous probabilistic or QUBO relaxations directly without labels. Reinforcement learning and iterative deferring frameworks (LwD~\citep{ahn2020learning}), differentiable meta-solvers (DIMES~\citep{qiu2022dimes}), and discrete graph diffusion solvers (DIFUSCO~\citep{sun2023difusco}, T2T~\citep{li2023t2t}) achieve strong performance on RB and \textsc{SATLIB} benchmarks, often evaluated against the C++ branch-and-reduce evolutionary solver \textsc{KaMIS} (\textsc{ReduMIS})~\citep{lamm2017finding} and modern MILP solvers such as \textsc{HiGHS}~\citep{huangfu2018parallelizing}. TRW-NCBP complements these paradigms by grounding the neural operator directly in $O(|E|)$ non-backtracking statistical-physics cavity equations trained solely on $96$ small synthetic graphs with zero exact supervision.
+
+\paragraph{Belief Propagation and Tree-Reweighted Inference.} Hard-core lattice-gas Cavity BP and Survey Propagation have deep roots in statistical physics for random MIS, vertex cover, and $k$-SAT~\citep{braunstein2005survey,weigt2006message,mezard2009information}. Tree-Reweighted Message Passing (TRW)~\citep{wainwright2005map} mitigates loopy overcounting via edge appearance probabilities, while neural BP architectures~\citep{satorras2021neural} learn edge-level message corrections on factor graphs. Meanwhile, the Hashimoto non-backtracking operator~\citep{hashimoto1989zeta} has been shown to eliminate backtracking echo in sparse spectral inference~\citep{krzakala2013spectral}. TRW-NCBP unifies these threads with an exact triangle-gated invariance guarantee on $g(G) \ge 4$ graphs, bounded damping that blocks message-freezing shortcuts, and an explicit non-backtracking Jacobian contraction theorem.
+
+\section{Methodology: TRW-NCBP and Caro--Wei Warm-Start Decoding}
+\label{sec:method}
+
+\subsection{Directed-Edge Non-Backtracking Cavity Update}
+Given an undirected graph $G=(V,E)$, split each edge $\{i,j\} \in E$ into opposite directed edges $(i\to j)$ and $(j\to i)$. Let $t_{ij} = |\mathcal{N}_G(i) \cap \mathcal{N}_G(j)|$ be the number of shared triangles containing $\{i,j\}$---precomputed once on $G$ in $O(\sum_{\{i,j\}\in E}\min(d_i, d_j))$ time---let $c_{ij} = \log(1+t_{ij})$, and define the structural gate $g_{ij} = \tanh(c_{ij}) \in [0, 1)$. At layer $\ell \in \{1, \dots, L\}$, each active directed edge forms the local feature vector
+\[
+z_{i\to j}^{(\ell)} = \Big(h_{i\to j}^{(\ell-1)},\; h_{j\to i}^{(\ell-1)},\; \tilde{S}_{i\to j}^{(\ell-1)},\; \log(1 + d_i),\; c_{ij}\Big) \in \mathbb{R}^5,
+\]
+where $d_i$ is the active degree of $i$ in the current residual subgraph and $\tilde{S}_{i\to j}^{(\ell-1)} = \sum_{k \in \mathcal{N}(i)\setminus\{j\}} \log(1 + e^{h_{k\to i}^{(\ell-1)}})$ is the unweighted active cavity sum. A lightweight two-layer MLP $m_\theta^{(\ell)}$ (hidden width $24$, GELU activation, near-zero output initialization with $\rho$-logit bias $-2.5$ so epoch $0$ starts close to classical BP) predicts three gated quantities. The directed weights $\rho_{i\to j}^{(\ell)}$ are local multiplicative attenuations inspired by tree reweighting. The model imposes the bounds below on each weight:
+\begin{align}
+\rho_{i\to j}^{(\ell)} &= 1 - 0.85\, g_{ij}\, \sigma\!\big(r_\theta^{(\ell)}(z_{i\to j}^{(\ell)})\big) \in (0.15, 1], \\
+\Delta h_{i\to j}^{(\ell)} &= g_{ij}\, f_\theta^{(\ell)}(z_{i\to j}^{(\ell)}), \\
+\alpha_{i\to j}^{(\ell)} &= 0.25 + 0.50\, \sigma\!\big(g_{ij}\, u_\theta^{(\ell)}(z_{i\to j}^{(\ell)})\big) \in [0.25, 0.75].
+\end{align}
+Using $O(|E|)$ reverse-edge subtraction, we compute the strictly non-backtracking tree-reweighted cavity sum without instantiating the $2|E|\times 2|E|$ Hashimoto matrix:
+\begin{equation}
+S_i^{(\ell)} = \sum_{k \in \mathcal{N}(i)} \rho_{k\to i}^{(\ell)} \log\!\left(1 + e^{h_{k\to i}^{(\ell-1)}}\right), \qquad \mathrm{CavitySum}_{i\to j}^{(\ell)} = S_i^{(\ell)} - \rho_{j\to i}^{(\ell)} \log\!\left(1 + e^{h_{j\to i}^{(\ell-1)}}\right),
+\end{equation}
+and update the cavity field with clipping to $[-12, 12]$ (masked to zero on inactive edges):
+\begin{equation}
+h_{i\to j}^{(\ell)} = \mathrm{clip}_{[-12,12]}\!\Big(\big(1 - \alpha_{i\to j}^{(\ell)}\big) h_{i\to j}^{(\ell-1)} + \alpha_{i\to j}^{(\ell)}\!\left(\mu - \mathrm{CavitySum}_{i\to j}^{(\ell)} + \Delta h_{i\to j}^{(\ell)}\right)\Big).
+\end{equation}
+After $L$ layers, final-layer node marginals are read out from the updated cavity fields $h^{(L)}$ via
+\begin{equation}
+S_i^{\mathrm{out}} = \sum_{k \in \mathcal{N}(i)} \rho_{k\to i}^{(L)} \log\!\left(1 + e^{h_{k\to i}^{(L)}}\right), \qquad p_i = \sigma\!\Big(\mathrm{clip}_{[-10,10]}\!\big(\mu - S_i^{\mathrm{out}} + g_i \psi_\theta(S_i^{\mathrm{out}}, \log(1+d_i), \bar{c}_i)\big)\Big),
+\end{equation}
+where $\bar{c}_i = \frac{1}{d_i + 1}\sum_{k \in \mathcal{N}(i)} c_{ik}$ and $g_i = \tanh(\bar{c}_i)$.
+
+\subsection{Label-Free Empirical Elite-Solution Alignment and Warm-Start Residual Supervision}
+To avoid both external exact MILP labels and QUBO objective mismatch, we construct a heuristic elite pool $\mathcal{E} = \{S \in \mathcal{C} : |S| \ge \max_{S'\in\mathcal{C}} |S'| - 1\}$ on each training graph by merging solutions from multi-$\mu$ \textsc{Pure-BP}+2-Opt and multi-start Greedy+2-Opt ($K_{\mathrm{teacher}}=24$ each, with candidates $\mathcal{C}$ deduplicated across both teachers so each unique elite solution receives equal weight). The empirical elite-solution marginal $\bar{y}_i = \frac{1}{|\mathcal{E}|}\sum_{S\in\mathcal{E}} \mathbb{I}(i \in S)$ supervises the full-graph cold-start pass ($L_{\mathrm{cold}}=12$). To align training with Warm-Start decimation, we perform one-step random peeling of $15\%$--$45\%$ of the vertices in a sampled elite solution $S_{\mathrm{pick}} \in \mathcal{E}$ (removing closed neighborhoods) to form a feasible residual completion. The soft residual target $y^{\mathrm{res}}_{\mathrm{act}}$ is $0.95$ for active vertices in that completion and $0.05$ for other active vertices. We skip the residual BCE for an empty residual batch; with probability $0.70$, the residual pass is initialized from the detached full-graph cavity state $h_{\mathrm{init}} = \mathrm{sg}(h^{(0)})$ and executes $L_{\mathrm{ws}} \sim \mathrm{Unif}\{4, 6, 8\}$ refinement layers (and Cold-Start $12$ layers with probability $0.30$). We minimize
+\begin{equation}
+\mathcal{L}(\theta) = \mathcal{L}_{\mathrm{BCE}}\!\big(p^{(0)}, \bar{y}\big) + 0.6\,\mathcal{L}_{\mathrm{BCE}}\!\big(p^{(1)}_{\mathrm{act}}, y^{\mathrm{res}}_{\mathrm{act}}\big) + 0.05\big(\mathcal{O}^{(0)} + \mathcal{O}^{(1)}\big),
+\end{equation}
+For each pass, $\mathcal{O}$ averages $(h_e^{(L)}-h_e^{(L-1)})^2$ over the active directed edges of the packed batch, with denominator $\max(1,|\vec E_{\mathrm{act}}|)$.
+
+\subsection{Warm-Start Multi-\texorpdfstring{$\mu$}{mu} Caro--Wei Decoding}
+At inference time, $K=32$ parallel replicas run independently at fixed, linearly spaced chemical potential offsets $\Delta \mu_k \in [-0.8, 1.8]$ around $\mu_{\mathrm{base}} = 2.2$ (without replica exchange) to diversify search trajectories and select the best feasible independent set. Before each neural step, a queue peels all active vertices of degree $\le 1$, scanning the active vertex set to initialize the queue and updating affected degrees incrementally. On step $0$, TRW-NCBP executes $L_{\mathrm{cold}} = 12$ layers; on subsequent decimation steps, each replica performs within-replica Warm-Start continuation by reusing its own previous fixed-depth cavity state $h^{(t-1)}$ (masked to surviving active edges) and executing $L_{\mathrm{warm}} \in \{4, 6, 8\}$ refinement layers ($L_{\mathrm{warm}} = 6$ frozen on held-out validation). Each replica sorts active probabilities directly on GPU and greedily commits up to $n_{\mathrm{commit}} = \max(1, \lfloor \eta \sum_{v \in V_{\mathrm{act}}} \frac{1}{d_{\mathrm{act}}(v)+1} \rfloor)$ ($\eta = 0.14$) mutually non-adjacent vertices.
+
+\begin{figure}[t]
+\centering
+\fbox{\begin{minipage}{0.96\linewidth}
+\small
+\textbf{Algorithm 1: Warm-Start Multi-$\mu$ Caro--Wei Decoding with TRW-NCBP}\\[3pt]
+\textbf{Input:} Graph $G=(V,E)$, trained TRW-NCBP $f_\theta$, replicas $K=32$, $\eta=0.14$, $L_{\mathrm{cold}}=12$, $L_{\mathrm{warm}}=6$.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+    \item Initialize $V_{\mathrm{act}}^{(k)} \leftarrow V$, $S^{(k)} \leftarrow \emptyset$, offsets $\Delta\mu_k \in [-0.8, 1.8]$ ($k=1,\dots,K$), and $h_{\mathrm{state}} \leftarrow \mathrm{None}$.
+    \item \textbf{while} $\exists k$ such that $V_{\mathrm{act}}^{(k)} \neq \emptyset$ \textbf{do}
+    \item \quad Apply exact incremental degree-$\le 1$ kernelization $\mathcal{K}$ to each $V_{\mathrm{act}}^{(k)}$ and append to $S^{(k)}$.
+    \item \quad \textbf{if} all $V_{\mathrm{act}}^{(k)} = \emptyset$ \textbf{then break}
+    \item \quad Set $L_{\mathrm{cur}} \leftarrow L_{\mathrm{cold}}$ if $h_{\mathrm{state}} = \mathrm{None}$ else $L_{\mathrm{warm}}$.
+    \item \quad $(p, h_{\mathrm{state}}) \leftarrow f_\theta(G, V_{\mathrm{act}}, \Delta\mu, h_{\mathrm{init}}=h_{\mathrm{state}}, \mathrm{steps}=L_{\mathrm{cur}})$.
+    \item \quad \textbf{for} each active replica $k = 1, \dots, K$ \textbf{do}
+    \item \qquad Compute $n_{\mathrm{commit}} \leftarrow \max\!\big(1, \lfloor \eta \sum_{v \in V_{\mathrm{act}}^{(k)}} \frac{1}{d_{\mathrm{act}}^{(k)}(v)+1} \rfloor\big)$.
+    \item \qquad Greedily commit up to $n_{\mathrm{commit}}$ mutually non-adjacent nodes in descending order of $p^{(k)}$; delete closed neighborhoods.
+    \item \textbf{return} a largest set among the replicas. For the optional 2-Opt result, apply $1$-$2$ swap refinement to each replica and return a largest refined set.
+\end{enumerate}
+\end{minipage}}
+\end{figure}
+
+% Include verified rigorous proofs of Theorems 1, 2, and 3
+\input{TRW_NCBP_Theorems_and_Proofs.tex}
+
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Experimental Setup, Baselines, and Frozen-Operator Spectral Auditing}
+\paragraph{Training Protocol.} We train TRW-NCBP exclusively on a shared pool of $96$ small synthetic clustered graphs ($48$ \textsc{RGG-160} with $r \sim \mathrm{Unif}[0.16, 0.22]$ and $48$ \textsc{RB-Inspired} clique-constraint instances with $16$ disjoint $K_{10}$ cliques, $70$--$87$ distinct clique pairs sampled without replacement, and independent cross-clique edge probability $p_{\mathrm{cross}} \sim \mathrm{Unif}[0.32, 0.42]$) using packed sparse batching (batch size $16$, AdamW with cosine decay from $4\times 10^{-3}$ to $5\times 10^{-4}$, $75$ epochs, $\approx 31\text{s}$ per seed on a single NVIDIA A100-SXM4-40GB GPU across $3$ random training seeds $\{42, 1024, 2026\}$ sharing the same $96$-graph training pool; verified run \texttt{run\_20261205\_032131\_02b77e03}). No Erd\H{o}s--R\'enyi or random regular graphs, large graphs, \textsc{SATLIB} instances, or \textsc{DIMACS} graphs are ever seen during training. A disjoint held-out validation suite ($10$ graphs each from \textsc{RGG-200}, \textsc{RB-Inspired-200}, and \textsc{RB-Inspired-500}) selects the Warm-Start depth $L_{\mathrm{warm}}=6$ prior to test evaluation.
+
+\paragraph{Evaluation Suites and Baselines.} We evaluate zero-shot generalization across:
+\begin{enumerate}
+    \item \textbf{Six Held-Out Synthetic Topologies ($245$ test graphs):} $50$ graphs each for \textsc{ER-200} ($p=0.05$), \textsc{5-Reg-200}, \textsc{RGG-200} ($r=0.18$), and \textsc{RB-Inspired-200} (fixed-clique-size generator: $20$ cliques of $K_{10}$, $115$ pairs without replacement, $p_{\mathrm{cross}}=0.38$); $30$ larger clique-constraint graphs for \textsc{RB-Inspired-500} ($50$ cliques of $K_{10}$, $420$ pairs without replacement, $p_{\mathrm{cross}}=0.34$); and $15$ large sparse graphs for \textsc{ER-1000} ($p=0.01$). While inspired by Model~RB~\citep{xu2007random}, this fixed-$k=10$ generator differs from Xu--Li's asymptotic Model~RB definition (where domain size grows as $n^\alpha$ with exact forbidden-tuple counts per constraint); an exact Xu--Li generator is also included in the shared codebase.
+    \item \textbf{Two SHA-256 Locked External Public Benchmarks (Zero-Shot OOD):} $50$ satisfiable 3-SAT conflict graphs from \textsc{SATLIB} (\texttt{CBS\_k3\_n100\_m403\_b10}, $N=1209$, analytical exact $\mathrm{OPT} = 403$)~\citep{hoos2000satlib}, and $10$ canonical \textsc{DIMACS} maximum-clique complement instances~\citep{johnson1996cliques} listed in Appendix~\ref{app:dimacs}. All files were verified against the SHA-256 manifest.
+\end{enumerate}
+Baselines include: (a) \textsc{Pure-BP} wrapped in the \emph{identical} Multi-$\mu$ ($K=32$) Warm-Start Caro--Wei shell; (b) multi-start randomized Min-Degree Greedy + $1$-$2$ swap local search under both equal replica budget \textsc{MS-G($K=32$)} and wall-clock-matched \textsc{MS-G(Time)} budgeted to TRW-NCBP's raw decoding time \texttt{raw\_ms} with in-loop deadline enforcement (every returned candidate is committed before deadline); (c) clique-cover-tightened \textsc{HiGHS} MILP ($0.5\text{s}$ limit, requiring verified closed integer bounds for optimality)~\citep{huangfu2018parallelizing}; and (d) C++ \textsc{KaMIS} (\textsc{ReduMIS})~\citep{lamm2017finding} ($0.5\text{s}$ limit for $N \le 300$, $1.0\text{s}$ for $N > 300$). In Tables~\ref{tab:main_a100} and~\ref{tab:runtime_spectral_a100}, TRW 3-Seed reports the cross-seed mean $\pm$ std of raw decoding (over the three seeds sharing the same $96$-graph training pool), while TRW (s42 raw / +2Opt), single-seed baselines, and per-instance one-sided paired Wilcoxon tests with within-family Holm--Bonferroni correction ($m=5$ baselines on $N\le 500$; $m=4$ on \textsc{ER-1000}) are computed on seed~$42$ over the exact same instances. For the neural decoder, \texttt{raw\_ms} is wall-clock time for GPU-assisted decoding, including CPU kernelization, transfers, and greedy commits. It excludes post-processing, solution verification, and the separate spectral audit. Wilcoxon tests preserve ties in paired differences and use SciPy's automatic p-value method. Every returned solution is verified for zero edge conflicts.
+
+\paragraph{Per-Instance Residual-Verified Fixed-Point and Frozen-Operator Spectral Auditing.} On dense clique graphs, raw \textsc{Pure-BP} updates frequently hit the $-12$ clipping floor ($\sigma(-12) \approx 6\times 10^{-6}$), causing naive final-iterate Jacobians to underestimate instability. On every audited instance, we capture the step-$0$ active-node mask and frozen parameters $(\rho, \alpha, \Delta h)$ of the single replica closest to $\mu_{\mathrm{base}}$ ($\mu\approx2.23871$ for $K=32$, outside inference timing), filter to active directed edges, solve the unclipped fixed-point equation in \texttt{float64} until $\|h^* - \mathcal{F}_{\rho,\alpha,\Delta h}(h^*)\|_\infty \le 10^{-6}$, verify the Theorem~\ref{thm:contraction} interior condition $h^* \in (-12, 12)$, and estimate the dominant spectral radius of the frozen-parameter Jacobian $J(h^*)$ via dense eigendecomposition of the full matrix ($|\vec E_{\mathrm{act}}| \le 400$) or matrix-free Arnoldi Ritz iteration ($|\vec E_{\mathrm{act}}| > 400$, requiring candidate eigenpair residual $\le 10^{-3}$). We distinguish residual-verified interior fixed-point approximation from numerical spectral classification: while all eigensolves in these test-suite audits use the Arnoldi route ($|\vec E_{\mathrm{act}}| > 400$) and produce numerical Ritz estimates when successful (which verify the candidate dominant eigenpair residual without constituting an exhaustive full-spectrum upper-bound certificate), all counts and averages apply strictly to the audited near-base replica and its frozen operator $J(h^*)$. Any converged fixed point exiting $(-12, 12)$ is flagged \texttt{outside\_interior} and excluded from interior stabilization counts; unconverged iterates remain counted as failures regardless of their final value range; near-threshold estimates ($|\rho_{\mathrm{spec}} - 1| \le 0.02$) are excluded from stabilization counts; and any clearly BP-unstable interior instance ($\rho_{\mathrm{spec}}^{\mathrm{BP}} > 1.02$) remains in the denominator even if TRW fails, exits $(-12, 12)$, or lands in the gray zone. We also record the final-layer update energy from the first decoder call. For each active directed edge $(k,e)$ in the batch $\mathcal{A}$, it measures the squared layer-to-layer change, averaged across replicas and active directed edges: $\mathcal{O}=\frac{\sum_{(k,e)\in\mathcal{A}}(h_{k,e}^{(L)}-h_{k,e}^{(L-1)})^2}{\max(1,|\mathcal{A}|)}$.
+
+\subsection{Main Synthetic Multi-Seed Results and Frozen-Operator Spectral Audits}
+Tables~\ref{tab:main_a100}--\ref{tab:runtime_spectral_a100} and Figure~\ref{fig:osc_spectral} summarize our $3$-seed held-out A100 evaluation ($L_{\mathrm{warm}}=6$):
+
+\begin{itemize}
+    \item \textbf{Paired Statistical Comparisons Against Multi-Start Heuristics and Descriptive Comparison Against C++ KaMIS.} Raw \textsc{TRW-NCBP} decoding (without 2-Opt post-processing) achieves higher mean MIS size than \textsc{MS-G($K=32$)} on all six synthetic topologies. In seed-$42$ per-instance one-sided paired Wilcoxon tests against wall-clock-matched \textsc{MS-G(Time)} with within-family Holm--Bonferroni correction ($m=5$ on $N\le 500$; $m=4$ on \textsc{ER-1000}), \textsc{TRW-NCBP} detects a statistically significant advantage on \emph{five of six} families (\textsc{ER-200}: $p_{\mathrm{holm}}=1.79\times 10^{-5}$; \textsc{5-Reg-200}: $1.22\times 10^{-4}$; \textsc{RB-Inspired-200}: $1.13\times 10^{-4}$; \textsc{RB-Inspired-500}: $1.83\times 10^{-4}$; \textsc{ER-1000}: $1.22\times 10^{-3}$, $+10.87$ nodes over \textsc{MS-G(Time)}'s $305.93$). The seed-$42$ paired test did not detect an advantage over \textsc{MS-G(Time)} on \textsc{RGG-200} ($3$-seed raw $27.35 \pm 0.04$, seed-$42$ raw $27.40$ and $+2\text{Opt}$ $27.44$ vs.\ \textsc{MS-G(Time)} $27.36$, $p_{\mathrm{holm}}=1.00$). Descriptively against C++ \textsc{KaMIS}, on zero-shot \textsc{ER-1000}, mean raw solution sizes were $316.80$ ($3$-seed $316.80 \pm 0.00$) for \textsc{TRW-NCBP} and $315.87$ for \textsc{KaMIS} (seed-$42$ \textsc{Pure-BP} attained $317.00$), with mean decoding times of $377\text{ms}$ (GPU-assisted raw decoding) and $1{,}229\text{ms}$ (CPU, $1.0\text{s}$ solver limit) under the reported GPU/CPU hardware and budget protocol, respectively. On \textsc{5-Reg-200}, mean sizes were $74.43 \pm 0.02$ ($74.40$ raw / $74.42$ +2-Opt on seed~$42$) in $153\text{ms}$ (GPU) versus $74.56$ in $549\text{ms}$ for \textsc{KaMIS} (CPU, $0.5\text{s}$ limit).
+    \item \textbf{Per-Instance Frozen-Operator Spectral Audits ($131/131$ Below Threshold) and Update-Energy Ratio.} Across all $245$ held-out synthetic graphs, $242$ form common-paired interior instances and $241/245$ pairs are classifiable outside the $\pm 0.02$ gray zone on the audited near-base replica ($2$ outside-interior, $1$ gray-zone, $1$ Arnoldi non-converged; common-paired Arnoldi Ritz mean drops from $1.18 \to 0.90$, all fixed-point residuals $\le 10^{-6}$ and eigenpair residuals $\le 8.44\times 10^{-7}$). The frozen-operator spectral radius estimate was below the audit threshold ($< 0.98$) on all \textbf{$131/131$ ($100\%$)} initially BP-unstable eligible synthetic instances---$1/1$ on \textsc{5-Reg-200}, $50/50$ on \textsc{RGG-200} ($1.12 \to 0.87$), $50/50$ on \textsc{RB-Inspired-200} ($1.56 \to 0.89$), and $30/30$ on \textsc{RB-Inspired-500} ($1.63 \to 0.89$)---with $0$ graphs initially below $0.98$ crossing above $1.02$. On the three clustered/clique synthetic families, TRW-NCBP exhibits a $29\times$--$77\times$ final-layer update-energy ratio relative to \textsc{Pure-BP} (\textsc{RGG-200}: $3.87 \to 0.051$, $77\times$; \textsc{RB-Inspired-200}: $14.07 \to 0.240$, $59\times$; \textsc{RB-Inspired-500}: $17.96 \to 0.614$, $29\times$; \textsc{5-Reg-200}: $0.008$).
+    \item \textbf{Honest Comparison vs.\ Pure-BP and Runtime Overhead.} Because \textsc{Pure-BP} operates inside our identical fixed multi-$\mu$ ($K=32$) parallel-replica and Caro--Wei shell, low-$\mu$ replicas remain competitive on uniform synthetic cliques (\textsc{RB-Inspired-200}: $17.34$ vs.\ $17.11$; \textsc{RB-Inspired-500}: $38.97$ vs.\ $38.86$ raw and $39.00$ with 2-Opt; \textsc{ER-1000}: $317.00$ vs.\ $316.80$). On the held-out \textsc{RB-Inspired-500} validation suite, however, Warm-Trained TRW-NCBP ($6\text{L}$ and Cold-Start $12\text{L}$, both $39.50$) surpasses Cold \textsc{Pure-BP} ($39.00$) by $+0.50$ (Section~\ref{sec:ablation}), and on irregular real-world \textsc{DIMACS} structures \textsc{Pure-BP} suffers pronounced failures such as \texttt{keller4} ($7/11$) where TRW-NCBP reaches $11/11$ (Section~\ref{sec:public}). Mean raw TRW-NCBP decoding takes $1.25\times$--$2.56\times$ as long as \textsc{Pure-BP} ($104$--$351\text{ms}$ on GPU). CPU \textsc{KaMIS} takes $2.77\times$--$3.58\times$ as long as TRW-NCBP on \textsc{ER-200}, \textsc{5-Reg-200}, \textsc{RB-Inspired-500}, and \textsc{ER-1000} under the stated hardware and budget protocol. Under a $0.5\text{s}$ CPU limit, \textsc{HiGHS} solves geometric \textsc{RGG-200} strongly ($27.94$) via tight clique covers, but stalls on \textsc{ER-200} ($2.24$), \textsc{5-Reg-200} ($5.16$), \textsc{RB-Inspired-200} ($0.90$), and \textsc{RB-Inspired-500} ($19.73$).
+\end{itemize}
+
+\input{tab_main_a100.tex}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.52\textheight,keepaspectratio]{fig_oscillation_spectral_a100.pdf}
+\caption{(a) Final-layer cavity update energy on a log scale across six held-out synthetic families on A100 ($29\times$--$77\times$ final-layer update-energy ratio on the three clustered/clique families; $0.008$ on \textsc{5-Reg-200}). (b) Common-paired interior frozen-operator Arnoldi Ritz spectral estimates (single near-base replica per graph, residual-verified interior fixed points $\|h^*-\mathcal{F}(h^*)\|_\infty \le 10^{-6}$, $h^*\in(-12,12)$, eigenpair residual $\le 10^{-3}$; $242$ common-paired interior and $241$ classifiable out of $245$ graphs): the TRW estimate is below the $0.98$ audit threshold on all $131/131$ initially BP-unstable eligible instances ($50/50$ \textsc{RGG-200}, $50/50$ \textsc{RB-Inspired-200}, $30/30$ \textsc{RB-Inspired-500}, $1/1$ \textsc{5-Reg-200}).}
+\label{fig:osc_spectral}
+\end{figure}
+
+\subsection{Controlled Round~10 Ablations and A100 Held-Out Validation Pareto Analysis}
+\label{sec:ablation}
+To compare architectural, training, and decoding variants, Table~\ref{tab:ablation_results} and Figure~\ref{fig:ablations} report our frozen Round~10 $5$-group controlled ablation study conducted under the base Cold-Trained protocol (NVIDIA L4, $70$ epochs, $K_{\mathrm{teacher}}=12$, $L_{\mathrm{warm}}=4$, seed $42$), followed by our A100 held-out validation $L_{\mathrm{warm}} \in \{4, 6, 8, 12\}$ Pareto sweep in Figure~\ref{fig:pareto_a100}:
+
+\begin{enumerate}
+    \item \textbf{Combined Training Scheme vs.\ Annealed QUBO (Ablation 1, Round~10).} The combined training scheme and the annealed QUBO baseline produce different outcomes on clustered graphs. In this comparison, the QUBO variant exhibits final-layer update energy of $146.3$--$285.2$, while the combined scheme yields $+0.90$ on \textsc{RGG-200}, $+0.72$ on \textsc{RB-Crit-200}, and $+4.80$ on \textsc{RB-500} ($33.83 \to 38.63$). Because this Round~10 QUBO baseline simultaneously omitted residual supervision and update-energy regularization, individual factor attribution is left to single-factor sweeps using the decoupled switches provided in our codebase.
+    \item \textbf{Bethe-Preserving Gate (Ablation 2, Round~10).} Under the Round~10 \textsc{5-Reg-200} ablation protocol, removing the triangle gate $g_{ij}$ increases final-layer update energy from $0.004$ to $0.075$ ($18.8\times$) and reduces observed \textsc{5-Reg-200} MIS size from $74.36$ to $74.28$, demonstrating lower update energy and higher observed quality on this benchmark under the reported protocol.
+    \item \textbf{Multiplicative TRW Reweighting $\rho$ (Ablation 3, Round~10).} Disabling $\rho$ (while retaining additive $\Delta h$ and learned damping $\alpha$) degrades performance across all three clustered/clique benchmarks: $-0.16$ on \textsc{RGG-200}, $-0.24$ on \textsc{RB-Crit-200} (with $2.2\times$ higher update energy, $0.159 \to 0.353$), and $-0.50$ on \textsc{RB-500} ($38.63 \to 38.13$), isolating the added contribution of multiplicative edge reweighting beyond $\Delta h$ and learned damping $\alpha$.
+    \item \textbf{Caro--Wei Adaptive Decimation (Ablation 4, Round~10).} Replacing Caro--Wei with fixed $6\%$ node decimation suffers severe blind-sweeping on dense clique graphs, collapsing \textsc{RB-Crit-200} by $-1.48$ ($17.10 \to 15.62$) and \textsc{RB-500} by $-5.03$ ($38.63 \to 33.60$).
+    \item \textbf{Warm-Start Continuation and Held-Out Validation Pareto Sweep (Ablation 5 \& Figure~\ref{fig:pareto_a100}).} Under Round~10 Cold-Training, Warm-Start ($12\text{L} \to 4\text{L}$) yields up to $2.28\times$ speedup on \textsc{RB-500} ($1783 \to 783\text{ms}$) at a $-0.44$ cost ($39.07 \to 38.63$). On our disjoint A100 held-out validation suite ($10$ graphs per family), Warm-Start trajectory training lifts \textsc{RB-Inspired-500} quality at $L_{\mathrm{warm}}=6$ from $38.80$ ($854\text{ms}$, Cold-Trained) to \textbf{$39.50$} ($853\text{ms}$, Warm-Trained)---matching Cold-Start $12\text{L}$ ($39.50$ at $1442\text{ms}$) at $1.69\times$ lower latency and beating Cold \textsc{Pure-BP} ($39.00$) by $+0.50$---while $L_{\mathrm{warm}}=4$ attains $39.30$ at $2.14\times$ lower latency ($675\text{ms}$). Across \textsc{RGG-200}, \textsc{RB-Inspired-200}, and \textsc{RB-Inspired-500}, Warm-Start ($4\text{L}$/$6\text{L}$) delivers $1.43\times$--$2.14\times$ raw latency speedup over Cold-Start $12\text{L}$, leading us to freeze $L_{\mathrm{warm}}=6$ on validation before evaluating all test suites.
+\end{enumerate}
+
+\input{tab_ablation_r10.tex}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.52\textheight,keepaspectratio]{fig_ablation_comparison.pdf}
+\caption{Five-group controlled ablation on (a) \textsc{RB-Crit-200} and (b) \textsc{RB-500} (frozen Round~10 Cold-Trained protocol on L4). Removing $\rho$, reverting to QUBO loss, or using fixed-ratio decimation causes pronounced drops.}
+\label{fig:ablations}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.52\textheight,keepaspectratio]{fig_warmstart_pareto_a100.pdf}
+\caption{(a) Held-out A100 validation Pareto sweep on \textsc{RB-Inspired-500} ($10$ validation graphs): Warm-Start trajectory training at $L_{\mathrm{warm}}=6$ attains $39.50$ in $853\text{ms}$---matching Cold-Start $12\text{L}$ ($39.50$, $1442\text{ms}$), outperforming Cold-Trained $6\text{L}$ ($38.80$), and surpassing Cold \textsc{Pure-BP} ($39.00$) by $+0.50$. (b) Warm-Start raw latency speedups ($1.43\times$--$2.14\times$ relative to Cold-Start $12\text{L}$) across the three clustered validation families.}
+\label{fig:pareto_a100}
+\end{figure}
+
+\subsection{Zero-Shot Generalization on External Public Benchmarks (SATLIB and DIMACS)}
+\label{sec:public}
+To test true out-of-distribution generalization beyond synthetic generators, we evaluate our A100 seed-$42$ model---trained \emph{solely} on $96$ small synthetic $N=160$ graphs with zero retraining---on SHA-256 locked \textsc{SATLIB} and classic \textsc{DIMACS} clique complements (Table~\ref{tab:public_a100}, Figure~\ref{fig:public_benchmarks}, and per-instance details in Appendix~\ref{app:dimacs}).
+
+\begin{itemize}
+    \item \textbf{DIMACS Classic Clique Complements ($92.69\%$ Raw / $92.87\%$ +2-Opt; Descriptive $+2.25$ Percentage Points Over Pure-BP).} Across the $10$ canonical \textsc{DIMACS} graphs, zero-shot \textsc{TRW-NCBP} achieves \textbf{$92.69\%$ of proven exact OPT} raw (\textbf{$92.87\%$} with optional 2-Opt), showing descriptive differences of $+2.25$ percentage points over \textsc{Pure-BP} ($90.44\%$; paired Wilcoxon with exact rational-ratio ties preserved, within-family Holm-$5$ $p_{\mathrm{holm}}=1.00$), $+2.38$ percentage points over \textsc{MS-G($K=32$)} ($90.31\%$), and $+1.25$ percentage points over wall-clock-matched \textsc{MS-G(Time)} ($91.44\%$). In per-instance frozen-operator interior spectral auditing on the near-base replica ($8/10$ common-paired interior instances, $10/10$ TRW interior; Arnoldi Ritz estimates with eigenpair residual $\le 5.06\times 10^{-7}$), the frozen-operator spectral radius estimate was below the audit threshold ($< 0.98$) on all \textbf{$5/5$ ($100\%$)} initially BP-unstable eligible instances (\texttt{C250.9}, \texttt{brock200\_2}, \texttt{brock200\_4}, \texttt{keller4}, \texttt{p\_hat300-1}: $\rho_{\mathrm{spec}}$ estimate $\in [1.12, 2.29] \to [0.76, 0.90]$, common-paired interior mean $1.44 \to 0.84$, Figure~\ref{fig:public_benchmarks}(b)); on the remaining $2/10$ instances (\texttt{p\_hat300-2}, \texttt{p\_hat300-3}), \textsc{Pure-BP}'s fixed point exits $(-12, 12)$ (\texttt{outside\_interior}) while \textsc{TRW-NCBP} has interior Ritz estimates of $0.85$ and $0.81$. On \texttt{keller4} ($N=171, M=5100, \mathrm{OPT}=11$), \textsc{Pure-BP} exhibits large update energy ($\mathcal{O}=16.68$, Ritz estimate $1.64$) and reaches $7/11$ ($63.6\%$ OPT), whereas \textsc{TRW-NCBP} yields a Ritz estimate of $0.84$ ($24\times$ lower update energy, $0.707$) and recovers the \textbf{exact global optimum $11/11$ ($100\%$ OPT)} in $123\text{ms}$. On $75\%$-dense \texttt{p\_hat300-1} ($M=33{,}917$), \textsc{TRW-NCBP} reduces the Ritz estimate from $2.29 \to 0.78$ ($87\times$ lower update energy, $0.229$) and attains exact $8/8$ OPT (vs.\ $7/8$ for both \textsc{MS-G} baselines). \textsc{TRW-NCBP} also attains exact $100\%$ OPT on \texttt{C125.9} ($34/34$) and \texttt{p\_hat300-2} ($25/25$).
+    \item \textbf{SATLIB 3-SAT Conflict Graphs ($98.94\%$ OPT; Quality vs.\ Speed Trade-Off).} On $50$ SHA-256 locked \textsc{SATLIB} instances ($N=1209$, analytical exact $\mathrm{OPT}=403$), zero-shot \textsc{TRW-NCBP} attains \textbf{$398.74 / 403.0$ ($98.94\%$ OPT)} raw in $525\text{ms}$ on GPU (\textbf{$398.78 / 403.0$}, $98.95\%$ with optional 2-Opt), a $+0.30$-node raw gain over \textsc{Pure-BP} ($398.44$, $98.87\%$; one-sided paired Wilcoxon with tie-preserving ranks and a normal approximation, unadjusted $p=0.0137$, within-family Holm-$5$ $p_{\mathrm{holm}}=0.0685$). Under the reported hardware/budget protocol, raw TRW-NCBP decoding runs $1.80\times$ faster than \textsc{MS-G($K=32$)} ($943\text{ms}$, $400.28$) and $2.12\times$ faster than CPU \textsc{KaMIS} ($1{,}111\text{ms}$, $402.96$), while both \textsc{MS-G(Time)} ($400.24$, $99.32\%$, $+0.37$ percentage points above TRW) and \textsc{KaMIS} ($402.96$, $99.99\%$) achieve higher solution quality on \textsc{SATLIB}. On the $10$-instance \textsc{SATLIB} spectral audit subset for A100, \textsc{Pure-BP} yields $8$ \texttt{outside\_interior}, $1$ \texttt{fp\_not\_converged}, and $1$ interior point ($0.92$), whereas \textsc{TRW-NCBP} yields $10/10$ \texttt{outside\_interior} (leaving $0$ common-paired interior instances), underscoring why our Theorem~\ref{thm:contraction} interior-domain guard reports \texttt{outside\_interior} transparently rather than extrapolating unclipped Jacobians onto saturated sparse 3-SAT graphs.
+\end{itemize}
+
+\input{tab_public_a100.tex}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.52\textheight,keepaspectratio]{fig_public_benchmarks_a100.pdf}
+\caption{Zero-shot OOD evaluation on SHA-256 locked external public benchmarks (A100). (a) Mean approximation ratio ($\%$ of known exact OPT) on \textsc{SATLIB} ($50$ instances) and \textsc{DIMACS} ($10$ classic clique complements). (b) Interior frozen-operator Arnoldi Ritz spectral estimates on the $5$ initially BP-unstable eligible \textsc{DIMACS} instances ($8/10$ common-paired interior; single near-base replica, $\|h^*-\mathcal{F}(h^*)\|_\infty \le 10^{-6}$, eigenpair residual $\le 10^{-3}$): the TRW estimate falls below $0.98$ on all $5/5$ instances, and the TRW-NCBP decoder attains the optimum of $11$ on \texttt{keller4} (on \texttt{p\_hat300-2/3}, \textsc{Pure-BP} exits $(-12,12)$ while TRW has interior Ritz estimates of $0.85$ and $0.81$).}
+\label{fig:public_benchmarks}
+\end{figure}
+
+\section{Conclusion and Limitations}
+We presented TRW-NCBP, a directed-edge neural cavity solver bridging statistical-physics belief propagation and neural combinatorial optimization. By uniting an exact triangle-gated Bethe trajectory-preservation mechanism (Theorem~\ref{thm:bethe_preservation}), a frozen-parameter Hashimoto contraction condition on isolated cliques (Theorem~\ref{thm:contraction}), label-free empirical elite-solution alignment with within-replica Warm-Start trajectory training, and Caro--Wei adaptive decimation (Theorem~\ref{thm:kernel_carowei}), TRW-NCBP achieves statistically significant seed-$42$ paired gains over wall-clock-matched Greedy+2-Opt on five of six held-out synthetic families ($p_{\mathrm{holm}} \le 1.22\times 10^{-3}$; no detected advantage on \textsc{RGG-200}, $p_{\mathrm{holm}} = 1.00$), attains $98.94\%$ OPT on \textsc{SATLIB} and $92.69\%$ raw ($92.87\%$ +2-Opt) OPT on \textsc{DIMACS}, and on zero-shot \textsc{ER-1000} achieves descriptive mean raw size $316.80$ in $377\text{ms}$ (GPU) versus $315.87$ in $1{,}229\text{ms}$ for C++ \textsc{KaMIS} (CPU, $1.0\text{s}$ limit) under the reported hardware and budget protocol. In frozen-operator interior audits on the near-base replicas (complete dense spectra for $|\vec E_{\mathrm{act}}|\le 400$; Arnoldi Ritz numerical estimates for $|\vec E_{\mathrm{act}}|>400$), the frozen-operator spectral radius estimate was below the audit threshold ($< 0.98$) on all $131/131$ initially BP-unstable eligible synthetic instances ($242$ common-paired interior, $241$ classifiable out of $245$; $29\times$--$77\times$ final-layer update-energy ratio on the three clustered/clique families) and all $5/5$ eligible \textsc{DIMACS} instances ($8$ common-paired interior out of $10$).
+
+\paragraph{Limitations and Future Work.} First, because the structural gate $g_{ij}$ is driven by $3$-cycle counts $t_{ij}$, TRW-NCBP leaves updates identical to clipped $0.5$-damped BP on triangle-free graphs with even cycles (e.g., $C_4$ or bipartite graphs, where classical BP can still exhibit positive update energy or local instability); extending the gate to $4$-cycle motifs while retaining tree invariance is a natural next step. Second, on high-degree sparse 3-SAT graphs (\textsc{SATLIB}), unclipped cavity fixed points frequently saturate $|h^*|\ge 12$, placing them outside the interior domain of Theorem~\ref{thm:contraction}; moreover, the full neural solver involves state-dependent parameters, clipping, Warm-Start continuation, and sequential decimation, and for large graphs ($|\vec E_{\mathrm{act}}|>400$) matrix-free Arnoldi Ritz estimates verify the candidate dominant eigenpair residual without providing an exhaustive full-spectrum upper-bound certificate. Extending stability analysis directly to the clipped full-network JVP operator and computable full-spectrum bounds is an important direction. Third, on small-to-medium dense benchmarks and \textsc{SATLIB} where specialized C++ branch-and-reduce heuristics (\textsc{KaMIS}) or matched-time local search (\textsc{MS-G(Time)}) achieve higher quality, combining TRW-NCBP marginals as a fast neural branching oracle inside C++ solvers and benchmarking against modern neural MIS solvers under matched training/decoding budgets remain important avenues for future work.
+
+\section*{Statements and Declarations}
+\paragraph{Data Availability.} The bundled experiment configuration and graph generators reproduce the synthetic training, validation, and test suites from seeds $42$, $555$, and $777$, respectively. The public benchmarks comprise $50$ SATLIB conflict graphs~\citep{hoos2000satlib} and $10$ DIMACS clique complements~\citep{johnson1996cliques}. The canonical public benchmark manifest in Online Resource~1 records the original URLs and SHA-256 hashes for all $60$ input files. Online Resource~1 also contains per-instance results, verification manifests, and checkpoints for the A100 run and L4 replication, along with the locked statistical releases. The A100 archive retains $45$ aggregate validation grid entries and the selected warm-start depth ($L_{\mathrm{warm}}=6$). Per-instance validation results, instance IDs, and graph hashes are unavailable for that run. The L4 archive contains its manifest of $30$ validation graphs and $450$ per-instance measurements. Its validation sweep selected depth $4$, and its benchmark evaluation used a fixed depth of $6$ to match the A100 protocol.
+
+\paragraph{Code Availability.} Online Resource~1 contains the solver source, experiment notebooks, dependency snapshots, verification tests, and manuscript artifact builder. It includes the project MIT license. Third-party benchmarks and KaMIS are obtained separately under their respective terms. Figures were generated with Matplotlib.
+
+\paragraph{Online Resource 1.} Source code, benchmark manifests, checkpoints, per-instance test records, and scripts to rebuild the tables and figures.
+
+\paragraph{Funding.} No external funding was received for conducting this study.
+
+\paragraph{Competing Interests.} The author declares no competing financial or non-financial interests relevant to the content of this article.
+
+\paragraph{AI-Assisted Preparation.} OpenAI Codex assisted with manuscript revisions, software checks, and preparation of the reproducibility archive.
+
+\begingroup
+\setlength{\bibsep}{2.5pt}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\endgroup
+
+\clearpage
+\appendix
+\section{Per-Instance DIMACS Benchmark Breakdown}
+\label{app:dimacs}
+
+Tables~\ref{tab:dimacs_detail} and~\ref{tab:dimacs_spectral} report the complete per-instance quality, graph dimensions, final-layer update energy, frozen-operator Arnoldi Ritz spectral estimates, and GPU decoding latencies across all $10$ SHA-256 locked canonical \textsc{DIMACS} maximum-clique complement graphs~\citep{johnson1996cliques} evaluated zero-shot by the A100 seed-$42$ \textsc{TRW-NCBP} model ($L_{\mathrm{warm}}=6$, trained solely on $96$ synthetic $N=160$ graphs). Vertex counts $N$, complement edge counts $M$, and reference optima ($\alpha(\bar{G}) = \omega(G)$) follow the pinned benchmark manifest.
+
+\input{tab_dimacs_a100.tex}
+
+\end{document}

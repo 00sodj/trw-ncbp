@@ -1,0 +1,74 @@
+{
+  "warm_seed42": {
+    "elapsed_s": 31.16913238699999,
+    "seed": 42,
+    "steps_applied": 450,
+    "empty_residual_skips": 0,
+    "skipped_batches": [],
+    "final_loss": 0.5026951432228088,
+    "switches": {
+      "use_gate": true,
+      "use_rho": true,
+      "use_learned_alpha": true,
+      "use_delta_h": true,
+      "loss_mode": "elite_bce",
+      "use_residual_loss": true,
+      "use_osc_reg": true,
+      "warm_start_train": true
+    }
+  },
+  "warm_seed1024": {
+    "elapsed_s": 30.112969582000005,
+    "seed": 1024,
+    "steps_applied": 450,
+    "empty_residual_skips": 0,
+    "skipped_batches": [],
+    "final_loss": 0.4689038395881653,
+    "switches": {
+      "use_gate": true,
+      "use_rho": true,
+      "use_learned_alpha": true,
+      "use_delta_h": true,
+      "loss_mode": "elite_bce",
+      "use_residual_loss": true,
+      "use_osc_reg": true,
+      "warm_start_train": true
+    }
+  },
+  "warm_seed2026": {
+    "elapsed_s": 30.88645267200002,
+    "seed": 2026,
+    "steps_applied": 450,
+    "empty_residual_skips": 0,
+    "skipped_batches": [],
+    "final_loss": 0.5142654776573181,
+    "switches": {
+      "use_gate": true,
+      "use_rho": true,
+      "use_learned_alpha": true,
+      "use_delta_h": true,
+      "loss_mode": "elite_bce",
+      "use_residual_loss": true,
+      "use_osc_reg": true,
+      "warm_start_train": true
+    }
+  },
+  "cold_seed42": {
+    "elapsed_s": 36.10176379300003,
+    "seed": 42,
+    "steps_applied": 450,
+    "empty_residual_skips": 0,
+    "skipped_batches": [],
+    "final_loss": 0.480376273393631,
+    "switches": {
+      "use_gate": true,
+      "use_rho": true,
+      "use_learned_alpha": true,
+      "use_delta_h": true,
+      "loss_mode": "elite_bce",
+      "use_residual_loss": true,
+      "use_osc_reg": true,
+      "warm_start_train": false
+    }
+  }
+}

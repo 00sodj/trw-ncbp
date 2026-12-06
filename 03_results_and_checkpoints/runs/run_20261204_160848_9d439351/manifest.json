@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.0",
+  "run_id": "run_20261204_160848_9d439351",
+  "status": "published",
+  "environment": {
+    "python_version": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "timestamp_utc": "2026-12-04T16:29:55Z",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.16.3",
+    "networkx_version": "3.7",
+    "matplotlib_version": "3.10.0",
+    "torch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_device_name": "Tesla T4",
+    "torch_num_threads": 4
+  },
+  "config": {
+    "seeds": [
+      42,
+      1024,
+      2026
+    ],
+    "n_train_graphs": 96,
+    "teacher_K": 24,
+    "train_epochs": 75,
+    "batch_size": 16,
+    "lr": 0.004,
+    "K_eval": 32,
+    "L_cold": 12,
+    "L_warm": 6,
+    "L_warm_sweep": [
+      4,
+      6,
+      8,
+      12
+    ],
+    "warm_train_steps": [
+      4,
+      6,
+      8
+    ],
+    "eta_carowei": 0.14,
+    "n_eval_200": 50,
+    "n_eval_500": 30,
+    "n_eval_1000": 15,
+    "n_eval_satlib": 50,
+    "highs_time_limit": 0.5,
+    "kamis_time_limit_small": 0.5,
+    "kamis_time_limit_large": 1.0,
+    "output_root": "/content/drive/MyDrive/AI4Sci/03_results_and_checkpoints/runs",
+    "data_cache": "/content/public_benchmarks_v2"
+  },
+  "artifacts_sha256": {
+    "trw_ncbp_seed42.pt": "3ca4a305db68c52971eff085d8a48b15dc7eb7e43ac0debfd7faecf060a9ce11",
+    "trw_ncbp_seed1024.pt": "195e63a9a0a51e3148cf6b0f07cc73fa608b6e9e84b6c7e213d11158877ea7fd",
+    "trw_ncbp_seed2026.pt": "62648cb2839e33af1f11073ea0b23845db2067e199ae5a4989dda46b21d4032b",
+    "per_instance_synthetic.json": "63cce63d27e1783071efe1b13f3c2dd5a2f71719b888299bd6c8a47a778bd2c9",
+    "summary_synthetic.json": "cc1f09e8830147d8a17ca506353ce13b09e91ad0cec04f9c4ca101bf4b0cc9b2",
+    "spectral_audit_summary.json": "edcfd7bedc879ad8724757200520971ebd3cf3fbb10bb55ce29e0cab82bc2d5e",
+    "train_logs.json": "64a8de0465cb9b7a675d176ea8d1e75237790743d00f5aa7bbbd51cdc94ce625",
+    "manifest_dimacs.json": "9acbbe33695a755ecd3ad64d25ba080d28f396151f2f20ac93bf323ca61734cf"
+  },
+  "metadata": {
+    "kamis_available": true
+  }
+}

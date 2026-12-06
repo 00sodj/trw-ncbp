@@ -1,0 +1,66 @@
+{
+  "overall": {
+    "total_instances": 10,
+    "threshold": 1.0,
+    "near_threshold_tol": 0.02,
+    "strict_evidence": true,
+    "fp_tol_max": 1e-05,
+    "both_certified_interior_count": 0,
+    "bp_unstable_total": 0,
+    "stabilized_certified_count": 0,
+    "stabilization_fraction": "0/0",
+    "bp_unstable_trw_still_unstable_count": 0,
+    "bp_unstable_trw_gray_zone_count": 0,
+    "bp_unstable_trw_outside_interior_count": 0,
+    "bp_unstable_trw_failed_or_missing_count": 0,
+    "destabilized_count": 0,
+    "gray_zone_any_count": 0,
+    "outside_interior_any_count": 10,
+    "invalid_evidence_any_count": 0,
+    "bp_failed_or_missing_count": 0,
+    "trw_failed_or_missing_count": 0,
+    "bp_interior_coverage_count": 1,
+    "trw_interior_coverage_count": 0,
+    "bp_sr_mean_interior": 0.9178100767785093,
+    "trw_sr_mean_interior": null,
+    "paired_common_interior_count": 0,
+    "bp_sr_mean_paired_common": null,
+    "trw_sr_mean_paired_common": null,
+    "eig_method_counts": {
+      "arnoldi_ritz_approx": 1
+    }
+  },
+  "by_family": {
+    "SATLIB": {
+      "total_instances": 10,
+      "threshold": 1.0,
+      "near_threshold_tol": 0.02,
+      "strict_evidence": true,
+      "fp_tol_max": 1e-05,
+      "both_certified_interior_count": 0,
+      "bp_unstable_total": 0,
+      "stabilized_certified_count": 0,
+      "stabilization_fraction": "0/0",
+      "bp_unstable_trw_still_unstable_count": 0,
+      "bp_unstable_trw_gray_zone_count": 0,
+      "bp_unstable_trw_outside_interior_count": 0,
+      "bp_unstable_trw_failed_or_missing_count": 0,
+      "destabilized_count": 0,
+      "gray_zone_any_count": 0,
+      "outside_interior_any_count": 10,
+      "invalid_evidence_any_count": 0,
+      "bp_failed_or_missing_count": 0,
+      "trw_failed_or_missing_count": 0,
+      "bp_interior_coverage_count": 1,
+      "trw_interior_coverage_count": 0,
+      "bp_sr_mean_interior": 0.9178100767785093,
+      "trw_sr_mean_interior": null,
+      "paired_common_interior_count": 0,
+      "bp_sr_mean_paired_common": null,
+      "trw_sr_mean_paired_common": null,
+      "eig_method_counts": {
+        "arnoldi_ritz_approx": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": "3.0",
+  "run_id": "run_20261205_044221_5db91aaf",
+  "run_mode": "full_benchmark",
+  "status": "published",
+  "environment": {
+    "python_version": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "timestamp_utc": "2026-12-05T05:09:35Z",
+    "stats_impl_version": "3.0",
+    "code_sha256": {
+      "trw_ncbp/__init__.py": "097eecaf1b2eee57ce48a78edc90f4ca0227d00caaca2ea37b2c8c1958dca751",
+      "trw_ncbp/benchmarks.py": "b7358954f5d77938d52a42e25728fd8f141dd9f28d07a5ad597cc367a89e2e3d",
+      "trw_ncbp/graphs.py": "6150131451250b4de417ef3a5db8d61577d144c956e738935c51a816201d6644",
+      "trw_ncbp/model.py": "a7a267bb50aa4009920957ea8ab4f58732ec8ddb4e46324899e1f4ee79a1c93d",
+      "trw_ncbp/pipeline.py": "1cf49fa5bf5701145327bc593e1e19beeeb63a39baa20057730ca3b15426386b",
+      "trw_ncbp/reporting.py": "e15c9a33f665284cd8e693e487a3ae25639083acff30b6c8ffe969c4df680e40",
+      "trw_ncbp/solvers.py": "b4e913db3c051b54c4bd61fd4ab84c710e9180b4ea8ab13fbb19888dd455a979",
+      "trw_ncbp/spectral.py": "ed9022e5029e963fee40f6280335e571088bdd26d7a219cc5984d5501eb423f6",
+      "trw_ncbp/training.py": "67735ff26891249b1e453dc3e6272458a1c5027204fc33687e523f0f7a394cfc",
+      "trw_ncbp/types.py": "3f3b8baca8cfdbf2db762af3499b6630dfde91dcc0d155e677f03f5aaac54e62",
+      "trw_ncbp/manifests/canonical_public_manifest.json": "33e1be7657ba826e8098f0438fd7901d2accd6c2496213ab4021904313a0e815",
+      "TRW_NCBP_Round11_Colab.ipynb": "6b1c6ce889f18e7436f3d32c76159868b890911522b684e1ab71b0191329c27f"
+    },
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.16.3",
+    "networkx_version": "3.7",
+    "matplotlib_version": "3.10.0",
+    "torch_version": "2.14.1+cu130",
+    "nbformat_version": "5.11.1",
+    "cuda_available": true,
+    "cuda_device_name": "NVIDIA L4",
+    "torch_num_threads": 6,
+    "torch_deterministic_algorithms": false,
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false,
+    "kamis_bin_sha256": "ba1940439a3e09d5a7191529ccb3206b53452375aec872719a57fa065d9181f8",
+    "kamis_git_commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7"
+  },
+  "config": {
+    "seeds": [
+      42,
+      1024,
+      2026
+    ],
+    "n_train_graphs": 96,
+    "teacher_K": 24,
+    "train_epochs": 75,
+    "batch_size": 16,
+    "lr": 0.004,
+    "K_eval": 32,
+    "L_cold": 12,
+    "L_warm_default": 6,
+    "L_warm_sweep": [
+      4,
+      6,
+      8,
+      12
+    ],
+    "warm_train_steps": [
+      4,
+      6,
+      8
+    ],
+    "eta_carowei": 0.14,
+    "n_eval_200": 50,
+    "n_eval_500": 30,
+    "n_eval_1000": 15,
+    "n_eval_satlib": 50,
+    "highs_time_limit": 0.5,
+    "kamis_time_limit_small": 0.5,
+    "kamis_time_limit_large": 1.0,
+    "output_root": "/content/drive/MyDrive/AI4Sci/03_results_and_checkpoints/runs",
+    "data_cache": "/content/public_benchmarks_v2"
+  },
+  "artifacts_sha256": {
+    "trw_ncbp_seed42.pt": "dae5a612a7d7a6b82a1ab24b9f4517ea883a975542d98584ce84bc60d6210496",
+    "trw_ncbp_seed1024.pt": "65d3946b5bcabd1db8970172638b1e43a2022c69cc752babf3fbe3302fb11f35",
+    "trw_ncbp_seed2026.pt": "d78e3fbf0d2ffd518ecb6bdc0c499f42329a41a0d4043a356af8b087a3fd2baf",
+    "trw_ncbp_coldtrained_seed42.pt": "44e84e205c6013858f4afd197c082d78b867f483d31a709fa7b28735d1cecc43",
+    "per_instance_synthetic.json": "5d982ae51b2d82baf1d4d62057d21afdb7b80400c0612ea6efd95a6d91decf41",
+    "summary_synthetic.json": "4a42082cbbfdc9b7ff3b7511cccd17d41e312eec1f44801bc9d0d6e9c2c1f043",
+    "spectral_audit_summary.json": "e594cd90d0d5c48926e45aac6059d49f0528fa2a7bd564382ee84eee7bacd781",
+    "train_logs.json": "e74d59ba18ebed93bcbed693078651012c042ee27057ccc3c72e589c4481064a",
+    "val_pareto.json": "476fc759d096138e925bd90acad9ba35dbabc699261fd508375e4030bb71b07b",
+    "manifest_satlib.json": "d5be88124882fe24d46591f9d3eeeba809b9aebaffb0165189cae25675c22e63",
+    "per_instance_satlib.json": "ca3f1d35f5cf8128783d474438f87111bf6b5a70a45259693cd62a5b193c90dc",
+    "summary_satlib.json": "4767204636d560dfb83681071cbf80237fc4c2dd4ff1dee289f497ab32e427ac",
+    "spectral_satlib.json": "93f086c1b7dd844c69335506e52b5c748e83a5b21a7724fd38404a01fbd4374d",
+    "manifest_dimacs.json": "44da3a8e80d4be1aa5089458e36e5029b5c57d1e8d342860d0bdc8a904c4d2f0",
+    "per_instance_dimacs.json": "7f2fd0cdd83641e6abcca01c46098b1c5a2db86c8c22dcc4d5eb1de9d8c0c0eb",
+    "summary_dimacs.json": "426610124ae222c72b758716d686fc10697e3256ebef1d9c07a765e72c23b31a",
+    "spectral_dimacs.json": "a53ee961def9b695b6de9f0862bd1412e1b8c59e570aa2717936ba58c91a6ea0",
+    "source_snapshot.tar.gz": "a7a5534060de70927652628fb34e2a8b836717a43534a85a0b4494df37486e03"
+  },
+  "metadata": {
+    "kamis_available": true,
+    "L_warm_frozen": 6,
+    "kamis_pinned_commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7"
+  }
+}

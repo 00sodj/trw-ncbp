@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "source_run": "run_20261205_032131_02b77e03",
+  "source_manifest_sha256": "40287e0226f7f84b3c4a32495459e7266d8f3bf24e98ac2cf179fbd027aba990",
+  "pilot": false,
+  "instances": 90,
+  "families": [
+    "RB-Inspired-500",
+    "SATLIB",
+    "DIMACS"
+  ],
+  "limit_per_family": null,
+  "efforts": [
+    8,
+    32
+  ],
+  "budgets_ms": [
+    50.0,
+    100.0,
+    250.0,
+    500.0,
+    1000.0,
+    3000.0,
+    10000.0
+  ],
+  "repeats": 1,
+  "pcqo_batches": [
+    1,
+    8,
+    32
+  ],
+  "pcqo_config": {
+    "learning_rate": 0.0003,
+    "momentum": 0.875,
+    "edge_penalty": 900.0,
+    "clique_reward": 1.0,
+    "batch_size": 256,
+    "steps_per_batch": 30,
+    "sampling_std": 2.25
+  },
+  "methods": [
+    "trw",
+    "pure_bp",
+    "greedy_2opt",
+    "pcqo_torch"
+  ],
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "torch": "2.7.1+cu128",
+  "torch_cuda": "12.8",
+  "torch_threads": 2,
+  "model_seed": 42,
+  "checkpoint_file": "trw_ncbp_seed42.pt",
+  "checkpoint_sha256": "091084a22dac4f376e389544379176326a5f733043601467c0e0718c90400e42",
+  "runner_sha256": "9fe77ac02b49c0096c2b716f932ea7e1a1f89fd37697962f1d2218abf2b207e7",
+  "seed_protocol": "First TRW and Pure-BP repeat uses the model seed as in the A100 protocol. Other attempts use instance-derived seeds.",
+  "timing": "Fixed effort; elapsed from in-memory graph conversion through synchronized solve and final candidate verification. The final verifier reuses solver adjacency when available. The deadline analysis admits only completed candidates.",
+  "artifacts_sha256": {
+    "observations.json": "e8aeb510e4d660fc8f97c1ac2294fae61ad15f0e00916379f6e7fa09ff6fdf4c",
+    "budget_summary.json": "35c9fc0fbee56495210d42c3de7f994d7a41565e78277e62a66fdee70b49058c"
+  }
+}

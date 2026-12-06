@@ -1,0 +1,40 @@
+% Auto-generated from approved A100 run_id=run_20261205_032131_02b77e03 + derived_stats=derived_stats_v4_run_20261205_032131_02b77e03
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Main $3$-seed held-out synthetic MIS quality ($K=32$, Warm-Trained TRW-NCBP, $L_{\mathrm{warm}}=6$ frozen on held-out validation, verified \texttt{run\_20261205\_032131\_02b77e03} on NVIDIA A100-SXM4-40GB; $50$/$30$/$15$ test graphs). TRW 3-Seed reports cross-seed mean $\pm$ std across seeds $42,1024,2026$ (all sharing the same $96$-graph training pool); TRW s42 (raw/+2Opt) and all baselines use seed~$42$. Within-family Holm--Bonferroni one-sided paired Wilcoxon tests on seed~$42$ ($m=5$ baselines on $N\le 500$; $m=4$ on \textsc{ER-1000}) detect an advantage for raw TRW decoding over \textsc{MS-G(Time)} on $5/6$ families ($p_{\mathrm{holm}}\le 1.22\times 10^{-3}$) and do not detect an advantage on \textsc{RGG-200} ($p_{\mathrm{holm}}=1.00$). \textsc{KaMIS} ($0.5\text{s}$ for $N\le 300$, $1.0\text{s}$ for $N>300$ on CPU) is reported descriptively under the stated hardware/budget protocol; update energy, frozen-operator spectral estimates, and latencies appear in Table~\ref{tab:runtime_spectral_a100}.}
+\label{tab:main_a100}
+\begin{tabular}{lccccccc}
+\toprule
+Benchmark & Pure-BP & \shortstack{\textbf{TRW 3-seed}\\raw} & \shortstack{TRW s42\\raw / +2Opt} & \shortstack{MS-G\\($K$)} & \shortstack{MS-G\\(Time)} & HiGHS & KaMIS \\
+\midrule
+ER-200 ($50$) & 62.10 & \textbf{61.93 $\pm$ 0.03} & 61.98 / 61.98 & 61.12 & 61.30 & 2.24 & 62.20 \\
+5-Reg-200 ($50$) & 74.48 & \textbf{74.43 $\pm$ 0.02} & 74.40 / 74.42 & 73.56 & 73.90 & 5.16 & 74.56 \\
+RGG-200 ($50$) & 27.38 & \textbf{27.35 $\pm$ 0.04} & 27.40 / 27.44 & 27.30 & 27.36 & 27.94 & 27.94 \\
+RB-Inspired-200 ($50$) & 17.34 & \textbf{17.11 $\pm$ 0.01} & 17.12 / 17.18 & 16.50 & 16.54 & 0.90 & 17.94 \\
+RB-Inspired-500 ($30$) & 38.97 & \textbf{38.86 $\pm$ 0.04} & 38.90 / 39.00 & 37.43 & 37.87 & 19.73 & 39.47 \\
+ER-1000 ($15$) & 317.00 & \textbf{316.80 $\pm$ 0.00} & 316.80 / 316.80 & 307.60 & 305.93 & N/A & 315.87 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Synthetic final-layer update energy (Upd.\,E), frozen-operator interior Arnoldi Ritz spectral estimates (seed~$42$, single near-base replica, residual-verified interior fixed points $\|h^*-\mathcal{F}(h^*)\|_\infty \le 10^{-6}$, $h^*\in(-12,12)$, candidate eigenpair residual $\le 10^{-3}$; complete dense spectra are used for $|\vec E_{\mathrm{act}}|\le 400$ and Arnoldi Ritz estimates for $|\vec E_{\mathrm{act}}|>400$, which covers all $245$ test graphs), and mean decoding latencies (\texttt{raw\_ms} for Pure-BP/TRW decoding on NVIDIA A100-SXM4-40GB, including CPU decimation, vs.\ CPU \textsc{KaMIS} under $0.5\text{s}$/$1.0\text{s}$ limits). ``Eligible / Common'' lists pairs classifiable outside the $\pm 0.02$ gray zone out of common-paired interior instances; ``Below threshold'' counts initially BP-unstable eligible graphs whose TRW Ritz estimate is $< 0.98$.}
+\label{tab:runtime_spectral_a100}
+\begin{tabular}{lccccc}
+\toprule
+Benchmark & \shortstack{Upd.\,E\\BP$\to$TRW} & \shortstack{Paired SR est.\\BP$\to$TRW} & \shortstack{Eligible /\\common} & \shortstack{Below\\threshold} & \shortstack{Time (ms)\\BP / TRW / KaMIS} \\
+\midrule
+ER-200 ($50$) & $0.01 \to 0.069$ & $0.90 \to 0.89$ & 49 / 49 & 0/0 & 144 / 180 / 587 \\
+5-Reg-200 ($50$) & $0.00 \to \mathbf{0.008}$ & $0.95 \to 0.95$ & 49 / 50 & 1/1 & 104 / 153 / 549 \\
+RGG-200 ($50$) & $3.87 \to \mathbf{0.051}$ & $1.12 \to \mathbf{0.87}$ & 50 / 50 & \textbf{50/50} & 168 / 248 / 305 \\
+RB-Inspired-200 ($50$) & $14.07 \to \mathbf{0.240}$ & $1.56 \to \mathbf{0.89}$ & 50 / 50 & \textbf{50/50} & 113 / 203 / 1341 \\
+RB-Inspired-500 ($30$) & $17.96 \to \mathbf{0.614}$ & $1.63 \to \mathbf{0.89}$ & 30 / 30 & \textbf{30/30} & 351 / 898 / 2491 \\
+ER-1000 ($15$) & $0.01 \to 0.027$ & $0.91 \to 0.90$ & 13 / 13 & 0/0 & 273 / \textbf{377} / 1229 \\
+\bottomrule
+\end{tabular}
+\end{table}

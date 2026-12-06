@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "description": "Approved immutable inputs locked for the formal A100 Overleaf manuscript build (--data-version a100_overleaf). For any other verified run, use --data-version v2_run.",
+  "source_run_id": "run_20261205_032131_02b77e03",
+  "source_manifest_sha256": "40287e0226f7f84b3c4a32495459e7266d8f3bf24e98ac2cf179fbd027aba990",
+  "derived_stats_run_id": "derived_stats_v4_run_20261205_032131_02b77e03",
+  "derived_stats_manifest_sha256": "9998807bf7a888377fe2864e7787bd7eff04852c13cbe98671e9168fcfb78fcf",
+  "r10_ablation_filename": "ablation_round10_frozen.json",
+  "r10_ablation_sha256": "cdd9bd9d610d22dd03e6ad51478775e49b42cfe56837e5cbf60f827018c0fa33"
+}

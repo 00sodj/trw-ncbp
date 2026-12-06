@@ -1,0 +1,73 @@
+{
+  "run_id": "round10_ablation_frozen_seed42",
+  "source_notebook": "02_code/TRW_NCBP_Round10_Colab.ipynb",
+  "protocol": {
+    "seed": 42,
+    "train_epochs": 70,
+    "teacher_K": 12,
+    "L_cold": 12,
+    "L_warm": 4,
+    "warm_start_train": false,
+    "notes": [
+      "Historical Round 10 controlled ablation run (Table 2 / Figure 2).",
+      "Ablation 1 (QUBO Loss) also omitted residual supervision and update-energy regularization.",
+      "Ablation 3 (No rho) disabled multiplicative rho while retaining additive delta_h and learned damping alpha."
+    ]
+  },
+  "variants": [
+    {
+      "id": "base_cold_trained_4l",
+      "label": "Base TRW-NCBP\n(Cold-Tr, 4L)",
+      "latex_label": "\\textbf{Base Cold-Trained TRW-NCBP ($L_{\\mathrm{warm}}=4$)}",
+      "5-Reg-200": {"size": 74.36, "update_energy": 0.004},
+      "RGG-200": {"size": 27.64, "update_energy": 0.043},
+      "RB-Crit-200": {"size": 17.10, "time_ms": 157.0, "update_energy": 0.159},
+      "RB-500": {"size": 38.63, "time_ms": 783.0}
+    },
+    {
+      "id": "ablation1_qubo",
+      "label": "Abl 1: QUBO\n(No Res/Reg)",
+      "latex_label": "Ablation 1: QUBO Loss",
+      "5-Reg-200": {"size": 74.44, "update_energy": 0.096},
+      "RGG-200": {"size": 26.74, "update_energy": 146.34},
+      "RB-Crit-200": {"size": 16.38, "time_ms": 138.0},
+      "RB-500": {"size": 33.83, "time_ms": 630.0}
+    },
+    {
+      "id": "ablation2_ungated",
+      "label": "Abl 2: Ungated\n(No Gate)",
+      "latex_label": "Ablation 2: Ungated (No Bethe Gate)",
+      "5-Reg-200": {"size": 74.28, "update_energy": 0.075},
+      "RGG-200": {"size": 27.60, "update_energy": 0.071},
+      "RB-Crit-200": {"size": 17.22, "time_ms": 159.0},
+      "RB-500": {"size": 39.07, "time_ms": 786.0}
+    },
+    {
+      "id": "ablation3_no_rho",
+      "label": "Abl 3: No $\\rho$\n(Keeps $\\Delta h, \\alpha$)",
+      "latex_label": "Ablation 3: No $\\rho$ (keeps $\\Delta h, \\alpha$)",
+      "5-Reg-200": {"size": 74.50, "update_energy": 0.004},
+      "RGG-200": {"size": 27.48, "update_energy": 0.031},
+      "RB-Crit-200": {"size": 16.86, "time_ms": 153.0, "update_energy": 0.353},
+      "RB-500": {"size": 38.13, "time_ms": 771.0}
+    },
+    {
+      "id": "ablation4_fixed_ratio",
+      "label": "Abl 4: Fixed\n6% Peeling",
+      "latex_label": "Ablation 4: Fixed-Ratio Decimation (6\\%)",
+      "5-Reg-200": {"size": 74.12, "update_energy": 0.004},
+      "RGG-200": {"size": 27.54, "update_energy": 0.043},
+      "RB-Crit-200": {"size": 15.62, "time_ms": 62.0},
+      "RB-500": {"size": 33.60, "time_ms": 238.0}
+    },
+    {
+      "id": "ablation5_cold_12l",
+      "label": "Abl 5: Cold\nStart (12L)",
+      "latex_label": "Ablation 5: Cold-Start ($12\\text{L}$/step)",
+      "5-Reg-200": {"size": 74.38, "update_energy": 0.004},
+      "RGG-200": {"size": 27.46, "update_energy": 0.043},
+      "RB-Crit-200": {"size": 17.22, "time_ms": 279.0},
+      "RB-500": {"size": 39.07, "time_ms": 1783.0}
+    }
+  ]
+}

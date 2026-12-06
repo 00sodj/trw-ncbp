@@ -1,0 +1,7 @@
+# Google Colab GPU profile. Retain the CUDA-enabled torch provided by a compatible runtime.
+torch>=2.6.0,<3.0.0
+numpy>=2.0.0,<2.6.0
+scipy>=1.14.0,<1.19.0
+networkx>=3.3.0,<3.8.0
+matplotlib>=3.9.0,<3.12.0
+nbformat>=5.10.0,<6.0.0

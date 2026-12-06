@@ -1,0 +1,2275 @@
+{
+  "source_run": "run_20261205_032131_02b77e03",
+  "source_sha256": "ef445e1774125fc978d7ef052e2b7bf0d510c5be3dadef4374cd324f9234a21d",
+  "analysis_sha256": "3b9bced83ee6818c24e70f72b2fa18baaaa898303e8364db1fbae6b068a1e4b5",
+  "protocol": "Exploratory within-family association on archived seed-42 pairs. Transitivity is three times triangles divided by connected triples. No significance tests, pooling across families, or causal attribution.",
+  "summary": {
+    "ER-200": {
+      "n": 50,
+      "mean_transitivity": 0.04916138908276511,
+      "mean_quality_gain_nodes": -0.12,
+      "wins": 1,
+      "ties": 43,
+      "losses": 6,
+      "spearman_transitivity_vs_quality_gain": -0.1347601493203224,
+      "spearman_transitivity_vs_energy_reduction": -0.5342136854741897
+    },
+    "5-Reg-200": {
+      "n": 50,
+      "mean_transitivity": 0.01536,
+      "mean_quality_gain_nodes": -0.08,
+      "wins": 4,
+      "ties": 39,
+      "losses": 7,
+      "spearman_transitivity_vs_quality_gain": -0.12717799498047347,
+      "spearman_transitivity_vs_energy_reduction": -0.7947509174634578
+    },
+    "RGG-200": {
+      "n": 50,
+      "mean_transitivity": 0.6178593455865478,
+      "mean_quality_gain_nodes": 0.02,
+      "wins": 7,
+      "ties": 38,
+      "losses": 5,
+      "spearman_transitivity_vs_quality_gain": -0.052520214055521215,
+      "spearman_transitivity_vs_energy_reduction": -0.06785114045618247
+    },
+    "RB-Inspired-200": {
+      "n": 50,
+      "mean_transitivity": 0.3322815102779163,
+      "mean_quality_gain_nodes": -0.22,
+      "wins": 5,
+      "ties": 32,
+      "losses": 13,
+      "spearman_transitivity_vs_quality_gain": 0.02452212480573901,
+      "spearman_transitivity_vs_energy_reduction": -0.3126530612244898
+    },
+    "RB-Inspired-500": {
+      "n": 30,
+      "mean_transitivity": 0.21661270657091022,
+      "mean_quality_gain_nodes": -0.06666666666666667,
+      "wins": 7,
+      "ties": 13,
+      "losses": 10,
+      "spearman_transitivity_vs_quality_gain": 0.3473253530511111,
+      "spearman_transitivity_vs_energy_reduction": 0.17330367074527253
+    },
+    "ER-1000": {
+      "n": 15,
+      "mean_transitivity": 0.009955881786514345,
+      "mean_quality_gain_nodes": -0.2,
+      "wins": 1,
+      "ties": 10,
+      "losses": 4,
+      "spearman_transitivity_vs_quality_gain": 0.11845088536983571,
+      "spearman_transitivity_vs_energy_reduction": -0.039285714285714285
+    }
+  },
+  "per_instance": [
+    {
+      "instance_id": "ER-200_test_000",
+      "graph_hash": "4d2d017f55bf870b6c81ddf5e73ee24f42a8f917330392242532bf0d483c5a5c",
+      "transitivity": 0.05370843989769821,
+      "density": 0.04969849246231156,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.04360539931803942,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_001",
+      "graph_hash": "a8cbbef609c96cd0d9138aacc06bd07ada601e4bc487bdac86913b092bd42cf5",
+      "transitivity": 0.04714541476029441,
+      "density": 0.05040201005025126,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.04923051595687866,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_002",
+      "graph_hash": "03baca73a5550793ec12655f7cb969448468afd9cc3107169926fb13ff779ac3",
+      "transitivity": 0.050814332247557006,
+      "density": 0.05236180904522613,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.06185369659215212,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_003",
+      "graph_hash": "04c225e61334af5fe9c63ca298fc512efa06fbfb9c558ad64300ed99afe322dd",
+      "transitivity": 0.04722509479489831,
+      "density": 0.04728643216080402,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.03203750308603048,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_004",
+      "graph_hash": "f896a9dc92730fb8525eef716d8fd5d2d8de122f08e0d2fcf6cd52033ac7f1ae",
+      "transitivity": 0.053529641185647424,
+      "density": 0.05100502512562814,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": -0.07203979324549437,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_005",
+      "graph_hash": "1878d66a446f1c3449e00cd2c394a7aaa7d9fff0fd98df914f5cf12fa508b342",
+      "transitivity": 0.05372451895599162,
+      "density": 0.051809045226130654,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.05645095743238926,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_006",
+      "graph_hash": "3a00c8b0148d2e46378a1aed29ff3e3e2902c6241bc0eec480f461413e3e28de",
+      "transitivity": 0.05026911749771504,
+      "density": 0.05020100502512563,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.04835629649460316,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_007",
+      "graph_hash": "03b0a88247e7d4df4daea3f501237728fa9a64b11ef431a0bda06286ed78dde1",
+      "transitivity": 0.05730038397164517,
+      "density": 0.050150753768844224,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.0963524654507637,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_008",
+      "graph_hash": "a129656f1f25f8cef7e7a1c11464d5b7d77e483a6d33a08d9546dbaece57fbfe",
+      "transitivity": 0.042818911685994644,
+      "density": 0.04758793969849246,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.05083851795643568,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_009",
+      "graph_hash": "8e67b925a500f91aaed3e4bb9d20202dc135beb56225e4c03236b15a43128a39",
+      "transitivity": 0.05056179775280899,
+      "density": 0.05336683417085427,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.050775038078427315,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_010",
+      "graph_hash": "94dcd690cb9b01441ac7e268076df33d29e66ef215728a18d991c68910b19a1b",
+      "transitivity": 0.05231210683147555,
+      "density": 0.04798994974874372,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.05732498411089182,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_011",
+      "graph_hash": "7a496d8006fb9d48bbb6067cea8ad98e9b8230bdcd029db2bf9b2fc3615e90d1",
+      "transitivity": 0.05682832490330259,
+      "density": 0.05025125628140704,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.0671553947031498,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_012",
+      "graph_hash": "d6321fa95a990b149803034526f0d6e3a155aeab8e0dc788342c97f2438b662b",
+      "transitivity": 0.05107443164123326,
+      "density": 0.04949748743718593,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.06079726666212082,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_013",
+      "graph_hash": "0eb88607110f4cd5fb212287f865340ff7c7c8c72af078094172c9996aadb0fe",
+      "transitivity": 0.041012038359518464,
+      "density": 0.04974874371859297,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.05626770295202732,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_014",
+      "graph_hash": "78e7a964a8ecb74cda470634761e45a08b386fb51a8620dc10927e42330856de",
+      "transitivity": 0.050394656952034,
+      "density": 0.05020100502512563,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.053720733150839806,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_015",
+      "graph_hash": "ed332a4e1f6b69cfb2e1e78d0c7a88b2c95395e7eb16199b6393e5390d82d534",
+      "transitivity": 0.045611386672417514,
+      "density": 0.048693467336683414,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.05827676970511675,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_016",
+      "graph_hash": "326c1fb9ad107e0367872e034b3eee6eaec3d954a444b3c3c663848d1cf10a2d",
+      "transitivity": 0.047539893617021274,
+      "density": 0.04809045226130653,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": -0.036112659610807896,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_017",
+      "graph_hash": "873a2ae279475311da4bb42b891baf454a2742ad588c4e655cace19cc6db9975",
+      "transitivity": 0.048905037808111555,
+      "density": 0.05090452261306533,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.04874045867472887,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_018",
+      "graph_hash": "479366340331d53fc8967b2824d71d683670e7a2f9ef4b1dacddf585d9be25eb",
+      "transitivity": 0.04408634843417452,
+      "density": 0.05,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.046221114695072174,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_019",
+      "graph_hash": "1e64fe1d7779907c569c44a1416cebbf61d09330b741766e397add915859b066",
+      "transitivity": 0.050134288272157566,
+      "density": 0.05065326633165829,
+      "trw_minus_bp_nodes": -2,
+      "bp_minus_trw_update_energy": -0.057488217018544674,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_020",
+      "graph_hash": "9c61795ea67ff054b6ddd3c92691f34ae5a2e2da1ea8e728ec1fba81e3be8c33",
+      "transitivity": 0.04737421961072347,
+      "density": 0.052613065326633165,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.030417178757488728,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_021",
+      "graph_hash": "de439e0750794775ef81bba6a709390af0aa9030f76379e9123be58f77cbe7bb",
+      "transitivity": 0.0542256961406937,
+      "density": 0.05075376884422111,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": -0.07949964422732592,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_022",
+      "graph_hash": "f99a95d566bd087ad3135c6f06426c5a96ff998ad17a471675d5248126dbc371",
+      "transitivity": 0.0461445051608986,
+      "density": 0.05005025125628141,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.04405074845999479,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_023",
+      "graph_hash": "87953593d091876da5ae916959768375674ed04e1bb29dfbb85f96e5329a7b68",
+      "transitivity": 0.050579865510184195,
+      "density": 0.05120603015075377,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.043756856583058834,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_024",
+      "graph_hash": "7081d328d8549ed43a9b69d46fbc74f9c6d09b4c6978ddaf5c2029279fc68d98",
+      "transitivity": 0.04706462752836704,
+      "density": 0.05090452261306533,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.05625248607248068,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_025",
+      "graph_hash": "600733afd2fd82cf5487ee6c8e7c98a4f7102a5ebac51d6578abab34f5c0e205",
+      "transitivity": 0.048341529768755886,
+      "density": 0.04954773869346734,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.06904892064630985,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_026",
+      "graph_hash": "88edf677038e3e42acffa534f1c62cfd6bc5572dcdd87292f17685f9b1908611",
+      "transitivity": 0.05014695077149155,
+      "density": 0.05226130653266332,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.06978969648480415,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_027",
+      "graph_hash": "6dbb8136486165fc7ca92a07186dc236d3375a3b408cf5c4fa5d13ffaa3f4e69",
+      "transitivity": 0.045896276339844125,
+      "density": 0.051457286432160805,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.046223871409893036,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_028",
+      "graph_hash": "fd27c6cb26ea2b4f336f6e158c7bbf738ce204e6acb825f72c56378146f408f8",
+      "transitivity": 0.05431937172774869,
+      "density": 0.04849246231155779,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.051942397840321064,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_029",
+      "graph_hash": "b1a6eb104226fd6872ec276bbc26af676cd68417fea2ed2bf186fdcb5964b9bb",
+      "transitivity": 0.051744529863985804,
+      "density": 0.05075376884422111,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.07866141572594643,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_030",
+      "graph_hash": "eb71a8655eace4dd06d311264d1c0560264a4c12e8467fbd20c2e6d72b57b698",
+      "transitivity": 0.048214285714285716,
+      "density": 0.05065326633165829,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.013688944280147552,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_031",
+      "graph_hash": "337f5c0fbf1237d73235ddfac9690774e5b632ded500ced303f503f44fbf18ca",
+      "transitivity": 0.052932018681888945,
+      "density": 0.04924623115577889,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.07431624922901392,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_032",
+      "graph_hash": "5aa87bb3b06ee9f9fcdef9ad731d845e81e491f2fb081b9ad7e30de06c98d066",
+      "transitivity": 0.04091671324762437,
+      "density": 0.04778894472361809,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.04764043912291527,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_033",
+      "graph_hash": "e99511ff3dfe6c63f49087189d687eea18db92074622d03eb8cb587f9ddc7b52",
+      "transitivity": 0.04948646125116713,
+      "density": 0.04909547738693467,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.07241213414818048,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_034",
+      "graph_hash": "d23bbfa5e29e150e59d706af6971e2e87a93ca712805f08ed27f60c511121ebf",
+      "transitivity": 0.04587623610969518,
+      "density": 0.049798994974874375,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": -0.0428684763610363,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_035",
+      "graph_hash": "984646bc8763f1a17226aafafa981a3ce9cce466c7cab8b939bb52bc6c6d7134",
+      "transitivity": 0.04754601226993865,
+      "density": 0.04989949748743719,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.0348880048841238,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_036",
+      "graph_hash": "04b5e15dbc22ef7fd34e1da4aca602f5b0f8435358bc00a30fe5ded76fb16c69",
+      "transitivity": 0.049440847557386695,
+      "density": 0.05075376884422111,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": -0.050267258659005165,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_037",
+      "graph_hash": "8867989fd3dde5dd2af275ac637562045d66aca4671f18b8f6d07e33cd8ffb45",
+      "transitivity": 0.05625166622234071,
+      "density": 0.05341708542713568,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.051569897681474686,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_038",
+      "graph_hash": "6d362b924957dd9cba31530c0d31d3524d4b1c28fb5f891ea7e8c1188cb1b813",
+      "transitivity": 0.04389062657653113,
+      "density": 0.050452261306532666,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.043473804369568825,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_039",
+      "graph_hash": "4ea1c5707ec4ce0e23e3155dc405977b497adb403456b8be0028380afc4927e2",
+      "transitivity": 0.0569313976658127,
+      "density": 0.051457286432160805,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.07362882234156132,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_040",
+      "graph_hash": "5cc645626ce9d84ec401c6e0e132b98bc666ae325df92d1858d7e185fa141376",
+      "transitivity": 0.04788675835759462,
+      "density": 0.050301507537688445,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.05016140453517437,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_041",
+      "graph_hash": "415b80bd2ab7edb4dd068195aa76b645250a09c6147e0d908a01e45b589f205a",
+      "transitivity": 0.051902093777646714,
+      "density": 0.0507035175879397,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.06866452842950821,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_042",
+      "graph_hash": "12fa66e431e513975155c1b5ea0a2cd76d1301662a0777cc2686c32c281a2ce5",
+      "transitivity": 0.04237384667957626,
+      "density": 0.047336683417085426,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.04500897275283933,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_043",
+      "graph_hash": "83b886e62506a05ff274405d1069b58c9f9c74f65fb0cc206a22171dde526ac7",
+      "transitivity": 0.048892988929889296,
+      "density": 0.049949748743718596,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.052609859965741634,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_044",
+      "graph_hash": "724f9049adf9ecd8dbb61b638312e3713d6de0101ef71f47b2b014e40c88058d",
+      "transitivity": 0.044244843646041254,
+      "density": 0.048040201005025124,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.0628483360633254,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_045",
+      "graph_hash": "523d973033c055e8b90a83f552059056ba1312bb350d196bcaa7f180eb1c317b",
+      "transitivity": 0.051347881899871634,
+      "density": 0.04874371859296482,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.04901064187288284,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_046",
+      "graph_hash": "bc75f76737e51b323394ddaeb50c6126b460709716663945193e2efe345cd983",
+      "transitivity": 0.043092374167931796,
+      "density": 0.04648241206030151,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.039582494646310806,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_047",
+      "graph_hash": "e93d07aeaa9f2be73029409d5a56b2d957f5e51e4ef19677a218ae8efaa132e0",
+      "transitivity": 0.0475473969304845,
+      "density": 0.05075376884422111,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.054620468989014626,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_048",
+      "graph_hash": "e63c318a311472ea4143f33e02c61a32675e713ca8e32071f1b08c3ef2747155",
+      "transitivity": 0.049600290697674417,
+      "density": 0.05241206030150754,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": -0.06331935990601778,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "ER-200_test_049",
+      "graph_hash": "17edbfeec35bf5a549262e27ba5528428e25729380f5f359f60a3065945d31bb",
+      "transitivity": 0.04886097509048329,
+      "density": 0.04874371859296482,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.03809101041406393,
+      "family": "ER-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_000",
+      "graph_hash": "eb19fd2410e4f2540e82fbc5f454fef92f9e8769656d1b06efbeedf172d2df15",
+      "transitivity": 0.012,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.00493089051451534,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_001",
+      "graph_hash": "bb53107e37de2002a2ab1362d58e166ce9973bd4b6cf31df89a19ee6cbbf612c",
+      "transitivity": 0.012,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.0064937196439132094,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_002",
+      "graph_hash": "3e5fa2aaa6816aea30793eea0e2c6c74148720d05016a1b30507ebb4e5134f78",
+      "transitivity": 0.0135,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.003951170947402716,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_003",
+      "graph_hash": "1888df63f1332d7ab241187c9b3205ed584da9703090632ec8933f08b7d85d85",
+      "transitivity": 0.012,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": -0.005385778029449284,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_004",
+      "graph_hash": "e95547a1876e15e292d80ddba5e06edbfed56fdfefc4df346e788bfea0835194",
+      "transitivity": 0.009,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": -0.0053317410638555884,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_005",
+      "graph_hash": "d88ba5db6fe710c653917b25ac4b1f66737f19d85fdfd9e83d2d27be444d2499",
+      "transitivity": 0.0195,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.009080045158043504,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_006",
+      "graph_hash": "38ead34b06f1c881fddd9e5d1dc705f798ddfd709c6e15b4d6dfc91f39a56da9",
+      "transitivity": 0.0165,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.00788674911018461,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_007",
+      "graph_hash": "20042949d5523c806a0584b630d71e08fa5d6911e4ead53052d6e8eca4787eb3",
+      "transitivity": 0.012,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.006116112926974893,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_008",
+      "graph_hash": "eaa463668f29a222ef42e97490254316295c5a0b0ef91542eec84d87638ab529",
+      "transitivity": 0.015,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.006102349376305938,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_009",
+      "graph_hash": "3c3ca8e857dae7662ff2110978ce58c103ed9e263f3f74889ffdfe336a8acfef",
+      "transitivity": 0.0195,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.008354073390364647,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_010",
+      "graph_hash": "1aeee02c66d7d44aee338812bd1fef0b45433550aa6668acef8f06ee1c71c344",
+      "transitivity": 0.0225,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.00928396824747324,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_011",
+      "graph_hash": "b46981e1935fab4503b0c2f12738a87b0e243c8b4d22a43e7e4b11493bfd97ba",
+      "transitivity": 0.0135,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.00618973805103451,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_012",
+      "graph_hash": "0601fd6e29f3cfbe785422274dee9a1f3d7955a6ff6786b67a88b17da22fd7ba",
+      "transitivity": 0.0165,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.00831200834363699,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_013",
+      "graph_hash": "6d51106ff94e38b61a70eba3895ca2b723f6979fbe8e62d1a3eda7c43dbb384d",
+      "transitivity": 0.0165,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.004482497344724834,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_014",
+      "graph_hash": "5cd709304ac3d9a2745e2d9841f4083eaae4d02c54f3dfe42868c62a250b23c5",
+      "transitivity": 0.0135,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.005920490832068026,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_015",
+      "graph_hash": "eb13b32504de5a4a5ee1b88103b8e230acd742013294c2600cabc34cf633a7be",
+      "transitivity": 0.0105,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.005153369856998324,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_016",
+      "graph_hash": "1357cf2dfcb758f9db30135e1c0f0b0da2152c47792394757d9186933cfa6618",
+      "transitivity": 0.009,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.004181484109722078,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_017",
+      "graph_hash": "c2eb2418aa1c6f87f00f20811817a516da9656d905b144cfa8e90b06970b6667",
+      "transitivity": 0.0135,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.005744402064010501,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_018",
+      "graph_hash": "7faa92b5774075d9e597bdf2f0dcfb038f7dc2327eb087af1f7d7f59905d39ed",
+      "transitivity": 0.0225,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.006371489726006985,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_019",
+      "graph_hash": "72dc58f29615ad22441aee27ba113648aa3228dba3b9f427ec0c5c2ae4a68776",
+      "transitivity": 0.0195,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": -0.010077906888909638,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_020",
+      "graph_hash": "4de40099bfc26c333fe5662766b353b7ba941cc13eada874edf8617b5ffc18f9",
+      "transitivity": 0.012,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.006228070589713752,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_021",
+      "graph_hash": "5235bb78c770ab65377f7b52adff10a5b857e836e35de53d0733cb428f3fc368",
+      "transitivity": 0.021,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.008641980355605483,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_022",
+      "graph_hash": "7d99fe1968a7217517e68caf401126bbe2a5b44bb4e519c6bf3e89bdd9fa10e5",
+      "transitivity": 0.0165,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.006697868346236646,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_023",
+      "graph_hash": "8940b18b8363846c16dbfb81e18b76836684cb7e5f42dadbb1a707ea8a74605a",
+      "transitivity": 0.0165,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.005377173074521124,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_024",
+      "graph_hash": "0a29763ab192802429123cac3629e9c607bc9df47801cb59a1917b091f7c7a8e",
+      "transitivity": 0.012,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.004833942395634949,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_025",
+      "graph_hash": "a9e1318affe27bc81c90b84d9a76acb77140e2170188410b825ead1e493e6b31",
+      "transitivity": 0.012,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": -0.004479683353565633,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_026",
+      "graph_hash": "3420db9055fb70da31f4c764046d68537b2d1fa91d21e3a415ee2470ba3adcc7",
+      "transitivity": 0.018,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.007044939789921045,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_027",
+      "graph_hash": "a3feb2e3f690fde9fa030b102070c0b6a7d03855bf7d89f417c283d10b127563",
+      "transitivity": 0.021,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": -0.009917135932482779,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_028",
+      "graph_hash": "e6c40ea34722ede030bf441796d7031a5a917a1bbb886afcced3e74f041b944b",
+      "transitivity": 0.018,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.008858978049829602,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_029",
+      "graph_hash": "86581d66b31ae262d736e10ba5ec9c916fc088ade977cb4abaab2b7f4911b5a6",
+      "transitivity": 0.0195,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.008327962248586118,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_030",
+      "graph_hash": "0d451592304827cc455c9c2dfaac954f687dc1468c7945198343917fb896e73d",
+      "transitivity": 0.0075,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.0044197250390425324,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_031",
+      "graph_hash": "2769b664bdcc22bdc6c2cc4650e028d60cb4775d88f7dbc037b0317877a13aeb",
+      "transitivity": 0.021,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.009011258138343692,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_032",
+      "graph_hash": "5d63d0680e888976f6634b824be8cf23fa20e4ee79b9ae00983d9281a93f9d9c",
+      "transitivity": 0.021,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.00763348862528801,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_033",
+      "graph_hash": "339dba91ad3020851b6e8e1fe2407bb7c948133abd2d369fbb0a68d62e9be176",
+      "transitivity": 0.012,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": -0.004685663501732051,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_034",
+      "graph_hash": "88031c1f1a6de96d29a94411dfea51707c0e615d49cd7474d3b12cd126361fa8",
+      "transitivity": 0.0165,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": -0.005847862223163247,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_035",
+      "graph_hash": "c27ba898fbb80b0682d2bb93e90fe2779a15a36a4d85feb131cbc5a9798905aa",
+      "transitivity": 0.0195,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": -0.008457651361823082,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_036",
+      "graph_hash": "aa6cae6cb756bd45d87e4b0156ad8df40c0bc67fb82ccbb52db69a0457be1d2e",
+      "transitivity": 0.0165,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": -0.009935641777701676,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_037",
+      "graph_hash": "f71b91490fe7a6681619ba08c594c8689858bb81e4080c0fcdd5d95cd7b3caf6",
+      "transitivity": 0.018,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.009198117186315358,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_038",
+      "graph_hash": "1de95af7b28863fa06246ae68389b63be57c2cbef4acee49848452824dc8d7cb",
+      "transitivity": 0.0045,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.0009645047830417752,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_039",
+      "graph_hash": "d73cac84f790865ea031564adbc52e1be525eb7ee925a07b4562150460070d6a",
+      "transitivity": 0.012,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.004807839286513627,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_040",
+      "graph_hash": "c046fc3caf30613c3dfeb2962040fbdea1e0b085aa2e49d65833424b1f7f55dc",
+      "transitivity": 0.0195,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.008254087413661182,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_041",
+      "graph_hash": "f5ca6e2a8dc146502066b6d1f8d0a36b9253173a12358aa706a2ac379a8c5162",
+      "transitivity": 0.0135,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.005055846297182143,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_042",
+      "graph_hash": "a8b903a63c49ec9ae66bce042fe6c58469af1d18ca3fc7b98da09ec925fd6337",
+      "transitivity": 0.0135,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.005419167107902467,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_043",
+      "graph_hash": "71c764aa17f5570634215dadfdac05e3874c69dedada59c91cf949bf1e19e56d",
+      "transitivity": 0.018,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.006183337420225143,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_044",
+      "graph_hash": "5273371606ff2e9f7f4e101c83c70c7a879498f0005c188b443d0e77b8ea8201",
+      "transitivity": 0.0135,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.006591297569684684,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_045",
+      "graph_hash": "99fc79b6358be2e394824548b434fc5d0051e74fe37c21a652ecd2a6ab9f35b0",
+      "transitivity": 0.0165,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.011457051266916096,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_046",
+      "graph_hash": "863b9cf4fa37eb293cb686d4d64067e08bb946c1216e3f0f5854c13c52050283",
+      "transitivity": 0.0105,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.0028193139005452394,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_047",
+      "graph_hash": "d443359479f5538e55ab7a60487ac4aa13b76e26eda715aad0cd6e2bf2adece3",
+      "transitivity": 0.0195,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": -2,
+      "bp_minus_trw_update_energy": -0.009063086356036365,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_048",
+      "graph_hash": "4a4414e63a292970e1eac9fb2309fe1bdcf4dfab8e2938dd55590a40a2a6aef8",
+      "transitivity": 0.0195,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.008995187352411449,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "5-Reg-200_test_049",
+      "graph_hash": "b298c0523968206859ffa6b81cecbb1e3d93677c6941110a27741b55912f50cc",
+      "transitivity": 0.0105,
+      "density": 0.02512562814070352,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": -0.005346560967154801,
+      "family": "5-Reg-200"
+    },
+    {
+      "instance_id": "RGG-200_test_000",
+      "graph_hash": "b5701ae6766b8cd2f884f30c0c22c83dd2d4483d0dee991f9d83de7ab6647025",
+      "transitivity": 0.6197253068381063,
+      "density": 0.0892964824120603,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 3.8415323235094547,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_001",
+      "graph_hash": "2366ab13917669f8c058d5c999ad3beaeb4fd53d1578e3aae2d963a05935b92e",
+      "transitivity": 0.6074191695665394,
+      "density": 0.0857286432160804,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.8329539000988007,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_002",
+      "graph_hash": "019f1e7ca615b8eb5bf0cafc156063409c84225077feeda862ce9faa4e25e99d",
+      "transitivity": 0.6020077988882436,
+      "density": 0.09301507537688442,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 4.305807523429394,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_003",
+      "graph_hash": "0aad0d3f5ce3cc3693d9b6490b7d5ade3085cf99a937f8f12d44fcd60bd4da49",
+      "transitivity": 0.6127541589648798,
+      "density": 0.08402010050251256,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.800910823047161,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_004",
+      "graph_hash": "a25205482aba5f0562d4018820109f3815328cba96a77b68d70e0a1f4f93bd7a",
+      "transitivity": 0.6379283848163516,
+      "density": 0.09472361809045227,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 4.0287151746451855,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_005",
+      "graph_hash": "75889d6405e57430730e00f148ae1d6b9b7b3c49070c5320dfdba267dd7d6e63",
+      "transitivity": 0.6413496289348084,
+      "density": 0.09361809045226131,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 4.1379035115242,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_006",
+      "graph_hash": "6a2694c9a60490ba98572c643d82bb075121233c33afdf60c90b1dd46c45d06c",
+      "transitivity": 0.615306405397911,
+      "density": 0.08934673366834171,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 3.9906555339694023,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_007",
+      "graph_hash": "508022f36aa4634bac6c3842a2fddbaca6227766a2138c07bf5ba2224c30fa9a",
+      "transitivity": 0.6062764728532922,
+      "density": 0.08834170854271357,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.913358237594366,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_008",
+      "graph_hash": "92924dccc4b2ecfbbf6fbad9e95a6694db399cb8765a91618dc02b034b8c4e1a",
+      "transitivity": 0.6124785149535923,
+      "density": 0.08306532663316583,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.5951599963009357,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_009",
+      "graph_hash": "272406a5c03025fb25d8aa8aff054762b9a8739c7fd3ef4fc405660efe55faf0",
+      "transitivity": 0.6175781953533049,
+      "density": 0.09010050251256281,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 3.966326776891947,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_010",
+      "graph_hash": "bd5cf34ecc9e27b6db1c5130de82157fe388d6b882249921cd43b903b79ec895",
+      "transitivity": 0.5995043842927945,
+      "density": 0.08728643216080402,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.6141520887613297,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_011",
+      "graph_hash": "79f8121c58050a707d0f4efbc99eb8b9f657dd93de972d24dd5f42bb6b38be96",
+      "transitivity": 0.6102315365608126,
+      "density": 0.08919597989949749,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.8054669238626957,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_012",
+      "graph_hash": "079caf5d9f3a2309597d882a263fe9367feece2e5330f07a7342593147089de2",
+      "transitivity": 0.6068874331390107,
+      "density": 0.08944723618090453,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 4.054420296102762,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_013",
+      "graph_hash": "ccdb883b3a1e7ec16df97e637f3547c2ab6bd6d5639bd4586ad852b5b1d4dc0a",
+      "transitivity": 0.6167489361702128,
+      "density": 0.08532663316582914,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 3.6341845616698265,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_014",
+      "graph_hash": "4a19b809d64fa384edd9bfedc14988a7a96320242b3ee8865548c13cc20dbe05",
+      "transitivity": 0.6191388742929558,
+      "density": 0.08904522613065327,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.999342702329159,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_015",
+      "graph_hash": "5daf2faa3b87ad46c8f79ae81562a1f5513885bf599b1c359ffa01674160634c",
+      "transitivity": 0.6238167938931297,
+      "density": 0.0842713567839196,
+      "trw_minus_bp_nodes": -2,
+      "bp_minus_trw_update_energy": 3.6430678702890873,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_016",
+      "graph_hash": "3f9963b82d3eac8172ad6bab73de191876aed5956185a791d98807fc879e57e5",
+      "transitivity": 0.6160669623503519,
+      "density": 0.08663316582914572,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 3.8079567812383175,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_017",
+      "graph_hash": "c262695005a07baf18fd088fbebadd9d5205f1e2b6708dee247c31868eafb93f",
+      "transitivity": 0.6281439864114458,
+      "density": 0.08562814070351758,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 3.6138493716716766,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_018",
+      "graph_hash": "3e24137452409e9613d4feea2ee0be4595a31287d5fe86fb4f1805f3fad8d412",
+      "transitivity": 0.6258181818181818,
+      "density": 0.08984924623115578,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 4.050997197628021,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_019",
+      "graph_hash": "a0544b03b23dfcb1d46ac0d44486535ecc4c4b99717de2100afd7e9d0df6e556",
+      "transitivity": 0.6306916557820237,
+      "density": 0.08914572864321609,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.8864011615514755,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_020",
+      "graph_hash": "00974586095263b456c9a4252fe176fae251d2ab748f05e5f0b8ce9275d0dd18",
+      "transitivity": 0.6342204561391792,
+      "density": 0.08683417085427135,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.7800973504781723,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_021",
+      "graph_hash": "b260ccc8fbd83582b20f4316546c99599b0666947d377aeebf2065d180e87d7c",
+      "transitivity": 0.6151388056720591,
+      "density": 0.08713567839195979,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.7849755696952343,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_022",
+      "graph_hash": "3d31fee3174bc6a9207f19dcfe4fd96ead8edf8dead744498d6e0cc4bef8a63e",
+      "transitivity": 0.6137741677153644,
+      "density": 0.08065326633165829,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 3.452010102570057,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_023",
+      "graph_hash": "00d645ae7dad9e78bd78fb2e6ed67649c9dedd65d30d3977add750af24475d07",
+      "transitivity": 0.6127925693326649,
+      "density": 0.09321608040201006,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 4.069056071341038,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_024",
+      "graph_hash": "a93420fab6f77b0b331026a00b24556f85342600bd983503c640c13c86413436",
+      "transitivity": 0.5985061511423551,
+      "density": 0.09025125628140704,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.9818621650338173,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_025",
+      "graph_hash": "df66c891c577fe8bfeb909c8e60ac4c678056d9b518498e526d183c36b33c477",
+      "transitivity": 0.6043929225137279,
+      "density": 0.09005025125628141,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 4.082985382527113,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_026",
+      "graph_hash": "029f879252eb0ff9ceaa44827cc623a1ab5022b38e184a5e9e111e6ac2dec5af",
+      "transitivity": 0.6145281220209724,
+      "density": 0.07969849246231156,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.4425121024250984,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_027",
+      "graph_hash": "5f679bd211f1b5272ab3d7d2e2ec0a5789b1ea5d6f9effe8b7a0e7778d9d59ba",
+      "transitivity": 0.6131886954039395,
+      "density": 0.08698492462311558,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.7821303717792034,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_028",
+      "graph_hash": "5b0ecaffc68e00950bc52b3f136dca597e515eadc816397da8fb23dc37348640",
+      "transitivity": 0.6378928283642225,
+      "density": 0.0857286432160804,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 3.776872895658016,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_029",
+      "graph_hash": "9cd1bce1da09a72931c5f84d5589c0e0cebf5c54172890b4c58b16f0bd5ad9b2",
+      "transitivity": 0.6370177750863819,
+      "density": 0.0842713567839196,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.767731837928295,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_030",
+      "graph_hash": "6aef47ed92743e38f2fc280fa998bafe4bda5dbabcd433e72345ab61b5f9a47c",
+      "transitivity": 0.6133747487666728,
+      "density": 0.08261306532663316,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 3.525055952370167,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_031",
+      "graph_hash": "7ddbf18dfe65da612123384bc1918b0a7a0a2930350817c7a9c622b7417cc778",
+      "transitivity": 0.617030527002267,
+      "density": 0.08683417085427135,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.663309905678034,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_032",
+      "graph_hash": "a666626e91a7093900ba2dfa3d3ac72b924856a8a57e348f00397236e365a526",
+      "transitivity": 0.6169606271156245,
+      "density": 0.08989949748743718,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.998791143298149,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_033",
+      "graph_hash": "3cf8e092099d98c3978acc64058bd937086bc2719105fae926a5e2c9c6813c6a",
+      "transitivity": 0.6032034733630603,
+      "density": 0.09010050251256281,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.9165003299713135,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_034",
+      "graph_hash": "ccbaaa8aa5d0df817bc8c19ca4fbc5d77c1ff6b94ce3fdcfee5a029557d10587",
+      "transitivity": 0.6268594898698788,
+      "density": 0.08532663316582914,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.8322703391313553,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_035",
+      "graph_hash": "ea42850204cf9e388bb0606e921756ac88b2ec7ed63993821dadc9d617160cd6",
+      "transitivity": 0.6263255971539895,
+      "density": 0.08487437185929649,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.662866611033678,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_036",
+      "graph_hash": "84aaaabcb57baf5dc02e1142bb937f7fdc52505f8b910eeed61082eda22d0b62",
+      "transitivity": 0.6143573826108926,
+      "density": 0.08306532663316583,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.492687702178955,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_037",
+      "graph_hash": "9dc920732db0e731931b2e957766e2c9fec67431a6f875cd7716df5f5a4d42fb",
+      "transitivity": 0.6187883556254917,
+      "density": 0.08814070351758795,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.577446185052395,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_038",
+      "graph_hash": "4dd65875453d6b388fa3bfd225765a58279bf80322e026487d3a297604a654f3",
+      "transitivity": 0.6380862646566164,
+      "density": 0.08472361809045226,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.794221017509699,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_039",
+      "graph_hash": "9d88581c3d44a1efdb059a7be6075996c529959072e62c5acfba984aef3a802c",
+      "transitivity": 0.6057929132048209,
+      "density": 0.08738693467336683,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 3.828929353505373,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_040",
+      "graph_hash": "05009140b5132fb612990a00c0c6010fa904751dc3e88118799d801791841c73",
+      "transitivity": 0.6274006465107435,
+      "density": 0.08733668341708543,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.739950280636549,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_041",
+      "graph_hash": "e033214b24a4a60f3b77c2e9b4f526c5b31d1201f53c8f60bf591daed2b8615c",
+      "transitivity": 0.6074264362447455,
+      "density": 0.08527638190954774,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.7296354472637177,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_042",
+      "graph_hash": "b2bc47a41df68b42ba179cd1447e62bed8da3eccf3019588000c4832c3192b80",
+      "transitivity": 0.630949806949807,
+      "density": 0.08909547738693467,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 4.04791659116745,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_043",
+      "graph_hash": "80d5442f4759b18b8d15b0ea16c7610b6082a40961a55801a312b881ca19400c",
+      "transitivity": 0.6144914938532224,
+      "density": 0.08819095477386935,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.848118055611849,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_044",
+      "graph_hash": "17e9ad37989b99f9f69ac030cb5a05a31af7338c3a041ecc97b7527c76ad1a38",
+      "transitivity": 0.6241908636952099,
+      "density": 0.08185929648241207,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.524877328425646,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_045",
+      "graph_hash": "ac5c4349137843c78031dcdbda85a4a12e96986cc06719feb51aa31327a566b2",
+      "transitivity": 0.6144992968692177,
+      "density": 0.08165829145728644,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.660439219325781,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_046",
+      "graph_hash": "2739e21489874e20eda37cc9122a8c4dfa1258942af492218a3ea8918df08daf",
+      "transitivity": 0.615479715001464,
+      "density": 0.08743718592964825,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.9399563558399677,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_047",
+      "graph_hash": "878e3ead0ad8332497d18894ea5439cb57c10a11024ae1db086e855b13bac017",
+      "transitivity": 0.616237719245374,
+      "density": 0.0885929648241206,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.8764074705541134,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_048",
+      "graph_hash": "89b59996742ddf16a9f2bc90c7084ee710cb304f538906b6b95456339cb4371a",
+      "transitivity": 0.6256562080332072,
+      "density": 0.08904522613065327,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 3.8940968178212643,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RGG-200_test_049",
+      "graph_hash": "dabb612fa569ab37e86508669318ec555539e70e400d52ebdb4c0758bcc55df0",
+      "transitivity": 0.6045304388862671,
+      "density": 0.08793969849246232,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 3.9117679111659527,
+      "family": "RGG-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_000",
+      "graph_hash": "1782808662b8571ee26633d8c0629dd8eeeca2e8a381e48d8b0a1f8eeeb18cb8",
+      "transitivity": 0.33429930442987016,
+      "density": 0.26487437185929646,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.844275683164597,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_001",
+      "graph_hash": "179b13d5378b484ede5717d7942f25b1a1d5fc757e0f2fb4ba39348f682db9e9",
+      "transitivity": 0.3291597385471017,
+      "density": 0.2644221105527638,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.369837194681168,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_002",
+      "graph_hash": "ae7b670c2a425a878cde3b73ffbef2683f44810837829e9264f7ade114fb32d0",
+      "transitivity": 0.33067070305634566,
+      "density": 0.2635678391959799,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 14.531330704689026,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_003",
+      "graph_hash": "9e176f5fce1868dd728688674717a41d53a21a9a6e496b3259d7042e5be7b831",
+      "transitivity": 0.3372743103290258,
+      "density": 0.2690954773869347,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 13.343482926487923,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_004",
+      "graph_hash": "6edd6840ef9bd9f2cf3a154140779927219ef0e2a89cfd85d7dd2a50c22cd0f9",
+      "transitivity": 0.3366650203942074,
+      "density": 0.2684422110552764,
+      "trw_minus_bp_nodes": -2,
+      "bp_minus_trw_update_energy": 14.423437386751175,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_005",
+      "graph_hash": "4422eaf2e432ef04397651a2c13452c3cebd4ce69ae9cade6348398d5233471c",
+      "transitivity": 0.33019366228388913,
+      "density": 0.2638190954773869,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 12.608607538044453,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_006",
+      "graph_hash": "5ae08d6efbff85330df4c3ea4a020c917953c3a7aaf0f24933f3af03261d7897",
+      "transitivity": 0.3254814601897097,
+      "density": 0.2644221105527638,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 14.773677945137024,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_007",
+      "graph_hash": "811eab35996a43f41fe48b8bafe47b503708cf29d39f553ed359563237955c7e",
+      "transitivity": 0.33438449084117294,
+      "density": 0.2655778894472362,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.31221318244934,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_008",
+      "graph_hash": "fecd29a16647820d086ea3134e87e9bf00a42b866ebcbbeb8534df3c4ca85043",
+      "transitivity": 0.33214546720027843,
+      "density": 0.268894472361809,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 13.335554778575897,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_009",
+      "graph_hash": "6e121aee124fc1fb0fae66aeb42e7b5d27435db270cc7d2ac8847a65b8d45792",
+      "transitivity": 0.33743954450688424,
+      "density": 0.26532663316582916,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 12.746471613645554,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_010",
+      "graph_hash": "05042877d019c6ac77d1cde629b1538e94100f27f128ba881a825311988cb6c2",
+      "transitivity": 0.3340159715675758,
+      "density": 0.2614070351758794,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 12.913362219929695,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_011",
+      "graph_hash": "a4aaaa98a849fdfdc2e8f21882676e4bd225e9b8455b4e90c62f9b78ee8df181",
+      "transitivity": 0.32885783806623636,
+      "density": 0.26256281407035176,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.880456805229187,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_012",
+      "graph_hash": "9508b4e97194d58839142a0ed169d18e8383494258cc5961feefdd44d3b396ac",
+      "transitivity": 0.3357157551981726,
+      "density": 0.26623115577889445,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 13.845241516828537,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_013",
+      "graph_hash": "36f92e7f9491651457c5f5951dc29419cdef23901001a7a61ce5a16da483929b",
+      "transitivity": 0.32289153984474367,
+      "density": 0.2614572864321608,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 14.5075603723526,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_014",
+      "graph_hash": "874dd48c1e80cd87476ed4aab41af968b82d06fd1e467c92bdedd251ad0be67a",
+      "transitivity": 0.33165313431585414,
+      "density": 0.26673366834170853,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 13.958150297403336,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_015",
+      "graph_hash": "d5f884a657877f1c36b31db711296f7ee5663a1c810e7bf6b5c26100f870ebb0",
+      "transitivity": 0.3453366160466752,
+      "density": 0.2670854271356784,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 12.87757059931755,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_016",
+      "graph_hash": "be2ce76c7467925b4cf97f9bbb3e6bacd4320de64be35d6548084ba8e3faac9c",
+      "transitivity": 0.3251719271521695,
+      "density": 0.2593969849246231,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.579167127609253,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_017",
+      "graph_hash": "35d930957c1b327622c9a88a601d28cc9fe91068be53db79536f26e3a393f2c7",
+      "transitivity": 0.3314677082775965,
+      "density": 0.2641708542713568,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.040141865611076,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_018",
+      "graph_hash": "10cc79c4035c05af247b2543e3464e51cf666bd9d7ba573f69f937c76f8c874c",
+      "transitivity": 0.3341246207439038,
+      "density": 0.2649246231155779,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 12.741720974445343,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_019",
+      "graph_hash": "0ea93e5998ca00c4d6221a1b6de0e01db38c623a97fa2bb9361eff0810c0c351",
+      "transitivity": 0.33324724457815347,
+      "density": 0.26552763819095476,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 13.39498883485794,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_020",
+      "graph_hash": "93a23a8b64d0a2790afe60997c0b3622afded33b11fb2d6b449fff140f5e7ace",
+      "transitivity": 0.3314765963940788,
+      "density": 0.26241206030150754,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 14.868512660264969,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_021",
+      "graph_hash": "cd46302471d8ab4dc65a09f25e74cf3049d587af9542abb87806b7ab68fc9c64",
+      "transitivity": 0.32429655903280924,
+      "density": 0.26407035175879395,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 14.88096770644188,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_022",
+      "graph_hash": "495b762153687e168cae98b52a1427c7617ce3e1e6124ac2aaa067be2d602bf6",
+      "transitivity": 0.3327176048517981,
+      "density": 0.2637688442211055,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 13.004052236676216,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_023",
+      "graph_hash": "9fd626f27c20447ce834775e38044bca9bb6a34c3375a045747d646785e68317",
+      "transitivity": 0.33411695245363987,
+      "density": 0.2614070351758794,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 12.790892973542213,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_024",
+      "graph_hash": "333bf4a824305418479d29fef77b2028c812f0bcb10ae455d9e837be9536d6d8",
+      "transitivity": 0.328871989131763,
+      "density": 0.26452261306532665,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.734457701444626,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_025",
+      "graph_hash": "b665c081193521cabb11859a647bd9fd9b580ca6b82e01d50aea9c8d44bd5d24",
+      "transitivity": 0.332157130254967,
+      "density": 0.2635678391959799,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 13.281365513801575,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_026",
+      "graph_hash": "e69b235cfb5643f24fb90afe0b6c1b7638400dbe0f02ab860bf4c034c20acffa",
+      "transitivity": 0.33107436618527053,
+      "density": 0.26522613065326633,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.189776837825775,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_027",
+      "graph_hash": "d7825783a2ce8ec7cfb800237312f7d5357e5525b359a9ccbec86838fb0b8ee1",
+      "transitivity": 0.3270469034366053,
+      "density": 0.26608040201005023,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.400995969772339,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_028",
+      "graph_hash": "0e9728ba8b9cb03c836809818d0c605e27ded06b33cdd9058f96e6a96bcf1f17",
+      "transitivity": 0.34076621950315666,
+      "density": 0.27050251256281405,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.076137274503708,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_029",
+      "graph_hash": "4237f41a64b971f6255dfe9747399c4e2151345d88a9748d15059cc0a9c4a693",
+      "transitivity": 0.32523905797497404,
+      "density": 0.2598994974874372,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 13.315502136945724,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_030",
+      "graph_hash": "5698c69f56c921f91ba08016731aeda5446c7b2912af05e12264a7494715451e",
+      "transitivity": 0.33567995235867115,
+      "density": 0.26386934673366835,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 12.417316049337387,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_031",
+      "graph_hash": "7abb97b932cf333db2ef54ef4654017c4a0ae11d674cf95e70be5cb12a70f0a1",
+      "transitivity": 0.328675907172844,
+      "density": 0.26251256281407037,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 13.24699729681015,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_032",
+      "graph_hash": "aa56cb18de091815fb933ca15d99540d9d67cd3bdb9b99bd7df8df28b3afda96",
+      "transitivity": 0.32931151766854033,
+      "density": 0.2627638190954774,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 12.85416605323553,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_033",
+      "graph_hash": "36f2a8fd1767f8a0d615dd9bc5b90ee443371a8ed9eec1ef25eb03e8b88f7d3a",
+      "transitivity": 0.3311772881986626,
+      "density": 0.2615577889447236,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.103619456291199,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_034",
+      "graph_hash": "7475481bc2d7b5b591c86db9536ae07d68166b21785d4b2bed690a5119ade6d3",
+      "transitivity": 0.32683321447198954,
+      "density": 0.2662814070351759,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 13.769399404525757,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_035",
+      "graph_hash": "8d9221ca1bc0490dfe0dc561c5b5155576bdaee9d26f5b6451daedb6d6e3a160",
+      "transitivity": 0.336677982073825,
+      "density": 0.26467336683417086,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.690562516450882,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_036",
+      "graph_hash": "b347832fe27cf3c6447f8c0ba22dbf04f97dc7885b74c32a1d7d554c9474bc70",
+      "transitivity": 0.3284372646701037,
+      "density": 0.26170854271356786,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 12.547263145446777,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_037",
+      "graph_hash": "649abacc7fc64825304004d414199cb608f2a9fdf43c9251f202221b0fd0d15a",
+      "transitivity": 0.3400062437956665,
+      "density": 0.265678391959799,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 13.20285764336586,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_038",
+      "graph_hash": "32f8076ddbd903b089c2e949b19e779eb313a7fa93d8906d33e797fbd93bfce2",
+      "transitivity": 0.3350547642018047,
+      "density": 0.2636683417085427,
+      "trw_minus_bp_nodes": -2,
+      "bp_minus_trw_update_energy": 12.484788939356804,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_039",
+      "graph_hash": "a7a45f9c3227f231a061e2d218eae63220c0f3e3dcf952ac0f0df6b2785aa00d",
+      "transitivity": 0.3335370479642586,
+      "density": 0.2663819095477387,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.389556109905243,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_040",
+      "graph_hash": "aaaf8bc79677ebcd486a4eb4c87418d93b53d0ccb96cc42280bb2acb73f85c19",
+      "transitivity": 0.32931640823681574,
+      "density": 0.2616582914572864,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 13.329353883862495,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_041",
+      "graph_hash": "00ae7cc26b1923b18ed9b56645a4a9d5b53aa80d6f1f1ca4af5f86b1579518fc",
+      "transitivity": 0.3285996555787184,
+      "density": 0.2626633165829146,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 15.118130832910538,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_042",
+      "graph_hash": "6040ff86919732d5bb06239d76e6e5657a8bb80a3a8804d6ff3814e3f743d4ed",
+      "transitivity": 0.33933770395660096,
+      "density": 0.26608040201005023,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 12.627702116966248,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_043",
+      "graph_hash": "aec32265c5288101c50dbe234bd9a9cf46dc6eee943bb8dd67ec66d16d197880",
+      "transitivity": 0.33955648284476203,
+      "density": 0.26703517587939696,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.568538650870323,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_044",
+      "graph_hash": "3ba2f14ff6ab88bf6ba4535f5d4e0e473ce61de8c481e2847e05bb51311f6720",
+      "transitivity": 0.32953681269122614,
+      "density": 0.2650251256281407,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 13.835737124085426,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_045",
+      "graph_hash": "ef86308c97afe6fd8bacd3cd2736c0b97065fbc92ca281aa70ed2e360c631dbb",
+      "transitivity": 0.3304305757135946,
+      "density": 0.264321608040201,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.834879994392395,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_046",
+      "graph_hash": "1f98aeee728ed39863f5de78679c9f34e3ed0220f2d3c346d8d3bf627b61d094",
+      "transitivity": 0.3323522673199274,
+      "density": 0.2658291457286432,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 14.222091183066368,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_047",
+      "graph_hash": "cc3484c8949f3c425bb65be70c002323a6b2ea0f233f79f4365de0289b180eef",
+      "transitivity": 0.33801047558894654,
+      "density": 0.26683417085427136,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 14.293152093887329,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_048",
+      "graph_hash": "da924f60c2180a525cb7a2db0f2157a939cfe10f60e32e9bd24f0f85835c531d",
+      "transitivity": 0.3318409528052769,
+      "density": 0.2635678391959799,
+      "trw_minus_bp_nodes": -2,
+      "bp_minus_trw_update_energy": 14.790532156825066,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-200_test_049",
+      "graph_hash": "8ab5e17682351a685b88b09126050e343adb1cf9d905fb889bc5d675e02dda70",
+      "transitivity": 0.3317435597949517,
+      "density": 0.2627638190954774,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 13.547290727496147,
+      "family": "RB-Inspired-200"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_000",
+      "graph_hash": "ebb8a5d462b8cc7a2db08939eecdc56978a77e4798a94b8dff0697a619c8b58c",
+      "transitivity": 0.2199822456143513,
+      "density": 0.13210420841683368,
+      "trw_minus_bp_nodes": 2,
+      "bp_minus_trw_update_energy": 17.232699394226074,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_001",
+      "graph_hash": "5de71fcb0b415a7ff5d83db89004a5fd902ea98175a4b9d0099cdc4e2ebafb07",
+      "transitivity": 0.21643213507304035,
+      "density": 0.13264929859719438,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 17.048613607883453,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_002",
+      "graph_hash": "96d26df74fd1d2bb8abdb236e5e2e0b30c388140cb6fa7151597d6695fe3e4b6",
+      "transitivity": 0.21692087754392067,
+      "density": 0.13152705410821644,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 17.85870921611786,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_003",
+      "graph_hash": "94d2c531e957934f450972eb26587df5a6efcaa21b4fe302ccf96fe39d267435",
+      "transitivity": 0.21934385509297422,
+      "density": 0.1313507014028056,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 17.964439749717712,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_004",
+      "graph_hash": "677125b4e8ece652277376d39f6f90bc430d2ab8b25b87382f1e9faaf67bff02",
+      "transitivity": 0.2182878920015419,
+      "density": 0.13143887775551102,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 18.087425410747528,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_005",
+      "graph_hash": "4a9a77cdb34af00b17bb59d09a06a3cbc8e082bd5e051a5ae87ef84dc2b726cf",
+      "transitivity": 0.21954044979121726,
+      "density": 0.13337074148296593,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 17.60771280527115,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_006",
+      "graph_hash": "33eb9a29135cba2b4310d96353338f07e49d8513d2792d0580cd32efc149bffd",
+      "transitivity": 0.2197380751962846,
+      "density": 0.13297795591182365,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 17.55227369070053,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_007",
+      "graph_hash": "1240e8255422ff54bfd51432be554da7f922e682b6dd15b4f92c2172d5251fc4",
+      "transitivity": 0.2191322794343763,
+      "density": 0.1337074148296593,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 16.053554713726044,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_008",
+      "graph_hash": "e86f4d4a867267f8acdfbff8cbdf7df70e45ee57bb9bde6122328e59e1ff853e",
+      "transitivity": 0.21509874527283268,
+      "density": 0.1328256513026052,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 17.620577573776245,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_009",
+      "graph_hash": "ee51465da53a863023e0b8bf8a29ac1c9c7e0c1b679fe32dccdd2bc7584081c0",
+      "transitivity": 0.21437535312269113,
+      "density": 0.1322004008016032,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 17.601905822753906,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_010",
+      "graph_hash": "d3b903018f8be75624d28a26e0f9b513315c5a9ea80ca78eaae58ecfe2ce1f42",
+      "transitivity": 0.21097397503022014,
+      "density": 0.13162324649298598,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 17.13585925102234,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_011",
+      "graph_hash": "247e1291c831aa6beec144902a4bd967a7260c1202a05b3ec99487407c765470",
+      "transitivity": 0.2151630128907691,
+      "density": 0.13303406813627255,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 16.384008169174194,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_012",
+      "graph_hash": "154c8c8c8094e75b490629da1214f116aceb8ec19cee11aa8406d54b21599e6c",
+      "transitivity": 0.21649161520457186,
+      "density": 0.13281763527054108,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 18.069535493850708,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_013",
+      "graph_hash": "3dccb7837ded61e71c8783e20a0c1a10ab0b989a5c2688dd10f75ddcce21ba4c",
+      "transitivity": 0.21711839241334902,
+      "density": 0.13292184368737475,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 17.50152552127838,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_014",
+      "graph_hash": "d45d8d0b140aa5ddb7a98ee8c41b5c84a751ca975fcc2946e84927271d2e4a05",
+      "transitivity": 0.21791930351713923,
+      "density": 0.13331462925851703,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 17.611588299274445,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_015",
+      "graph_hash": "85e59d17f83e4523105a14d1eb57fa1277e92cedb45d4e862d40ad67ac960ad5",
+      "transitivity": 0.21622841471000903,
+      "density": 0.13167935871743486,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 17.296420514583588,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_016",
+      "graph_hash": "29917e30bfcc4d16bfd95229089a68861ef076b83cb79640de7bd4c132e90cad",
+      "transitivity": 0.21275855885215025,
+      "density": 0.13155911823647295,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 17.50022530555725,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_017",
+      "graph_hash": "2c228567dc65b7f00216bb9d27546195574fb964d6f0fef0a8faa6a80579bba5",
+      "transitivity": 0.21369228023171746,
+      "density": 0.13248897795591183,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 16.734800457954407,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_018",
+      "graph_hash": "ba37c9f31512751ea14ece1bb6c37607bdd4ea6386d6e74f2f143afb02567bf4",
+      "transitivity": 0.21697320224314054,
+      "density": 0.13377154308617234,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 17.23156040906906,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_019",
+      "graph_hash": "4029d51219d85d88d96be482a57d5aa8afb476e720415c2904ecf208441263c6",
+      "transitivity": 0.21551567681722938,
+      "density": 0.1309498997995992,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": 17.832177758216858,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_020",
+      "graph_hash": "83cd55b7fa7b7425df804b6522d89bed8b62e93d75fb50342fa4df92a15baf05",
+      "transitivity": 0.2158314678203502,
+      "density": 0.13222444889779558,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 17.561155200004578,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_021",
+      "graph_hash": "504ab6671a2bd4413f06ea8f9af62234fde622cdba7f762ce2ad1dc9023c4971",
+      "transitivity": 0.21132460851804222,
+      "density": 0.1321763527054108,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 17.155393660068512,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_022",
+      "graph_hash": "f7b56e5a5d5c1b0b374209c2afe6d78d7da44648342985faa8040b690c0c618e",
+      "transitivity": 0.21819641193730152,
+      "density": 0.13263326653306612,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 17.811691403388977,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_023",
+      "graph_hash": "29553b0348734208de76866b4861cbe323d389c3f2b119362623c193e721b6ad",
+      "transitivity": 0.21771094175285793,
+      "density": 0.1317194388777555,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 17.961198568344116,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_024",
+      "graph_hash": "fd4ec4297cef96abc03c1c02c3ed1fe1bde914a71065b139d687814e2b85358e",
+      "transitivity": 0.21918108415810464,
+      "density": 0.13369939879759518,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 16.889130502939224,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_025",
+      "graph_hash": "fbf563bd374c6ffd8986ce8deebce71d17c167a75ad3d7402c1ccb6ec0d0cadc",
+      "transitivity": 0.21750841089977668,
+      "density": 0.13324248496993987,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": 16.53230530023575,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_026",
+      "graph_hash": "952845d85c53751463241c69287439c1444488c3447eed73af8b1bdbdfd00938",
+      "transitivity": 0.21627996250178097,
+      "density": 0.1319118236472946,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 17.805130541324615,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_027",
+      "graph_hash": "bc7dd77e174dc2c7159487aa54719b6ec312ca3bdc93128f1c403188c5a23020",
+      "transitivity": 0.2188853114738347,
+      "density": 0.13252104208416834,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 16.050347447395325,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_028",
+      "graph_hash": "22e1e9948515fb71ea3d7f0f4508984883c2deb3b48cee76159c1483d4bb0686",
+      "transitivity": 0.21778713045649295,
+      "density": 0.13248897795591183,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 17.917823553085327,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "RB-Inspired-500_test_029",
+      "graph_hash": "898a642bde75dd2671dde58945eed4a0c1e1f187d2a433fd22844a078070bf0a",
+      "transitivity": 0.2139895275552388,
+      "density": 0.13274549098196392,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": 16.712078750133514,
+      "family": "RB-Inspired-500"
+    },
+    {
+      "instance_id": "ER-1000_test_000",
+      "graph_hash": "0497766d9fdd7e5724e076e22b4f3c9483d113548e7823b071b90731eff7b8e7",
+      "transitivity": 0.00981227017611767,
+      "density": 0.010196196196196196,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.010850179009139538,
+      "family": "ER-1000"
+    },
+    {
+      "instance_id": "ER-1000_test_001",
+      "graph_hash": "8349835358dcf3f44b0af7e1272bfaef87b2a9fba2cea6c0b1d0d04a4a728d50",
+      "transitivity": 0.009799943188735137,
+      "density": 0.009963963963963963,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": -0.012597808614373207,
+      "family": "ER-1000"
+    },
+    {
+      "instance_id": "ER-1000_test_002",
+      "graph_hash": "337b4adbf6950761d35fca20d8faf868e1f9e66528257d926ae6cfd8d0aad73b",
+      "transitivity": 0.009894381404845106,
+      "density": 0.010106106106106107,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.015090007334947586,
+      "family": "ER-1000"
+    },
+    {
+      "instance_id": "ER-1000_test_003",
+      "graph_hash": "663c6a130e6d89091c5372c18c27f4ec3c5a1b6a4c77ef4b0f70db06e50ae4b8",
+      "transitivity": 0.010049753216119249,
+      "density": 0.010066066066066066,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.013470960780978203,
+      "family": "ER-1000"
+    },
+    {
+      "instance_id": "ER-1000_test_004",
+      "graph_hash": "4fb08bc22ffbf617fe4af379e3c6b74cc00576a06a58d3f340efcfb3ceb03b86",
+      "transitivity": 0.008981855446380131,
+      "density": 0.009953953953953954,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.01428176462650299,
+      "family": "ER-1000"
+    },
+    {
+      "instance_id": "ER-1000_test_005",
+      "graph_hash": "cb016a7e3e667b94d12a0dc0f683bdbcff19a74d1e9a1ab455ceff33119db88e",
+      "transitivity": 0.010454203460974934,
+      "density": 0.010096096096096097,
+      "trw_minus_bp_nodes": 1,
+      "bp_minus_trw_update_energy": -0.01366107352077961,
+      "family": "ER-1000"
+    },
+    {
+      "instance_id": "ER-1000_test_006",
+      "graph_hash": "129cf9226ae9b481757a117788c1859f838912b753cde737d8729185348bf8af",
+      "transitivity": 0.010191948360794971,
+      "density": 0.009717717717717718,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.011213676072657108,
+      "family": "ER-1000"
+    },
+    {
+      "instance_id": "ER-1000_test_007",
+      "graph_hash": "61a15d01c55b83b1bc0d532efe564413cf2bafcbd1a2eb41b9d89ad34026afb7",
+      "transitivity": 0.009798718001061527,
+      "density": 0.00988988988988989,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": -0.013224223628640175,
+      "family": "ER-1000"
+    },
+    {
+      "instance_id": "ER-1000_test_008",
+      "graph_hash": "9cfdc22820d2707102067336d1e391f0015e97edeb489e8975f0a7901d735e12",
+      "transitivity": 0.010326294812697518,
+      "density": 0.01001001001001001,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.012531878426671028,
+      "family": "ER-1000"
+    },
+    {
+      "instance_id": "ER-1000_test_009",
+      "graph_hash": "6aa60afd26beba36a76d945079104ad39289399059392768775ec7fe3acb1c33",
+      "transitivity": 0.009394837071519255,
+      "density": 0.009745745745745747,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.012490961700677872,
+      "family": "ER-1000"
+    },
+    {
+      "instance_id": "ER-1000_test_010",
+      "graph_hash": "5a7d47a3229266cb82b66433547e512116031f8f68248ed29fb979db3204aae9",
+      "transitivity": 0.008838788189329405,
+      "density": 0.00965965965965966,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.011680291965603828,
+      "family": "ER-1000"
+    },
+    {
+      "instance_id": "ER-1000_test_011",
+      "graph_hash": "af64bb5befc1c155ad86f8fedadd613ca0093a5f4d4410d5b5cb40fe35b9c207",
+      "transitivity": 0.010825413100918878,
+      "density": 0.010102102102102103,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.013813350349664688,
+      "family": "ER-1000"
+    },
+    {
+      "instance_id": "ER-1000_test_012",
+      "graph_hash": "e8b8516144f2379ac593aed410722de046a57d9044080890a66272fb4e88de3d",
+      "transitivity": 0.010126989230027326,
+      "density": 0.009997997997997998,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": -0.011821851134300232,
+      "family": "ER-1000"
+    },
+    {
+      "instance_id": "ER-1000_test_013",
+      "graph_hash": "fa4d11683d33602d0e7afb36709957458fc714c8f43737e86180ba0ba9084c0d",
+      "transitivity": 0.010515597156676522,
+      "density": 0.010108108108108109,
+      "trw_minus_bp_nodes": -1,
+      "bp_minus_trw_update_energy": -0.010299072600901127,
+      "family": "ER-1000"
+    },
+    {
+      "instance_id": "ER-1000_test_014",
+      "graph_hash": "43100297e8e28c8c7446a19de77446ee879a2ff7138d9de45fb603a3e5017f7e",
+      "transitivity": 0.01032723398151753,
+      "density": 0.009877877877877878,
+      "trw_minus_bp_nodes": 0,
+      "bp_minus_trw_update_energy": -0.01374879851937294,
+      "family": "ER-1000"
+    }
+  ]
+}

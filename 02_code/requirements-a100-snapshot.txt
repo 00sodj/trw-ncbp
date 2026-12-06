@@ -1,0 +1,11 @@
+# Exact verified NVIDIA A100-SXM4-40GB runtime snapshot (ISSUE-035)
+# Captured from published run: 03_results_and_checkpoints/runs/run_20261205_032131_02b77e03/manifest.json
+# Python: 3.13.16 | Platform: Linux-6.6.159+-x86_64-with-glibc2.39
+# KaMIS git commit: 2e4b3861b8063f05e8520434b97ce59e21ca49e7
+# KaMIS redumis binary sha256: ba1940439a3e09d5a7191529ccb3206b53452375aec872719a57fa065d9181f8
+torch==2.14.1+cu130
+numpy==2.4.6
+scipy==1.16.3
+networkx==3.7
+matplotlib==3.10.0
+nbformat==5.11.1

@@ -1,0 +1,559 @@
+{
+  "run_manifest_sha256": "4cdee7494acdd7b3d47a859bf9a64756998c7b9170b6082ef201aa7ebf7864f4",
+  "observations": 810,
+  "profiles": [
+    {
+      "family": "DIMACS",
+      "method": "greedy_2opt",
+      "effort": 8,
+      "attempts": 10,
+      "feasible": 10,
+      "median_elapsed_ms": 7.629849991644733,
+      "mean_size": 25.5
+    },
+    {
+      "family": "DIMACS",
+      "method": "greedy_2opt",
+      "effort": 32,
+      "attempts": 10,
+      "feasible": 10,
+      "median_elapsed_ms": 33.126399997854605,
+      "mean_size": 25.7
+    },
+    {
+      "family": "DIMACS",
+      "method": "pcqo_torch",
+      "effort": 1,
+      "attempts": 10,
+      "feasible": 0,
+      "median_elapsed_ms": 7.416049993480556,
+      "mean_size": null
+    },
+    {
+      "family": "DIMACS",
+      "method": "pcqo_torch",
+      "effort": 8,
+      "attempts": 10,
+      "feasible": 0,
+      "median_elapsed_ms": 38.0746500013629,
+      "mean_size": null
+    },
+    {
+      "family": "DIMACS",
+      "method": "pcqo_torch",
+      "effort": 32,
+      "attempts": 10,
+      "feasible": 1,
+      "median_elapsed_ms": 140.89904999127612,
+      "mean_size": 31
+    },
+    {
+      "family": "DIMACS",
+      "method": "pure_bp",
+      "effort": 8,
+      "attempts": 10,
+      "feasible": 10,
+      "median_elapsed_ms": 125.7319500145968,
+      "mean_size": 25.8
+    },
+    {
+      "family": "DIMACS",
+      "method": "pure_bp",
+      "effort": 32,
+      "attempts": 10,
+      "feasible": 10,
+      "median_elapsed_ms": 211.92585000244435,
+      "mean_size": 26
+    },
+    {
+      "family": "DIMACS",
+      "method": "trw",
+      "effort": 8,
+      "attempts": 10,
+      "feasible": 10,
+      "median_elapsed_ms": 152.9199999931734,
+      "mean_size": 25.9
+    },
+    {
+      "family": "DIMACS",
+      "method": "trw",
+      "effort": 32,
+      "attempts": 10,
+      "feasible": 10,
+      "median_elapsed_ms": 241.53559999831486,
+      "mean_size": 26
+    },
+    {
+      "family": "RB-Inspired-500",
+      "method": "greedy_2opt",
+      "effort": 8,
+      "attempts": 30,
+      "feasible": 30,
+      "median_elapsed_ms": 26.16959999431856,
+      "mean_size": 36.8
+    },
+    {
+      "family": "RB-Inspired-500",
+      "method": "greedy_2opt",
+      "effort": 32,
+      "attempts": 30,
+      "feasible": 30,
+      "median_elapsed_ms": 102.35624999040738,
+      "mean_size": 37.43333333333333
+    },
+    {
+      "family": "RB-Inspired-500",
+      "method": "pcqo_torch",
+      "effort": 1,
+      "attempts": 30,
+      "feasible": 0,
+      "median_elapsed_ms": 12.88405001105275,
+      "mean_size": null
+    },
+    {
+      "family": "RB-Inspired-500",
+      "method": "pcqo_torch",
+      "effort": 8,
+      "attempts": 30,
+      "feasible": 0,
+      "median_elapsed_ms": 44.50540000107139,
+      "mean_size": null
+    },
+    {
+      "family": "RB-Inspired-500",
+      "method": "pcqo_torch",
+      "effort": 32,
+      "attempts": 30,
+      "feasible": 0,
+      "median_elapsed_ms": 156.20599999965634,
+      "mean_size": null
+    },
+    {
+      "family": "RB-Inspired-500",
+      "method": "pure_bp",
+      "effort": 8,
+      "attempts": 30,
+      "feasible": 30,
+      "median_elapsed_ms": 195.35910000558943,
+      "mean_size": 38.6
+    },
+    {
+      "family": "RB-Inspired-500",
+      "method": "pure_bp",
+      "effort": 32,
+      "attempts": 30,
+      "feasible": 30,
+      "median_elapsed_ms": 342.4741999915568,
+      "mean_size": 39.03333333333333
+    },
+    {
+      "family": "RB-Inspired-500",
+      "method": "trw",
+      "effort": 8,
+      "attempts": 30,
+      "feasible": 30,
+      "median_elapsed_ms": 349.77380000054836,
+      "mean_size": 38.43333333333333
+    },
+    {
+      "family": "RB-Inspired-500",
+      "method": "trw",
+      "effort": 32,
+      "attempts": 30,
+      "feasible": 30,
+      "median_elapsed_ms": 1079.82539999648,
+      "mean_size": 38.9
+    },
+    {
+      "family": "SATLIB",
+      "method": "greedy_2opt",
+      "effort": 8,
+      "attempts": 50,
+      "feasible": 50,
+      "median_elapsed_ms": 157.62724999513011,
+      "mean_size": 399.64
+    },
+    {
+      "family": "SATLIB",
+      "method": "greedy_2opt",
+      "effort": 32,
+      "attempts": 50,
+      "feasible": 50,
+      "median_elapsed_ms": 642.6384000078542,
+      "mean_size": 400.38
+    },
+    {
+      "family": "SATLIB",
+      "method": "pcqo_torch",
+      "effort": 1,
+      "attempts": 50,
+      "feasible": 50,
+      "median_elapsed_ms": 11.144899995997548,
+      "mean_size": 386.88
+    },
+    {
+      "family": "SATLIB",
+      "method": "pcqo_torch",
+      "effort": 8,
+      "attempts": 50,
+      "feasible": 50,
+      "median_elapsed_ms": 42.87825000938028,
+      "mean_size": 394.34
+    },
+    {
+      "family": "SATLIB",
+      "method": "pcqo_torch",
+      "effort": 32,
+      "attempts": 50,
+      "feasible": 50,
+      "median_elapsed_ms": 154.51520000351593,
+      "mean_size": 399.64
+    },
+    {
+      "family": "SATLIB",
+      "method": "pure_bp",
+      "effort": 8,
+      "attempts": 50,
+      "feasible": 50,
+      "median_elapsed_ms": 158.5278999991715,
+      "mean_size": 397.88
+    },
+    {
+      "family": "SATLIB",
+      "method": "pure_bp",
+      "effort": 32,
+      "attempts": 50,
+      "feasible": 50,
+      "median_elapsed_ms": 294.0847499994561,
+      "mean_size": 398.5
+    },
+    {
+      "family": "SATLIB",
+      "method": "trw",
+      "effort": 8,
+      "attempts": 50,
+      "feasible": 50,
+      "median_elapsed_ms": 260.12905000243336,
+      "mean_size": 398.34
+    },
+    {
+      "family": "SATLIB",
+      "method": "trw",
+      "effort": 32,
+      "attempts": 50,
+      "feasible": 50,
+      "median_elapsed_ms": 515.302050014725,
+      "mean_size": 398.6
+    }
+  ],
+  "highest_effort_joint_deadlines": [
+    {
+      "family": "RB-Inspired-500",
+      "budget_ms": 50.0,
+      "pairs": 30,
+      "trw_done": 0,
+      "pcqo_done": 0,
+      "joint_done": 0,
+      "mean_trw_minus_pcqo_nodes": null,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "RB-Inspired-500",
+      "budget_ms": 100.0,
+      "pairs": 30,
+      "trw_done": 0,
+      "pcqo_done": 0,
+      "joint_done": 0,
+      "mean_trw_minus_pcqo_nodes": null,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "RB-Inspired-500",
+      "budget_ms": 250.0,
+      "pairs": 30,
+      "trw_done": 0,
+      "pcqo_done": 0,
+      "joint_done": 0,
+      "mean_trw_minus_pcqo_nodes": null,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "RB-Inspired-500",
+      "budget_ms": 500.0,
+      "pairs": 30,
+      "trw_done": 0,
+      "pcqo_done": 0,
+      "joint_done": 0,
+      "mean_trw_minus_pcqo_nodes": null,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "RB-Inspired-500",
+      "budget_ms": 1000.0,
+      "pairs": 30,
+      "trw_done": 4,
+      "pcqo_done": 0,
+      "joint_done": 0,
+      "mean_trw_minus_pcqo_nodes": null,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "RB-Inspired-500",
+      "budget_ms": 3000.0,
+      "pairs": 30,
+      "trw_done": 30,
+      "pcqo_done": 0,
+      "joint_done": 0,
+      "mean_trw_minus_pcqo_nodes": null,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "RB-Inspired-500",
+      "budget_ms": 10000.0,
+      "pairs": 30,
+      "trw_done": 30,
+      "pcqo_done": 0,
+      "joint_done": 0,
+      "mean_trw_minus_pcqo_nodes": null,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "SATLIB",
+      "budget_ms": 50.0,
+      "pairs": 50,
+      "trw_done": 0,
+      "pcqo_done": 0,
+      "joint_done": 0,
+      "mean_trw_minus_pcqo_nodes": null,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "SATLIB",
+      "budget_ms": 100.0,
+      "pairs": 50,
+      "trw_done": 0,
+      "pcqo_done": 0,
+      "joint_done": 0,
+      "mean_trw_minus_pcqo_nodes": null,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "SATLIB",
+      "budget_ms": 250.0,
+      "pairs": 50,
+      "trw_done": 0,
+      "pcqo_done": 49,
+      "joint_done": 0,
+      "mean_trw_minus_pcqo_nodes": null,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "SATLIB",
+      "budget_ms": 500.0,
+      "pairs": 50,
+      "trw_done": 12,
+      "pcqo_done": 50,
+      "joint_done": 12,
+      "mean_trw_minus_pcqo_nodes": -1.75,
+      "wins": 0,
+      "ties": 3,
+      "losses": 9
+    },
+    {
+      "family": "SATLIB",
+      "budget_ms": 1000.0,
+      "pairs": 50,
+      "trw_done": 50,
+      "pcqo_done": 50,
+      "joint_done": 50,
+      "mean_trw_minus_pcqo_nodes": -1.04,
+      "wins": 8,
+      "ties": 12,
+      "losses": 30
+    },
+    {
+      "family": "SATLIB",
+      "budget_ms": 3000.0,
+      "pairs": 50,
+      "trw_done": 50,
+      "pcqo_done": 50,
+      "joint_done": 50,
+      "mean_trw_minus_pcqo_nodes": -1.04,
+      "wins": 8,
+      "ties": 12,
+      "losses": 30
+    },
+    {
+      "family": "SATLIB",
+      "budget_ms": 10000.0,
+      "pairs": 50,
+      "trw_done": 50,
+      "pcqo_done": 50,
+      "joint_done": 50,
+      "mean_trw_minus_pcqo_nodes": -1.04,
+      "wins": 8,
+      "ties": 12,
+      "losses": 30
+    },
+    {
+      "family": "DIMACS",
+      "budget_ms": 50.0,
+      "pairs": 10,
+      "trw_done": 0,
+      "pcqo_done": 0,
+      "joint_done": 0,
+      "mean_trw_minus_pcqo_nodes": null,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "DIMACS",
+      "budget_ms": 100.0,
+      "pairs": 10,
+      "trw_done": 0,
+      "pcqo_done": 0,
+      "joint_done": 0,
+      "mean_trw_minus_pcqo_nodes": null,
+      "wins": 0,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "DIMACS",
+      "budget_ms": 250.0,
+      "pairs": 10,
+      "trw_done": 6,
+      "pcqo_done": 1,
+      "joint_done": 1,
+      "mean_trw_minus_pcqo_nodes": 3,
+      "wins": 1,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "DIMACS",
+      "budget_ms": 500.0,
+      "pairs": 10,
+      "trw_done": 7,
+      "pcqo_done": 1,
+      "joint_done": 1,
+      "mean_trw_minus_pcqo_nodes": 3,
+      "wins": 1,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "DIMACS",
+      "budget_ms": 1000.0,
+      "pairs": 10,
+      "trw_done": 10,
+      "pcqo_done": 1,
+      "joint_done": 1,
+      "mean_trw_minus_pcqo_nodes": 3,
+      "wins": 1,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "DIMACS",
+      "budget_ms": 3000.0,
+      "pairs": 10,
+      "trw_done": 10,
+      "pcqo_done": 1,
+      "joint_done": 1,
+      "mean_trw_minus_pcqo_nodes": 3,
+      "wins": 1,
+      "ties": 0,
+      "losses": 0
+    },
+    {
+      "family": "DIMACS",
+      "budget_ms": 10000.0,
+      "pairs": 10,
+      "trw_done": 10,
+      "pcqo_done": 1,
+      "joint_done": 1,
+      "mean_trw_minus_pcqo_nodes": 3,
+      "wins": 1,
+      "ties": 0,
+      "losses": 0
+    }
+  ],
+  "archived_a100_raw_k32": [
+    {
+      "family": "DIMACS",
+      "method": "pure_bp",
+      "instances": 10,
+      "exact_size_matches": 9,
+      "archived_mean": 25.9,
+      "observed_mean": 26,
+      "max_abs_size_difference": 1
+    },
+    {
+      "family": "DIMACS",
+      "method": "trw",
+      "instances": 10,
+      "exact_size_matches": 10,
+      "archived_mean": 26,
+      "observed_mean": 26,
+      "max_abs_size_difference": 0
+    },
+    {
+      "family": "RB-Inspired-500",
+      "method": "pure_bp",
+      "instances": 30,
+      "exact_size_matches": 24,
+      "archived_mean": 38.96666666666667,
+      "observed_mean": 39.03333333333333,
+      "max_abs_size_difference": 1
+    },
+    {
+      "family": "RB-Inspired-500",
+      "method": "trw",
+      "instances": 30,
+      "exact_size_matches": 28,
+      "archived_mean": 38.9,
+      "observed_mean": 38.9,
+      "max_abs_size_difference": 1
+    },
+    {
+      "family": "SATLIB",
+      "method": "pure_bp",
+      "instances": 50,
+      "exact_size_matches": 34,
+      "archived_mean": 398.44,
+      "observed_mean": 398.5,
+      "max_abs_size_difference": 2
+    },
+    {
+      "family": "SATLIB",
+      "method": "trw",
+      "instances": 50,
+      "exact_size_matches": 33,
+      "archived_mean": 398.74,
+      "observed_mean": 398.6,
+      "max_abs_size_difference": 2
+    }
+  ]
+}

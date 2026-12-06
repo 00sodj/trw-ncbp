@@ -1,0 +1,100 @@
+{
+  "schema_version": "2.1",
+  "run_id": "run_20261205_032131_02b77e03",
+  "run_mode": "full_benchmark",
+  "status": "published",
+  "environment": {
+    "python_version": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "timestamp_utc": "2026-12-05T03:45:45Z",
+    "code_sha256": {
+      "trw_ncbp/__init__.py": "e949eb7f383dc261fa41e79ec83bf0c7c87e4ef68d3620af65a70d3f248e14c0",
+      "trw_ncbp/benchmarks.py": "b7358954f5d77938d52a42e25728fd8f141dd9f28d07a5ad597cc367a89e2e3d",
+      "trw_ncbp/graphs.py": "6150131451250b4de417ef3a5db8d61577d144c956e738935c51a816201d6644",
+      "trw_ncbp/model.py": "a7a267bb50aa4009920957ea8ab4f58732ec8ddb4e46324899e1f4ee79a1c93d",
+      "trw_ncbp/pipeline.py": "50d0ca98e51dffbd2faebb7d43be8d8f349c43d9622afbe35c8b82426de15cbf",
+      "trw_ncbp/reporting.py": "acfaf3ff4a754b8efd503f1ec82a28c66bff1e14ce103d45bf936a8a9954bf18",
+      "trw_ncbp/solvers.py": "97dc458d63ac89c7aa26250795c0a81e4c4acbe26ca1b651b0feccce4d4210c8",
+      "trw_ncbp/spectral.py": "e4b56f4d9729a2f08db24e06fa2bfbfe7196fb696d7ebb4ff643d5f984ff2dad",
+      "trw_ncbp/training.py": "67735ff26891249b1e453dc3e6272458a1c5027204fc33687e523f0f7a394cfc",
+      "trw_ncbp/types.py": "ccc37ae50e34153d94d9a426e4441d1862a6e5aa06ec87f513fad1cd6276577c",
+      "trw_ncbp/manifests/canonical_public_manifest.json": "33e1be7657ba826e8098f0438fd7901d2accd6c2496213ab4021904313a0e815",
+      "TRW_NCBP_Round11_Colab.ipynb": "f5cc781a0f9a3f7f3918b313431e0c80ccbd2802a28a942274b6bea1b5e1e382"
+    },
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.16.3",
+    "networkx_version": "3.7",
+    "matplotlib_version": "3.10.0",
+    "torch_version": "2.14.1+cu130",
+    "nbformat_version": "5.11.1",
+    "cuda_available": true,
+    "cuda_device_name": "NVIDIA A100-SXM4-40GB",
+    "torch_num_threads": 6,
+    "torch_deterministic_algorithms": false,
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false,
+    "kamis_bin_sha256": "ba1940439a3e09d5a7191529ccb3206b53452375aec872719a57fa065d9181f8",
+    "kamis_git_commit": "2e4b3861b8063f05e8520434b97ce59e21ca49e7"
+  },
+  "config": {
+    "seeds": [
+      42,
+      1024,
+      2026
+    ],
+    "n_train_graphs": 96,
+    "teacher_K": 24,
+    "train_epochs": 75,
+    "batch_size": 16,
+    "lr": 0.004,
+    "K_eval": 32,
+    "L_cold": 12,
+    "L_warm_default": 6,
+    "L_warm_sweep": [
+      4,
+      6,
+      8,
+      12
+    ],
+    "warm_train_steps": [
+      4,
+      6,
+      8
+    ],
+    "eta_carowei": 0.14,
+    "n_eval_200": 50,
+    "n_eval_500": 30,
+    "n_eval_1000": 15,
+    "n_eval_satlib": 50,
+    "highs_time_limit": 0.5,
+    "kamis_time_limit_small": 0.5,
+    "kamis_time_limit_large": 1.0,
+    "output_root": "/content/drive/MyDrive/AI4Sci/03_results_and_checkpoints/runs",
+    "data_cache": "/content/public_benchmarks_v2"
+  },
+  "artifacts_sha256": {
+    "trw_ncbp_seed42.pt": "091084a22dac4f376e389544379176326a5f733043601467c0e0718c90400e42",
+    "trw_ncbp_seed1024.pt": "c3406c55f77099155491ef5e2d606f47303ca1c9ffef8dedcc6f4b05987b82b7",
+    "trw_ncbp_seed2026.pt": "335011637a9dbea20dc50f9c0b355353f30eba29ac5625889624fff038de9dca",
+    "trw_ncbp_coldtrained_seed42.pt": "e835c35650c25ffcb3469f53c5a2a75c7eeb4fa2b3be3578997319c195934acd",
+    "per_instance_synthetic.json": "ef445e1774125fc978d7ef052e2b7bf0d510c5be3dadef4374cd324f9234a21d",
+    "summary_synthetic.json": "f538de03ff122802717a18463314fbefa1588c87242d83500a2fdb009aa3f133",
+    "spectral_audit_summary.json": "07f56757c18ac70c79e06b9e0fcf55d06563c6ef238bc2fcdd05b31ee20b25f9",
+    "train_logs.json": "2c61c9aca62cf06f4c8f313a3b070cd016576826ab43ffc1b2212eff4a5a72c1",
+    "val_pareto.json": "32a3e43a411cc06fd87d480032cf63f65db482827bcab33b8810f9da26596cf9",
+    "manifest_satlib.json": "d5be88124882fe24d46591f9d3eeeba809b9aebaffb0165189cae25675c22e63",
+    "per_instance_satlib.json": "1888cec4d74b52864b274a0b7ee3370a4263528a0b419b697b5fbdb002165104",
+    "summary_satlib.json": "e82f849342b8f2563c50c91858f33cd88987256ead0786920ccc4da1da4eef34",
+    "spectral_satlib.json": "d8f7d6dc9f0d167d83539bdee8a37c0e78ce949afe736476187f870056780315",
+    "manifest_dimacs.json": "44da3a8e80d4be1aa5089458e36e5029b5c57d1e8d342860d0bdc8a904c4d2f0",
+    "per_instance_dimacs.json": "17efb45a33671e74369246232ce31179003fc8a83ad0b98d7b24c366ba2cbe78",
+    "summary_dimacs.json": "d527babb1173704218b51159514ca8749e17c068b4aed5ce82f83bc0ad469777",
+    "spectral_dimacs.json": "cea8c11a29c7a1c83dbdcd22fd5550243855f0b45d58c1aac53fe0fddacde982"
+  },
+  "metadata": {
+    "kamis_available": true,
+    "L_warm_frozen": 6
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.0",
+  "run_id": "run_20261204_164543_3fdae89a",
+  "status": "published",
+  "environment": {
+    "python_version": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "timestamp_utc": "2026-12-04T17:25:09Z",
+    "numpy_version": "2.4.6",
+    "scipy_version": "1.16.3",
+    "networkx_version": "3.7",
+    "matplotlib_version": "3.10.0",
+    "torch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_device_name": "Tesla T4",
+    "torch_num_threads": 4
+  },
+  "config": {
+    "seeds": [
+      42,
+      1024,
+      2026
+    ],
+    "n_train_graphs": 96,
+    "teacher_K": 24,
+    "train_epochs": 75,
+    "batch_size": 16,
+    "lr": 0.004,
+    "K_eval": 32,
+    "L_cold": 12,
+    "L_warm": 6,
+    "L_warm_sweep": [
+      4,
+      6,
+      8,
+      12
+    ],
+    "warm_train_steps": [
+      4,
+      6,
+      8
+    ],
+    "eta_carowei": 0.14,
+    "n_eval_200": 50,
+    "n_eval_500": 30,
+    "n_eval_1000": 15,
+    "n_eval_satlib": 50,
+    "highs_time_limit": 0.5,
+    "kamis_time_limit_small": 0.5,
+    "kamis_time_limit_large": 1.0,
+    "output_root": "/content/drive/MyDrive/AI4Sci/03_results_and_checkpoints/runs",
+    "data_cache": "/content/public_benchmarks_v2"
+  },
+  "artifacts_sha256": {
+    "trw_ncbp_seed42.pt": "f38a5d9aeb0f2ba884e3d943fd82ac846af7696dfdd358fa31ab75996a675899",
+    "trw_ncbp_seed1024.pt": "5d1ddea5d8840c3a048ddd5c2fb7874020528dd6b94d15f0d5c18f9f520bce0b",
+    "trw_ncbp_seed2026.pt": "1cba6c207fca32de3b10e31144f06aff7b1a6cd176cfc2e7948151603c2543f4",
+    "per_instance_synthetic.json": "8e69981ef2d8d8abc1b8b859a2d0a3afc2107207edf58f182b6e63c5747e04a0",
+    "summary_synthetic.json": "c10cfcbdccea29d12042811e680e5e8ab243e9069c3d78c2553bf54e9438ed24",
+    "spectral_audit_summary.json": "d4a1d914576441cb30ee40885da16e8277ed01a0d59742e42985f540e7784a62",
+    "train_logs.json": "f638d6d73625b4d15741bd0e8242ff4352becc05233f4650f8b7f7de7402eeeb",
+    "manifest_satlib.json": "c29dace8482d61c7c742fc6ceb72a3568961827b4c29c303e815367dc452dd9c",
+    "manifest_dimacs.json": "9acbbe33695a755ecd3ad64d25ba080d28f396151f2f20ac93bf323ca61734cf"
+  },
+  "metadata": {
+    "kamis_available": true
+  }
+}

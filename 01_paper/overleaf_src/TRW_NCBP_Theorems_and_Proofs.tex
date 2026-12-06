@@ -1,0 +1,149 @@
+\section{Theoretical Analysis}
+\label{sec:theory}
+
+In this section, we establish three structural and algorithmic guarantees for the \textbf{TRW-NCBP} framework: (i) exact invariance to classical damped Cavity Belief Propagation on all triangle-free graphs, (ii) a local Jacobian contraction bound via the Hashimoto non-backtracking matrix giving conditions for local contraction of a frozen-parameter map, and (iii) exactness of degree-$\le 1$ incremental kernelization together with an $O(\log N)$ neural forward-pass complexity bound for Caro-Wei adaptive decimation on bounded-average-degree graphs.
+
+\subsection{Setup and Operator Notation}
+Let $G = (V, E)$ be an undirected simple graph with $|V| = N$ vertices and $|E| = M$ edges. Denote its directed edge set by $\vec{E} = \{(i \to j), (j \to i) : \{i, j\} \in E\}$ with $|\vec{E}| = 2M$. For each undirected edge $\{i, j\} \in E$, let $t_{ij} = |\mathcal{N}_G(i) \cap \mathcal{N}_G(j)|$ denote the number of shared triangles (precomputed once on $G$), $c_{ij} = \log(1 + t_{ij})$, and define the structural gate $g_{ij} = \tanh(c_{ij}) \in [0, 1)$. For each active node $i \in V$, define its mean incident triangle log-count $\bar{c}_i = \frac{1}{d_i + 1}\sum_{k \in \mathcal{N}(i)} c_{ik}$ and node gate $g_i = \tanh(\bar{c}_i)$.
+
+At layer $\ell \in \{1, \dots, L\}$, given directed cavity fields $h^{(\ell-1)} \in \mathbb{R}^{2M}$ and active subgraph mask, TRW-NCBP applies the operator $\mathcal{T}_\theta^{(\ell)} : \mathbb{R}^{2M} \to \mathbb{R}^{2M}$ defined componentwise by
+\begin{equation}
+\label{eq:trw_update}
+h_{i\to j}^{(\ell)} = \big(1 - \alpha_{i\to j}^{(\ell)}\big) h_{i\to j}^{(\ell-1)} + \alpha_{i\to j}^{(\ell)}\!\left(\mu - \sum_{k \in \mathcal{N}(i)\setminus\{j\}} \rho_{k\to i}^{(\ell)} \log\!\left(1 + e^{h_{k\to i}^{(\ell-1)}}\right) + \Delta h_{i\to j}^{(\ell)}\right),
+\end{equation}
+followed by clipping to $[-12, 12]$, where the gated neural outputs satisfy
+\begin{align}
+\rho_{i\to j}^{(\ell)} &= 1 - 0.85\, g_{ij}\, \sigma\!\big(r_\theta^{(\ell)}(z_{i\to j}^{(\ell)})\big) \in (0.15, 1], \label{eq:rho_def}\\
+\Delta h_{i\to j}^{(\ell)} &= g_{ij}\, f_\theta^{(\ell)}(z_{i\to j}^{(\ell)}), \label{eq:dh_def}\\
+\alpha_{i\to j}^{(\ell)} &= 0.25 + 0.50\, \sigma\!\big(g_{ij}\, u_\theta^{(\ell)}(z_{i\to j}^{(\ell)})\big) \in [0.25, 0.75], \label{eq:alpha_def}
+\end{align}
+and final marginal readout is $p_i = \sigma\!\big(\mathrm{clip}_{[-10,10]}(\mu - S_i^{\mathrm{out}} + g_i \psi_\theta(S_i^{\mathrm{out}}, \log(1+d_i), \bar{c}_i))\big)$ with $S_i^{\mathrm{out}} = \sum_{k \in \mathcal{N}(i)} \rho_{k\to i}^{(L)} \log(1 + e^{h_{k\to i}^{(L)}})$.
+
+\subsection{Theorem 1: Exact Bethe Preservation on Triangle-Free Graphs}
+
+\begin{theorem}[Exact Clipped Bethe Trajectory Preservation]
+\label{thm:bethe_preservation}
+Let $G = (V, E)$ be any triangle-free undirected simple graph (i.e., girth $g(G) \ge 4$, including all trees, forests, edgeless graphs, bipartite graphs, and triangle-free regular graphs). Assume the structural gate is enabled (\texttt{use\_gate=True}), and both TRW-NCBP and classical $0.5$-damped hard-core Cavity Belief Propagation start from the same active vertex mask $m \in \{0, 1\}^N$ and identical initial cavity state $h^{(0)} \in \mathbb{R}^{2M}$ (with inactive edges masked to $0$). Then for \emph{every} parameter vector $\theta$ and every layer $\ell \in \{1, \dots, L\}$, the TRW-NCBP message update~\eqref{eq:trw_update} and marginal readout reduce identically to clipped $0.5$-damped hard-core Cavity BP:
+\begin{align}
+h_{i\to j}^{(\ell)} &= \mathrm{clip}_{[-12, 12]}\!\left(\frac{1}{2} h_{i\to j}^{(\ell-1)} + \frac{1}{2}\!\left(\mu - \sum_{k \in \mathcal{N}_{\mathrm{act}}(i)\setminus\{j\}} \log\!\left(1 + e^{h_{k\to i}^{(\ell-1)}}\right)\right)\right) m_i m_j, \\
+p_i &= \sigma\!\left(\mathrm{clip}_{[-10, 10]}\!\left(\mu - \sum_{k \in \mathcal{N}_{\mathrm{act}}(i)} \log\!\left(1 + e^{h_{k\to i}^{(L)}}\right)\right)\right) m_i,
+\end{align}
+including the edgeless case $E = \emptyset$ where $p_i = \sigma(\mathrm{clip}_{[-10, 10]}(\mu))\, m_i$. In particular, for any fixed initialization and decoding schedule, training $\theta$ on dense short-cycle graphs induces zero trajectory divergence from clipped $0.5$-damped Cavity BP on any triangle-free graph (and thus inherits classical BP's behavior without neural overfitting).
+\end{theorem}
+
+\begin{proof}
+Since the original graph $G$ has girth $g(G) \ge 4$, $G$ contains no $3$-cycles (and any active induced subgraph retains no $3$-cycles). Hence for every edge $\{i, j\} \in E$, the common neighborhood $\mathcal{N}_G(i) \cap \mathcal{N}_G(j)$ is empty, giving $t_{ij} = 0$, $c_{ij} = \log(1 + 0) = 0$, and $g_{ij} = \tanh(0) = 0$. With the structural gate enabled, substituting $g_{ij} = 0$ into~\eqref{eq:rho_def}--\eqref{eq:alpha_def} yields, for all $\theta$ and all layers $\ell$:
+\[
+\rho_{i\to j}^{(\ell)} = 1 - 0 = 1, \qquad \Delta h_{i\to j}^{(\ell)} = 0, \qquad \alpha_{i\to j}^{(\ell)} = 0.25 + 0.50\,\sigma(0) = 0.25 + 0.25 = 0.5.
+\]
+Similarly, for every vertex $i \in V$, $\bar{c}_i = 0$ implies $g_i = \tanh(0) = 0$, so the node readout correction $g_i \psi_\theta(\cdot)$ vanishes identically (both when $E \neq \emptyset$ and when $E = \emptyset$, where the empty neighbor sum gives $S_i^{\mathrm{out}} = 0$ and $p_i = \sigma(\mathrm{clip}_{[-10,10]}(\mu))\, m_i$). Under identical active masks, initialization $h^{(0)}$, and identical $[-12, 12]$ / $[-10, 10]$ clipping, induction over $\ell = 1, \dots, L$ proves exact layer-by-layer and readout equivalence to clipped $0.5$-damped Cavity BP.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:bethe_preservation} guarantees exact layer-by-layer agreement with clipped $0.5$-damped Cavity BP on every triangle-free graph, including graphs with even cycles such as $C_4$ or complete bipartite graphs $K_{10,10}$. Note that this trajectory invariance does \emph{not} imply zero update energy or universal local stability on triangle-free graphs: for instance, on $C_4$ starting from $h^{(0)} = 0$ at $\mu = 2.2$, a single clipped $0.5$-damped BP (and gated TRW-NCBP) step has positive update energy ($\approx 0.568$), and on $K_{10,10}$ at $\mu = 4$ the uniform interior fixed point $h^* \approx -0.448$ has a Jacobian eigenvalue $0.5 - 4.5\sigma(h^*) \approx -1.255$ along $\mathbf{1}$, so gated TRW-NCBP inherits classical BP's local instability wherever classical BP is unstable on triangle-free graphs. Empirically, under the Round~10 \textsc{5-Reg-200} controlled ablation protocol, retaining the triangle gate yielded lower final-layer update energy ($0.004$ vs.\ $0.075$ ungated) and a higher observed MIS mean ($74.36$ vs.\ $74.28$).
+\end{remark}
+
+\subsection{Theorem 2: Local Contraction of Tree-Reweighted Non-Backtracking Dynamics}
+
+Let $B \in \{0, 1\}^{2M \times 2M}$ denote the \emph{Hashimoto non-backtracking matrix}~\citep{hashimoto1989zeta,krzakala2013spectral} of $G$, defined by
+\[
+B_{(i\to j),\,(k\to i')} = \begin{cases} 1 & \text{if } i' = i \text{ and } k \neq j, \\ 0 & \text{otherwise.} \end{cases}
+\]
+To isolate the stability effect of multiplicative tree-reweighting $\rho$ and bounded damping $\alpha$, consider the \emph{autonomous frozen-parameter} TRW cavity map $\mathcal{F}_{\rho,\alpha,\Delta h} : \mathbb{R}^{2M} \to \mathbb{R}^{2M}$ at an interior fixed point $h^* \in (-12, 12)^{2M}$ with frozen edge weights $\rho \in (0, 1]^{2M}$, damping $\alpha \in (0, 1]^{2M}$, and field shifts $\Delta h \in \mathbb{R}^{2M}$:
+\begin{equation}
+\big[\mathcal{F}_{\rho,\alpha,\Delta h}(h)\big]_{i\to j} = (1 - \alpha_{i\to j}) h_{i\to j} + \alpha_{i\to j}\!\left(\mu - \sum_{k \in \mathcal{N}(i)\setminus\{j\}} \rho_{k\to i} \log\!\big(1 + e^{h_{k\to i}}\big) + \Delta h_{i\to j}\right).
+\end{equation}
+Note that in the full neural network~\eqref{eq:trw_update}, $\rho^{(\ell)}$, $\alpha^{(\ell)}$, and $\Delta h^{(\ell)}$ depend on $(h^{(\ell-1)}, h^{(\ell-1)}_{\mathrm{rev}}, \tilde{S}^{(\ell-1)})$ and updates are clipped to $[-12, 12]$; thus Theorem~\ref{thm:contraction} characterizes local stability of the frozen-parameter cavity dynamics $\mathcal{F}_{\rho,\alpha,\Delta h}$, while auditing the full layer map $\mathcal{T}_\theta^{(\ell)}$ requires Jacobian--vector products (JVPs) incorporating the MLP derivatives and clipping masks.
+
+\begin{theorem}[Frozen-Map Contraction]
+\label{thm:contraction}
+Let $h^* \in (-12, 12)^{2M}$ be an interior fixed point of the frozen-parameter map $\mathcal{F}_{\rho,\alpha,\Delta h}$, let $s_e = \sigma(h_e^*) \in (0, 1)$, and set $s_{\max} = \max_{e \in \vec{E}} s_e$ and $\bar{\rho} = \max_{e \in \vec{E}} \rho_e$. Then:
+\begin{enumerate}
+    \item \textbf{Exact Non-Backtracking Jacobian.} The Fr\'echet derivative of $\mathcal{F}_{\rho,\alpha,\Delta h}$ at $h^*$ is
+    \begin{equation}
+    \label{eq:jacobian}
+    J_{\mathrm{TRW}}(h^*) = \mathrm{diag}(1 - \alpha) - \mathrm{diag}(\alpha)\, B\, \mathrm{diag}(\rho \odot s).
+    \end{equation}
+    \item \textbf{Sufficient Contraction Condition.} For uniform damping $\alpha \in (0, 1]$, every eigenvalue $\nu$ of $J_{\mathrm{TRW}}(h^*)$ satisfies $|\nu| < 1$ if and only if every eigenvalue $\lambda$ of $M := B\,\mathrm{diag}(\rho \odot s)$ satisfies
+    \begin{equation}
+    \label{eq:exact_disk}
+    \alpha\, |1 + \lambda|^2 < 2\big(1 + \operatorname{Re}(\lambda)\big).
+    \end{equation}
+    Since $M$ is entrywise non-negative, Perron--Frobenius monotonicity gives
+\[
+  \rho_{\mathrm{spec}}(M) \le \bar{\rho}\,s_{\max}\,\rho_{\mathrm{spec}}(B).
+\]
+Thus the condition
+    \begin{equation}
+    \label{eq:global_sufficient}
+    \bar{\rho}\, s_{\max}\, \rho_{\mathrm{spec}}(B) < 1
+    \end{equation}
+    suffices for strict local contraction: $\rho_{\mathrm{spec}}(J_{\mathrm{TRW}}(h^*)) \le \allowbreak 1 - \alpha\big(1 - \bar{\rho}\, s_{\max}\, \rho_{\mathrm{spec}}(B)\big) < 1$ for \emph{every} $\alpha \in (0, 1]$.
+    \item \textbf{Impossibility of Bounded Uniform Damping Alone on an Isolated Clique.} Let $G = K_k$ ($k \ge 3$) be an \emph{isolated} $k$-clique under uniform damping $\alpha \in [\alpha_{\min}, \alpha_{\max}] \subset (0, 1]$, and let $h^* = h_0 \mathbf{1} \in (-12, 12)^{2M}$ be a uniform interior fixed point with $s = \sigma(h_0) \in (0, 1)$. For standard BP ($\rho \equiv 1$), $\mathcal{F}_{1,\alpha,0}$ loses strict spectral contraction ($\rho_{\mathrm{spec}}(J_{\mathrm{BP}}(h^*)) \ge 1$) whenever
+    \begin{equation}
+    \label{eq:clique_instability}
+    (k - 2)\, s \ge \frac{2}{\alpha_{\min}} - 1,
+    \end{equation}
+    and loses local stability strictly ($\rho_{\mathrm{spec}}(J_{\mathrm{BP}}(h^*)) > 1$) whenever the inequality in~\eqref{eq:clique_instability} is strict. Conversely, at any uniform interior fixed point $h^*(\rho) \in (-12, 12)^{2M}$ of $\mathcal{F}_{\rho,\alpha,\Delta h}$ on $K_k$ with marginal $s(\rho) \in (0, 1)$, uniform multiplicative attenuation satisfying $\bar{\rho} < \frac{1}{(k-2)s(\rho)}$ guarantees $\rho_{\mathrm{spec}}(J_{\mathrm{TRW}}(h^*(\rho))) < 1$ for every $\alpha \in (0, 1]$ without requiring $\alpha \to 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} Since $\frac{\partial}{\partial h_{k\to i}} \log(1 + e^{h_{k\to i}}) = \sigma(h_{k\to i}) = s_{k\to i}$, differentiating $[\mathcal{F}_{\rho,\alpha,\Delta h}(h)]_{i\to j}$ with respect to $h_{k\to i'}$ gives $(1-\alpha_{i\to j})$ when $(k\to i') = (i\to j)$, $-\alpha_{i\to j}\rho_{k\to i} s_{k\to i}$ when $i' = i$ and $k \neq j$ (i.e., $B_{(i\to j),(k\to i')} = 1$), and $0$ otherwise. Collecting into matrix form yields~\eqref{eq:jacobian}.
+
+\emph{(2)} When $\alpha$ is uniform, $J_{\mathrm{TRW}} = (1-\alpha)I - \alpha M$, so its eigenvalues are $\nu = (1-\alpha) - \alpha \lambda$ for $\lambda \in \mathrm{spec}(M)$. Expanding $|\nu|^2 < 1$:
+\[
+(1-\alpha)^2 - 2\alpha(1-\alpha)\operatorname{Re}(\lambda) + \alpha^2|\lambda|^2 < 1
+\iff \alpha\big(1 + 2\operatorname{Re}(\lambda) + |\lambda|^2\big) < 2\big(1 + \operatorname{Re}(\lambda)\big),
+\]
+which is~\eqref{eq:exact_disk}. Because $0 \le M_{e,e'} \le \bar{\rho}\, s_{\max}\, B_{e,e'}$ entrywise, Perron--Frobenius theory for non-negative matrices (Wielandt's theorem) implies $\rho_{\mathrm{spec}}(M) \le \bar{\rho}\, s_{\max}\, \rho_{\mathrm{spec}}(B)$. Thus for every $\lambda \in \mathrm{spec}(M)$, $|\lambda| \le \bar{\rho}\, s_{\max}\, \rho_{\mathrm{spec}}(B)$, and by the triangle inequality,
+\[
+|\nu| = |(1-\alpha) - \alpha\lambda| \le (1-\alpha) + \alpha|\lambda| \le 1 - \alpha\big(1 - \bar{\rho}\, s_{\max}\, \rho_{\mathrm{spec}}(B)\big) < 1
+\]
+whenever~\eqref{eq:global_sufficient} holds.
+
+\emph{(3)} On an isolated $k$-clique $G = K_k$, every directed edge has exactly $k - 2$ non-backtracking successors, so $B(K_k)\mathbf{1} = (k-2)\mathbf{1}$ and $\rho_{\mathrm{spec}}(B(K_k)) = k - 2$ (a Perron--Frobenius real eigenvalue). Under uniform damping $\alpha$ and uniform fixed-point marginal $s$ with $\rho \equiv 1$, $M = s B(K_k)$ has real eigenvalue $\lambda_{\mathrm{PF}} = (k-2)s > 0$, producing the Jacobian eigenvalue $\nu_{\mathrm{PF}} = 1 - \alpha(1 + (k-2)s)$. Hence $|\nu_{\mathrm{PF}}| \ge 1$ whenever $\alpha(1 + (k-2)s) \ge 2$, which holds for all $\alpha \ge \alpha_{\min}$ under~\eqref{eq:clique_instability}. Likewise, at a uniform fixed point $h^*(\rho)$ with marginal $s(\rho)$, setting $\bar{\rho} < \frac{1}{(k-2)s(\rho)}$ immediately satisfies~\eqref{eq:global_sufficient} and forces $\rho_{\mathrm{spec}}(J_{\mathrm{TRW}}(h^*(\rho))) < 1$.
+\end{proof}
+
+\begin{remark}[Algebraic Illustration on an Isolated $K_{10}$]
+As a purely algebraic illustration of~\eqref{eq:jacobian}--\eqref{eq:clique_instability} on an isolated $K_{10}$ ($\rho_{\mathrm{spec}}(B) = 8$) with uniform damping $\alpha = 0.5$, holding the fixed-point marginal at a high-$\mu$ value $s = 0.8$ gives $\rho_{\mathrm{spec}}(J_{\mathrm{BP}}) = |1 - 0.5(1 + 6.4)| = 2.70 > 1$ for $\rho = 1$, whereas evaluating~\eqref{eq:jacobian} at the same $s = 0.8$ with $\rho \in \{0.50, 0.25, 0.15\}$ yields $\{1.10, 0.616, 0.560\}$ (when $\mu$ is instead held fixed and $h^*(\rho)$ is re-solved separately for each $\rho$, $s(\rho)$ increases slightly as $\rho$ decreases; e.g., at $\mu = 2.2$ on isolated $K_{10}$, re-solving $h^*(\rho)$ yields exact $\rho_{\mathrm{spec}}(J) = \{0.748, 0.639, 0.576, 0.552\}$ for $\rho \in \{1.0, 0.50, 0.25, 0.15\}$). On general graphs with external edges or non-uniform learned damping,~\eqref{eq:global_sufficient} still provides a global contraction heuristic, while rigorous empirical verification requires solving the active-subgraph fixed point to tight residual tolerance and auditing the spectrum (or full-layer JVP) per instance.
+\end{remark}
+
+\subsection{Theorem 3: Exactness of Degree-\texorpdfstring{$\le 1$}{<= 1} Kernelization and \texorpdfstring{$O(\log N)$}{O(log N)} Caro--Wei Complexity}
+
+\begin{theorem}[Kernelization Optimality and Caro--Wei Forward Complexity]
+\label{thm:kernel_carowei}
+Consider the TRW-NCBP inference decoder with incremental degree-$\le 1$ kernelization $\mathcal{K}$ and Caro--Wei~\citep{caro1979new,wei1981lower} adaptive decimation step size $n_{\mathrm{commit}}(G_t) = \max\!\big(1, \lfloor \eta \sum_{v \in V_t} \frac{1}{d_t(v)+1} \rfloor\big)$ ($\eta \in (0, 1]$):
+\begin{enumerate}
+    \item \textbf{Exact Optimality Preservation of $\mathcal{K}$.} Let $v \in V$ be any vertex in a graph $G$ with degree $d_G(v) \le 1$, and let $G' = G \setminus (\{v\} \cup \mathcal{N}_G(v))$. Then
+    \begin{equation}
+    \alpha(G) = 1 + \alpha(G').
+    \end{equation}
+    Repeated low-degree commits therefore preserve the optimal size after adding back the committed vertices.
+    \item \textbf{$O(\log N)$ Forward-Pass Complexity.} Suppose every non-empty residual active subgraph $G_t = (V_t, E_t)$ immediately before neural pass $t$ has bounded average degree $\bar{d}_t \le D$ (e.g., any $D$-degenerate graph, $D$-regular graph, or sparse Erd\H{o}s--R\'enyi graph $G(N, c/N)$ whose maximum subgraph average degree is $O(c)$ w.h.p.). Then for $N = 0$ we have $T = 0$, and for every $N \ge 1$ the total number of neural forward passes $T$ until termination satisfies
+    \begin{equation}
+    \label{eq:carowei_complexity}
+    T \le \frac{2(D + 1)}{\eta} \ln N + 1 = O\!\left(\frac{D + 1}{\eta} \log N\right).
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} Let $S^*$ be any maximum independent set of $G$ ($|S^*| = \alpha(G)$).
+\emph{Case A ($d_G(v) = 0$):} $v$ has no neighbors, so $v \in S^*$ (otherwise $S^* \cup \{v\}$ is a larger independent set), and $S^* \setminus \{v\}$ is a maximum independent set of $G' = G \setminus \{v\}$.
+\emph{Case B ($d_G(v) = 1$):} Let $\mathcal{N}_G(v) = \{u\}$. Since $\{v, u\} \in E$, $|S^* \cap \{v, u\}| \le 1$. If $v \in S^*$, then $u \notin S^*$ and $S^* \setminus \{v\}$ is an independent set in $G'$. If $v \notin S^*$, then $u \in S^*$ by maximality. Replacing $u$ with $v$ yields $S' = (S^* \setminus \{u\}) \cup \{v\}$, which remains independent of size $|S^*|$ because $v$'s only neighbor is $u$; hence $S' \setminus \{v\} \subseteq V(G')$ has size $\alpha(G) - 1$. Conversely, any independent set $I'$ of $G'$ extends to $I' \cup \{v\}$ in $G$, proving $\alpha(G) = 1 + \alpha(G')$.
+
+\emph{(2)} If $N = 0$ (or if initial degree-$\le 1$ kernelization empties $V_0$), then $T = 0$ and the claim holds trivially. Now assume $N \ge 1$ and $T \ge 1$, so $n_0 = |V_0| \le N$ and $n_t = |V_t| \ge 1$ for every $t \in \{0, 1, \dots, T - 1\}$, while $n_T = 0$. For any \emph{non-terminating} neural step $t \in \{0, \dots, T - 2\}$ (meaning $n_{t+1} \ge 1$), let $\bar{d}_t = \frac{1}{n_t}\sum_{v \in V_t} d_t(v) \le D$. Because $x \mapsto \frac{1}{x+1}$ is strictly convex on $[0, \infty)$, Jensen's inequality gives
+\[
+\mathrm{CW}(G_t) := \sum_{v \in V_t} \frac{1}{d_t(v) + 1} \ge \frac{n_t}{\bar{d}_t + 1} \ge \frac{n_t}{D + 1}.
+\]
+Because step $t$ does not exhaust $V_t$ ($V_{t+1} \neq \emptyset$), the greedy conflict-free loop necessarily commits all $m_t = \max(1, \lfloor \eta\,\mathrm{CW}(G_t) \rfloor)$ distinct vertices (together with their active neighbors). Using the elementary inequality $\max(1, \lfloor x \rfloor) \ge x/2$ for all $x > 0$ (since for $x \in (0, 2)$ we have $1 > x/2$, and for $x \ge 2$ we have $\lfloor x \rfloor > x - 1 \ge x/2$), we obtain uniformly for every non-terminating step $t \le T - 2$:
+\[
+n_{t+1} \le n_t - \max\!\big(1, \lfloor \eta\,\mathrm{CW}(G_t) \rfloor\big) \le n_t - \frac{\eta}{2}\,\mathrm{CW}(G_t) \le \left(1 - \frac{\eta}{2(D+1)}\right) n_t.
+\]
+Since $n_{T-1} \ge 1$ and $n_0 \le N$, applying this contraction across all $T - 1$ non-terminating steps yields
+\[
+1 \le n_{T-1} \le n_0 \left(1 - \frac{\eta}{2(D+1)}\right)^{T-1} \le N \exp\!\left(-\frac{\eta (T - 1)}{2(D+1)}\right).
+\]
+Taking logarithms gives $T - 1 \le \frac{2(D+1)}{\eta}\ln N$, and accounting for the final terminating pass ($+1$) establishes~\eqref{eq:carowei_complexity}. Because this worst-case bound holds independently of the chosen probability ordering, running $K$ parallel replicas in lockstep terminates in at most $\max_{k} T_k \le \frac{2(D+1)}{\eta}\ln N + 1$ batched neural passes.
+\end{proof}
