@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+title: "Tree-Reweighted Neural Cavity Belief Propagation with Caro–Wei Adaptive Decimation for Maximum Independent Set"
+message: "If you use this solver, trained checkpoints, or benchmark archive in your research, please cite it using the metadata below."
+type: dataset
+version: "1.0.0"
+date-released: "2026-12-06"
+license: MIT
+authors:
+  - family-names: "Yin"
+    given-names: "Zihan"
+    affiliation: "University of Electronic Science and Technology of China"
+    email: "2024080910001@std.uestc.edu.cn"
+repository-code: "https://github.com/00sodj/trw-ncbp"
+doi: "10.5281/zenodo.24868288"
+url: "https://doi.org/10.5281/zenodo.24868288"
+abstract: >-
+  Reproducibility archive, PyTorch solver codebase, trained model checkpoints,
+  and per-instance A100, L4, and RTX 4070 benchmark records for Tree-Reweighted
+  Neural Cavity Belief Propagation (TRW-NCBP) with Caro-Wei adaptive decimation
+  for the Maximum Independent Set problem.
+keywords:
+  - "Maximum independent set"
+  - "Belief propagation"
+  - "Tree-reweighted message passing"
+  - "Combinatorial optimization"
+  - "Graph neural networks"
+  - "Reproducibility"
+  - "MSC 90C27"
+  - "MSC 90C35"
+  - "MSC 90C59"
+  - "MSC 90-08"
+preferred-citation:
+  type: article
+  title: "Tree-Reweighted Neural Cavity Belief Propagation with Caro–Wei Adaptive Decimation for Maximum Independent Set"
+  authors:
+    - family-names: "Yin"
+      given-names: "Zihan"
+      affiliation: "University of Electronic Science and Technology of China"
+  year: 2026
+  journal: "Computers & Operations Research (submitted)"
+  doi: "10.5281/zenodo.24868288"
+  notes: "MSC 2020: 90C27, 90C35, 90C59, 90-08"
