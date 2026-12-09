@@ -31,12 +31,22 @@ class TreeReweightedNCBP(nn.Module):
         use_rho: bool = True,
         use_learned_alpha: bool = True,
         use_delta_h: bool = True,
+        fixed_rho_gamma: Optional[float] = None,
     ):
         super().__init__()
         if num_layers < 1:
             raise ValueError(f"num_layers must be >= 1, got {num_layers}")
         if hidden_dim < 1:
             raise ValueError(f"hidden_dim must be >= 1, got {hidden_dim}")
+        if fixed_rho_gamma is not None:
+            if isinstance(fixed_rho_gamma, bool) or not math.isfinite(float(fixed_rho_gamma)):
+                raise ValueError(f"fixed_rho_gamma must be finite or None, got {fixed_rho_gamma!r}")
+            gamma_f = float(fixed_rho_gamma)
+            if not (0.0 <= gamma_f <= 0.85):
+                raise ValueError(f"fixed_rho_gamma must be in [0.0, 0.85], got {gamma_f}")
+            self.fixed_rho_gamma: Optional[float] = gamma_f
+        else:
+            self.fixed_rho_gamma = None
 
         self.num_layers = int(num_layers)
         self.hidden_dim = int(hidden_dim)
@@ -142,28 +152,36 @@ class TreeReweightedNCBP(nn.Module):
         phi = F.softplus(h) * edge_active
 
         if use_correction:
-            raw_sum = torch.zeros(K, N, device=src.device, dtype=h.dtype)
-            raw_sum.index_add_(1, dst, phi)
-            raw_cav = (raw_sum[:, src] - phi[:, rev_idx]).clamp(min=0.0)
-            h_rev = h[:, rev_idx]
-
-            edge_in = torch.stack([h, h_rev, raw_cav, log_deg_src, tri_feat], dim=-1)
-            out = self.corr_nets[layer_idx](edge_in)
-
-            if self.use_rho:
-                rho = 1.0 - 0.85 * loop_gate * torch.sigmoid(out[..., 0])
-            else:
-                rho = torch.ones_like(loop_gate)
-
-            if self.use_delta_h:
-                delta_h = loop_gate * out[..., 1]
-            else:
+            if self.fixed_rho_gamma is not None:
+                if self.use_rho:
+                    rho = (1.0 - float(self.fixed_rho_gamma) * loop_gate).clamp(min=0.15, max=1.0)
+                else:
+                    rho = torch.ones_like(loop_gate)
                 delta_h = torch.zeros_like(loop_gate)
-
-            if self.use_learned_alpha:
-                alpha = 0.25 + 0.50 * torch.sigmoid(loop_gate * out[..., 2])
-            else:
                 alpha = torch.full((K, E), 0.5, device=src.device, dtype=h.dtype)
+            else:
+                raw_sum = torch.zeros(K, N, device=src.device, dtype=h.dtype)
+                raw_sum.index_add_(1, dst, phi)
+                raw_cav = (raw_sum[:, src] - phi[:, rev_idx]).clamp(min=0.0)
+                h_rev = h[:, rev_idx]
+
+                edge_in = torch.stack([h, h_rev, raw_cav, log_deg_src, tri_feat], dim=-1)
+                out = self.corr_nets[layer_idx](edge_in)
+
+                if self.use_rho:
+                    rho = 1.0 - 0.85 * loop_gate * torch.sigmoid(out[..., 0])
+                else:
+                    rho = torch.ones_like(loop_gate)
+
+                if self.use_delta_h:
+                    delta_h = loop_gate * out[..., 1]
+                else:
+                    delta_h = torch.zeros_like(loop_gate)
+
+                if self.use_learned_alpha:
+                    alpha = 0.25 + 0.50 * torch.sigmoid(loop_gate * out[..., 2])
+                else:
+                    alpha = torch.full((K, E), 0.5, device=src.device, dtype=h.dtype)
 
             w_phi = rho * phi
             node_sum = torch.zeros(K, N, device=src.device, dtype=h.dtype)
@@ -221,7 +239,7 @@ class TreeReweightedNCBP(nn.Module):
             if N == 0:
                 probs = torch.zeros((K, 0), device=src.device, dtype=active_mask.dtype)
             else:
-                if use_correction and (not self.use_gate):
+                if use_correction and (not self.use_gate) and (self.fixed_rho_gamma is None):
                     zeros_3 = torch.zeros((K, N, 3), device=src.device, dtype=active_mask.dtype)
                     node_delta = self.readout_corr(zeros_3).squeeze(-1)
                 else:
@@ -291,7 +309,7 @@ class TreeReweightedNCBP(nn.Module):
         node_sum = torch.zeros(K, N, device=src.device, dtype=active_mask.dtype)
         node_sum.index_add_(1, dst, w_phi)
 
-        if use_correction:
+        if use_correction and (self.fixed_rho_gamma is None):
             node_in = torch.stack([node_sum, torch.log1p(deg), node_tri], dim=-1)
             node_delta = node_gate * self.readout_corr(node_in).squeeze(-1)
         else:

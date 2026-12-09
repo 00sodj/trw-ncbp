@@ -1,0 +1,5 @@
+- Triangle-gated cavity updates preserve damped BP on triangle-free graphs.
+- Learned gating stabilizes 131/131 synthetic and 5/5 DIMACS BP-unstable graphs.
+- Same-budget ablations separate learned gating from fixed decay and peeling.
+- Caro-Wei adaptive decimation prevents blind-sweeping on dense clique graphs.
+- Zero-shot decoding maintains 100% feasibility across all 305 test graphs.

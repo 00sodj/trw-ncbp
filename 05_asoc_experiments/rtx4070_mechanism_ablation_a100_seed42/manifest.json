@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "source_run": "run_20261205_032131_02b77e03",
+  "source_manifest_sha256": "40287e0226f7f84b3c4a32495459e7266d8f3bf24e98ac2cf179fbd027aba990",
+  "pilot": false,
+  "instances": 305,
+  "families": [
+    "ER-200",
+    "5-Reg-200",
+    "RGG-200",
+    "RB-Inspired-200",
+    "RB-Inspired-500",
+    "ER-1000",
+    "SATLIB",
+    "DIMACS"
+  ],
+  "limit_per_family": null,
+  "configs": [
+    "pure_bp",
+    "fixed_trw_bp",
+    "trw_fixed_peel",
+    "trw_full"
+  ],
+  "effort_k": 32,
+  "l_warm": 6,
+  "fixed_ratio": 0.06,
+  "fixed_rho_gamma": 0.425,
+  "model_seed": 42,
+  "checkpoint_file": "trw_ncbp_seed42.pt",
+  "checkpoint_sha256": "091084a22dac4f376e389544379176326a5f733043601467c0e0718c90400e42",
+  "runner_sha256": "0586014c00811e82b7cbb2f4e0cec582621ddfb0e994b8253d8e442507bf10ae",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "torch": "2.6.0+cu124",
+  "torch_cuda": "12.4",
+  "torch_threads": 2,
+  "timing_protocol": "Inference elapsed_ms and raw_ms are measured with audit_spectral=False and synchronized CUDA; Theorem 2 step-0 frozen-operator spectral audits run separately outside inference timing.",
+  "pure_bp_unstable_rule": "pure_bp step-0 spectral_status == 'ok' and spectral_radius_est > 1.02",
+  "total_wall_s": 467.88896810000006,
+  "artifacts_sha256": {
+    "observations.json": "5f7b04c394534754839aef8d4c0d8fb220f04f0bdb210dd333f1cd7ef47a2ee4"
+  }
+}
