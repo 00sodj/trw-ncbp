@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "by_family_profile": [
+    {
+      "family": "DIMACS",
+      "profile": "pcqo_dimacs_1s",
+      "method": "pcqo_dimacs_torch",
+      "checkpoint_name": null,
+      "instances": 10,
+      "feasible": 10,
+      "coverage": 1.0,
+      "mean_size_when_feasible": 27.8,
+      "mean_pct_opt_when_feasible": 97.2602495543672,
+      "median_elapsed_ms": 1028.5142499924405,
+      "mean_elapsed_ms": 1037.1145499957493,
+      "max_peak_vram_mb": 11.02685546875,
+      "median_batches_completed": 11.0,
+      "trw_minus_baseline_mean_on_feasible": -1.8,
+      "trw_wins_ties_losses_on_feasible": [
+        0,
+        5,
+        5
+      ]
+    },
+    {
+      "family": "DIMACS",
+      "profile": "pcqo_dimacs_30s",
+      "method": "pcqo_dimacs_torch",
+      "checkpoint_name": null,
+      "instances": 10,
+      "feasible": 10,
+      "coverage": 1.0,
+      "mean_size_when_feasible": 28.4,
+      "mean_pct_opt_when_feasible": 99.54545454545455,
+      "median_elapsed_ms": 30023.637250007596,
+      "mean_elapsed_ms": 30025.17169000057,
+      "max_peak_vram_mb": 11.02685546875,
+      "median_batches_completed": 458.5,
+      "trw_minus_baseline_mean_on_feasible": -2.4,
+      "trw_wins_ties_losses_on_feasible": [
+        0,
+        4,
+        6
+      ]
+    },
+    {
+      "family": "DIMACS",
+      "profile": "x2gnn_er750_k8_R256",
+      "method": "x2gnn",
+      "checkpoint_name": "er750.pt",
+      "instances": 10,
+      "feasible": 10,
+      "coverage": 1.0,
+      "mean_size_when_feasible": 23.9,
+      "mean_pct_opt_when_feasible": 78.4879679144385,
+      "median_elapsed_ms": 2532.550949996221,
+      "mean_elapsed_ms": 2758.6040299996966,
+      "max_peak_vram_mb": 154.16552734375,
+      "median_batches_completed": null,
+      "trw_minus_baseline_mean_on_feasible": 2.1,
+      "trw_wins_ties_losses_on_feasible": [
+        7,
+        2,
+        1
+      ]
+    },
+    {
+      "family": "DIMACS",
+      "profile": "x2gnn_er750_k8_R64",
+      "method": "x2gnn",
+      "checkpoint_name": "er750.pt",
+      "instances": 10,
+      "feasible": 10,
+      "coverage": 1.0,
+      "mean_size_when_feasible": 24.4,
+      "mean_pct_opt_when_feasible": 82.40968508615568,
+      "median_elapsed_ms": 685.8426499966299,
+      "mean_elapsed_ms": 742.5492199952714,
+      "max_peak_vram_mb": 154.16552734375,
+      "median_batches_completed": null,
+      "trw_minus_baseline_mean_on_feasible": 1.6,
+      "trw_wins_ties_losses_on_feasible": [
+        7,
+        2,
+        1
+      ]
+    },
+    {
+      "family": "DIMACS",
+      "profile": "x2gnn_rb200-300_k8_R256",
+      "method": "x2gnn",
+      "checkpoint_name": "rb200-300.pt",
+      "instances": 10,
+      "feasible": 10,
+      "coverage": 1.0,
+      "mean_size_when_feasible": 27.7,
+      "mean_pct_opt_when_feasible": 93.91934046345811,
+      "median_elapsed_ms": 2663.962699996773,
+      "mean_elapsed_ms": 2884.4182500004536,
+      "max_peak_vram_mb": 154.16552734375,
+      "median_batches_completed": null,
+      "trw_minus_baseline_mean_on_feasible": -1.7,
+      "trw_wins_ties_losses_on_feasible": [
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "family": "DIMACS",
+      "profile": "x2gnn_rb200-300_k8_R64",
+      "method": "x2gnn",
+      "checkpoint_name": "rb200-300.pt",
+      "instances": 10,
+      "feasible": 10,
+      "coverage": 1.0,
+      "mean_size_when_feasible": 27.5,
+      "mean_pct_opt_when_feasible": 93.5204991087344,
+      "median_elapsed_ms": 481.29989999870304,
+      "mean_elapsed_ms": 590.2546599972993,
+      "max_peak_vram_mb": 154.16552734375,
+      "median_batches_completed": null,
+      "trw_minus_baseline_mean_on_feasible": -1.5,
+      "trw_wins_ties_losses_on_feasible": [
+        1,
+        6,
+        3
+      ]
+    },
+    {
+      "family": "RB-Inspired-500",
+      "profile": "pcqo_dimacs_1s",
+      "method": "pcqo_dimacs_torch",
+      "checkpoint_name": null,
+      "instances": 30,
+      "feasible": 30,
+      "coverage": 1.0,
+      "mean_size_when_feasible": 37.53333333333333,
+      "mean_pct_opt_when_feasible": null,
+      "median_elapsed_ms": 1025.2237500099,
+      "mean_elapsed_ms": 1031.0223599963745,
+      "max_peak_vram_mb": 13.27392578125,
+      "median_batches_completed": 13.0,
+      "trw_minus_baseline_mean_on_feasible": 1.3666666666666667,
+      "trw_wins_ties_losses_on_feasible": [
+        27,
+        3,
+        0
+      ]
+    },
+    {
+      "family": "RB-Inspired-500",
+      "profile": "x2gnn_er750_k8_R256",
+      "method": "x2gnn",
+      "checkpoint_name": "er750.pt",
+      "instances": 30,
+      "feasible": 30,
+      "coverage": 1.0,
+      "mean_size_when_feasible": 32.93333333333333,
+      "mean_pct_opt_when_feasible": null,
+      "median_elapsed_ms": 3201.646650006296,
+      "mean_elapsed_ms": 3194.4398499967065,
+      "max_peak_vram_mb": 84.71142578125,
+      "median_batches_completed": null,
+      "trw_minus_baseline_mean_on_feasible": 5.966666666666667,
+      "trw_wins_ties_losses_on_feasible": [
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "family": "RB-Inspired-500",
+      "profile": "x2gnn_er750_k8_R64",
+      "method": "x2gnn",
+      "checkpoint_name": "er750.pt",
+      "instances": 30,
+      "feasible": 30,
+      "coverage": 1.0,
+      "mean_size_when_feasible": 33.13333333333333,
+      "mean_pct_opt_when_feasible": null,
+      "median_elapsed_ms": 874.4150499987882,
+      "mean_elapsed_ms": 879.6069566703712,
+      "max_peak_vram_mb": 84.71142578125,
+      "median_batches_completed": null,
+      "trw_minus_baseline_mean_on_feasible": 5.766666666666667,
+      "trw_wins_ties_losses_on_feasible": [
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "family": "RB-Inspired-500",
+      "profile": "x2gnn_rb200-300_k8_R256",
+      "method": "x2gnn",
+      "checkpoint_name": "rb200-300.pt",
+      "instances": 30,
+      "feasible": 30,
+      "coverage": 1.0,
+      "mean_size_when_feasible": 39.9,
+      "mean_pct_opt_when_feasible": null,
+      "median_elapsed_ms": 3201.2485500017647,
+      "mean_elapsed_ms": 3149.6539099985966,
+      "max_peak_vram_mb": 84.71142578125,
+      "median_batches_completed": null,
+      "trw_minus_baseline_mean_on_feasible": -1,
+      "trw_wins_ties_losses_on_feasible": [
+        1,
+        8,
+        21
+      ]
+    },
+    {
+      "family": "RB-Inspired-500",
+      "profile": "x2gnn_rb200-300_k8_R64",
+      "method": "x2gnn",
+      "checkpoint_name": "rb200-300.pt",
+      "instances": 30,
+      "feasible": 30,
+      "coverage": 1.0,
+      "mean_size_when_feasible": 39,
+      "mean_pct_opt_when_feasible": null,
+      "median_elapsed_ms": 726.5607999870554,
+      "mean_elapsed_ms": 745.8381100024175,
+      "max_peak_vram_mb": 84.71142578125,
+      "median_batches_completed": null,
+      "trw_minus_baseline_mean_on_feasible": -0.1,
+      "trw_wins_ties_losses_on_feasible": [
+        7,
+        17,
+        6
+      ]
+    },
+    {
+      "family": "SATLIB",
+      "profile": "x2gnn_er750_k8_R256",
+      "method": "x2gnn",
+      "checkpoint_name": "er750.pt",
+      "instances": 50,
+      "feasible": 50,
+      "coverage": 1.0,
+      "mean_size_when_feasible": 326.62,
+      "mean_pct_opt_when_feasible": 81.04714640198512,
+      "median_elapsed_ms": 2296.115250006551,
+      "mean_elapsed_ms": 2370.4082000016933,
+      "max_peak_vram_mb": 41.94189453125,
+      "median_batches_completed": null,
+      "trw_minus_baseline_mean_on_feasible": 71.98,
+      "trw_wins_ties_losses_on_feasible": [
+        50,
+        0,
+        0
+      ]
+    },
+    {
+      "family": "SATLIB",
+      "profile": "x2gnn_er750_k8_R64",
+      "method": "x2gnn",
+      "checkpoint_name": "er750.pt",
+      "instances": 50,
+      "feasible": 50,
+      "coverage": 1.0,
+      "mean_size_when_feasible": 330.9,
+      "mean_pct_opt_when_feasible": 82.10918114143921,
+      "median_elapsed_ms": 671.0427999933017,
+      "mean_elapsed_ms": 696.7231520015048,
+      "max_peak_vram_mb": 41.94189453125,
+      "median_batches_completed": null,
+      "trw_minus_baseline_mean_on_feasible": 67.7,
+      "trw_wins_ties_losses_on_feasible": [
+        50,
+        0,
+        0
+      ]
+    },
+    {
+      "family": "SATLIB",
+      "profile": "x2gnn_rb200-300_k8_R256",
+      "method": "x2gnn",
+      "checkpoint_name": "rb200-300.pt",
+      "instances": 50,
+      "feasible": 50,
+      "coverage": 1.0,
+      "mean_size_when_feasible": 398.52,
+      "mean_pct_opt_when_feasible": 98.88833746898263,
+      "median_elapsed_ms": 2506.8598500074586,
+      "mean_elapsed_ms": 2542.5522899994394,
+      "max_peak_vram_mb": 41.94189453125,
+      "median_batches_completed": null,
+      "trw_minus_baseline_mean_on_feasible": 0.08,
+      "trw_wins_ties_losses_on_feasible": [
+        17,
+        14,
+        19
+      ]
+    },
+    {
+      "family": "SATLIB",
+      "profile": "x2gnn_rb200-300_k8_R64",
+      "method": "x2gnn",
+      "checkpoint_name": "rb200-300.pt",
+      "instances": 50,
+      "feasible": 50,
+      "coverage": 1.0,
+      "mean_size_when_feasible": 396.58,
+      "mean_pct_opt_when_feasible": 98.40694789081886,
+      "median_elapsed_ms": 470.4627500032075,
+      "mean_elapsed_ms": 471.02307600027416,
+      "max_peak_vram_mb": 41.94189453125,
+      "median_batches_completed": null,
+      "trw_minus_baseline_mean_on_feasible": 2.02,
+      "trw_wins_ties_losses_on_feasible": [
+        38,
+        3,
+        9
+      ]
+    }
+  ]
+}

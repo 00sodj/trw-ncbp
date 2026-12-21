@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "source_run": "run_20261205_032131_02b77e03",
+  "pilot": false,
+  "instances": 90,
+  "families": [
+    "RB-Inspired-500",
+    "SATLIB",
+    "DIMACS"
+  ],
+  "x2gnn_profiles": [
+    "rb200-300:8:64",
+    "rb200-300:8:256",
+    "er750:8:64",
+    "er750:8:256"
+  ],
+  "x2gnn_checkpoints_sha256": {
+    "rb200-300.pt": "0c52e5a83220c3bd271fd787c02b23a7cf2556f13aa455d8025708f16b4897b5",
+    "er750.pt": "88115e05cea0e3ecf867b393d08e3d549bab0a2379e7382b54e81da56302d03c"
+  },
+  "pcqo_dimacs_params": {
+    "learning_rate": 0.01,
+    "momentum": 0.3,
+    "edge_penalty": 500.0,
+    "clique_reward": 1.0,
+    "batch_size": 256,
+    "steps_per_batch": 500,
+    "sampling_std": 2.25
+  },
+  "pcqo_dimacs_budgets_s": [
+    1.0,
+    30.0
+  ],
+  "pcqo_rb_budget_s": 1.0,
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "torch": "2.6.0+cu124",
+  "torch_cuda": "12.4",
+  "runner_sha256": "f7c663f9587dad6b9110ed8888e79e3aae2ddf884f8e745997ea24e1441fd1d0",
+  "external_baselines_sha256": "f6fe4ef51b66088e404110f74bd1a256b9200979ec01bd5cc9bb52eaf7fb9a9f",
+  "artifacts_sha256": {
+    "observations.json": "4d020316240f77dc5d87b4797d235eca0d46f7af505c3102233dc6c85854f832",
+    "summary.json": "68c8ba4f527431c2eb28659209eed08d7cabeaedf5c263b3ffdf3e458c615176"
+  }
+}

@@ -1,0 +1,5 @@
+- Triangle-gated cavity updates preserve clipped damped BP on triangle-free graphs.
+- Of 136 BP-unstable step-0 maps, learned vs. fixed decay stabilize 136 vs. 51.
+- Caro-Wei adaptive decimation gains 0.96 nodes on average over fixed 6% peeling.
+- On SATLIB, zero-shot TRW-NCBP matches X2GNN (rb200-300, R=256) at 4.9x speed.
+- OOD tests show X2GNN (er750) drop and pCQO-MIS variation across tested settings.
